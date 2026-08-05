@@ -1,0 +1,33 @@
+{
+    "name": "commander-journal",
+    "private": true,
+    "version": "0.1.0",
+    "packageManager": "pnpm@10.14.0",
+    "pnpm": {
+        "onlyBuiltDependencies": [
+            "esbuild",
+            "vue-demi"
+        ]
+    },
+    "devDependencies": {
+        "@types/node": "^24.13.3",
+        "prettier": "^3.9.6"
+    },
+    "scripts": {
+        "dev": "pnpm --parallel --filter './apps/*' dev",
+        "dev:frontend": "pnpm --filter @commander-journal/frontend dev",
+        "dev:backend": "pnpm --filter @commander-journal/backend dev",
+        "build": "pnpm --recursive --if-present build",
+        "check": "pnpm --recursive --if-present check",
+        "test": "pnpm --recursive --if-present test",
+        "format": "deno fmt apps/backend packages/shared && prettier --write apps/frontend '*.{json,yaml,yml,md}'",
+        "format:check": "deno fmt --check apps/backend packages/shared && prettier --check apps/frontend '*.{json,yaml,yml,md}'",
+        "db:generate": "pnpm --filter @commander-journal/backend db:generate",
+        "db:migrate": "pnpm --filter @commander-journal/backend db:migrate",
+        "db:seed": "pnpm --filter @commander-journal/backend db:seed"
+    },
+    "workspaces": [
+        "apps/*",
+        "packages/*"
+    ]
+}

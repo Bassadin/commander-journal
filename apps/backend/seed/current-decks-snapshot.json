@@ -1,0 +1,302 @@
+{
+    "source": "https://docs.google.com/spreadsheets/d/1o9KMD5C9tjHCMJc6lFUjPPUtrKrszMrbyUSn_YRn-A0/edit?usp=sharing",
+    "sheet": "Decks",
+    "exportedAt": "2026-08-05T14:27:53+00:00",
+    "tappedOutProfile": "https://tappedout.net/users/Bassadin/",
+    "decks": [
+        {
+            "name": "Odric",
+            "commander": "Odric",
+            "colors": [
+                "W"
+            ],
+            "theme": "Keyword Soup",
+            "decklistUrl": null
+        },
+        {
+            "name": "Muzzio",
+            "commander": "Muzzio",
+            "colors": [
+                "U"
+            ],
+            "theme": "Artifcats",
+            "decklistUrl": null
+        },
+        {
+            "name": "Chainer",
+            "commander": "Chainer",
+            "colors": [
+                "B"
+            ],
+            "theme": "Reanimator",
+            "decklistUrl": null
+        },
+        {
+            "name": "Grenzo",
+            "commander": "Grenzo",
+            "colors": [
+                "R"
+            ],
+            "theme": "Goblin Aggro",
+            "decklistUrl": null
+        },
+        {
+            "name": "Gilanra / Kodama",
+            "commander": "Gilanra / Kodama",
+            "colors": [
+                "G"
+            ],
+            "theme": "Big fat creatures",
+            "decklistUrl": null
+        },
+        {
+            "name": "Tameshi",
+            "commander": "Tameshi",
+            "colors": [
+                "W",
+                "U"
+            ],
+            "theme": "Bounce, Artifacts und Enchantments",
+            "decklistUrl": null
+        },
+        {
+            "name": "Teysa",
+            "commander": "Teysa",
+            "colors": [
+                "W",
+                "B"
+            ],
+            "theme": "Aristocrats / Death matters",
+            "decklistUrl": null
+        },
+        {
+            "name": "Depala",
+            "commander": "Depala",
+            "colors": [
+                "W",
+                "R"
+            ],
+            "theme": "Vehicle / Dwarf Tribal",
+            "decklistUrl": null
+        },
+        {
+            "name": "Rasaad yn Bashir",
+            "commander": "Rasaad yn Bashir",
+            "colors": [
+                "W",
+                "G"
+            ],
+            "theme": "Toughness Matters",
+            "decklistUrl": null
+        },
+        {
+            "name": "Yuriko",
+            "commander": "Yuriko",
+            "colors": [
+                "U",
+                "B"
+            ],
+            "theme": "Unblockable / Ninja drain",
+            "decklistUrl": null
+        },
+        {
+            "name": "Zaffai",
+            "commander": "Zaffai",
+            "colors": [
+                "U",
+                "R"
+            ],
+            "theme": "Spellslinger",
+            "decklistUrl": null
+        },
+        {
+            "name": "Kumena",
+            "commander": "Kumena",
+            "colors": [
+                "U",
+                "G"
+            ],
+            "theme": "Merfolk / Tap Shenanigans",
+            "decklistUrl": null
+        },
+        {
+            "name": "Tor Wauki, The Younger",
+            "commander": "Tor Wauki, The Younger",
+            "colors": [
+                "B",
+                "R"
+            ],
+            "theme": "Ping Ping Ping",
+            "decklistUrl": null
+        },
+        {
+            "name": "Hapatra",
+            "commander": "Hapatra",
+            "colors": [
+                "B",
+                "G"
+            ],
+            "theme": "-1/-1 Counters / Tokens",
+            "decklistUrl": null
+        },
+        {
+            "name": "Rosheen",
+            "commander": "Rosheen",
+            "colors": [
+                "R",
+                "G"
+            ],
+            "theme": "X Spells",
+            "decklistUrl": null
+        },
+        {
+            "name": "Pako / Haldan",
+            "commander": "Pako / Haldan",
+            "colors": [
+                "U",
+                "R",
+                "G"
+            ],
+            "theme": "Stell yo' Stuff",
+            "decklistUrl": null
+        },
+        {
+            "name": "Oloro",
+            "commander": "Oloro",
+            "colors": [
+                "W",
+                "U",
+                "B"
+            ],
+            "theme": "Lifegain / Control",
+            "decklistUrl": null
+        },
+        {
+            "name": "Zedruu",
+            "commander": "Zedruu",
+            "colors": [
+                "W",
+                "U",
+                "R"
+            ],
+            "theme": "Chaos / Group slug",
+            "decklistUrl": null
+        },
+        {
+            "name": "Estrid",
+            "commander": "Estrid",
+            "colors": [
+                "W",
+                "U",
+                "G"
+            ],
+            "theme": "Enchantress",
+            "decklistUrl": null
+        },
+        {
+            "name": "Evelyn",
+            "commander": "Evelyn",
+            "colors": [
+                "U",
+                "B",
+                "R"
+            ],
+            "theme": "Vampires / Steal Stuff",
+            "decklistUrl": null
+        },
+        {
+            "name": "Queen Marchesa",
+            "commander": "Queen Marchesa",
+            "colors": [
+                "W",
+                "B",
+                "R"
+            ],
+            "theme": "Monarch / Initiative",
+            "decklistUrl": null
+        },
+        {
+            "name": "Cloud, Ex-SOLDIER",
+            "commander": "Cloud, Ex-SOLDIER",
+            "colors": [
+                "W",
+                "R",
+                "G"
+            ],
+            "theme": "Equipments",
+            "decklistUrl": null
+        },
+        {
+            "name": "Yarok",
+            "commander": "Yarok",
+            "colors": [
+                "U",
+                "B",
+                "G"
+            ],
+            "theme": "ETB Stuff",
+            "decklistUrl": null
+        },
+        {
+            "name": "Windgrace",
+            "commander": "Windgrace",
+            "colors": [
+                "B",
+                "R",
+                "G"
+            ],
+            "theme": "Lands matter",
+            "decklistUrl": null
+        },
+        {
+            "name": "Ishai / Reyhan",
+            "commander": "Ishai / Reyhan",
+            "colors": [
+                "W",
+                "U",
+                "B",
+                "G"
+            ],
+            "theme": "1/+1 Counters",
+            "decklistUrl": null
+        },
+        {
+            "name": "Najeela",
+            "commander": "Najeela",
+            "colors": [
+                "W",
+                "B",
+                "R",
+                "G"
+            ],
+            "theme": "Warrior Tribal",
+            "decklistUrl": null
+        },
+        {
+            "name": "Tazri",
+            "commander": "Tazri",
+            "colors": [
+                "W",
+                "U",
+                "B",
+                "R",
+                "G"
+            ],
+            "theme": "Ally tribal",
+            "decklistUrl": null
+        },
+        {
+            "name": "Esika/Jodah",
+            "commander": "Esika/Jodah",
+            "colors": [
+                "W",
+                "U",
+                "B",
+                "R",
+                "G"
+            ],
+            "theme": "Legendary Tribal",
+            "decklistUrl": null
+        }
+    ]
+}

@@ -1,0 +1,5785 @@
+{
+    "source": "https://docs.google.com/spreadsheets/d/14LAHmU9E29rYyMs63WFpIGk6n9RfIBzaiKEe5tqrDK0/edit?usp=sharing",
+    "sheet": "Daten",
+    "exportedAt": "2026-08-05T14:11:41+00:00",
+    "records": [
+        {
+            "playedAt": "2020-12-05",
+            "playerCount": 3,
+            "deck": "Xyris",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2020-12-05",
+            "playerCount": 3,
+            "deck": "Teysa Karlov",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2020-12-05",
+            "playerCount": 3,
+            "deck": "Tazri",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": "Turn 1 Sol Ring"
+        },
+        {
+            "playedAt": "2020-12-16",
+            "playerCount": 4,
+            "deck": "Yuriko",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2020-12-16",
+            "playerCount": 4,
+            "deck": "Chainer",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2020-12-19",
+            "playerCount": 4,
+            "deck": "Green Stompy",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2020-12-22",
+            "playerCount": 4,
+            "deck": "Oloro",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2020-12-22",
+            "playerCount": 4,
+            "deck": "Muzzio",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2020-12-30",
+            "playerCount": 3,
+            "deck": "Estrid",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2020-12-30",
+            "playerCount": 3,
+            "deck": "Najeela",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2020-12-30",
+            "playerCount": 3,
+            "deck": "Yarok",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-01-09",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-01-09",
+            "playerCount": 4,
+            "deck": "Teysa Karlov",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-01-09",
+            "playerCount": 4,
+            "deck": "Akiri",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-01-09",
+            "playerCount": 3,
+            "deck": "Counters",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-01-23",
+            "playerCount": 4,
+            "deck": "Oloro",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-01-23",
+            "playerCount": 3,
+            "deck": "Windgrace",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-02-03",
+            "playerCount": 3,
+            "deck": "Chainer",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-02-03",
+            "playerCount": 3,
+            "deck": "Hapatra",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-02-10",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-02-14",
+            "playerCount": 3,
+            "deck": "Green Stompy",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-02-14",
+            "playerCount": 4,
+            "deck": "Green Stompy",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": "Tolles Spiel :D"
+        },
+        {
+            "playedAt": "2021-02-21",
+            "playerCount": 5,
+            "deck": "Tazri",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-02-21",
+            "playerCount": 5,
+            "deck": "Yuriko",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-02-24",
+            "playerCount": 4,
+            "deck": "Odric",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-02-24",
+            "playerCount": 4,
+            "deck": "Muzzio",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-02-27",
+            "playerCount": 4,
+            "deck": "Chainer",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-02-27",
+            "playerCount": 3,
+            "deck": "Xyris",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": "Dead of Winter und Thermal Flux, lol"
+        },
+        {
+            "playedAt": "2021-03-07",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-03-12",
+            "playerCount": 3,
+            "deck": "Esika",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-03-12",
+            "playerCount": 4,
+            "deck": "None",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": "Melek"
+        },
+        {
+            "playedAt": "2021-03-12",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-03-12",
+            "playerCount": 4,
+            "deck": "Chainer",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-03-17",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": "World Tree activation..."
+        },
+        {
+            "playedAt": "2021-03-17",
+            "playerCount": 4,
+            "deck": "Oloro",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-03-17",
+            "playerCount": 4,
+            "deck": "Depala",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-03-23",
+            "playerCount": 3,
+            "deck": "Teysa Karlov",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-03-26",
+            "playerCount": 3,
+            "deck": "Hapatra",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-03-26",
+            "playerCount": 3,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-03-26",
+            "playerCount": 3,
+            "deck": "Depala",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-04-06",
+            "playerCount": 3,
+            "deck": "Grenzo",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": "erstes Spiel wieder in echt"
+        },
+        {
+            "playedAt": "2021-04-06",
+            "playerCount": 3,
+            "deck": "Zedruu",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-04-14",
+            "playerCount": 4,
+            "deck": "Tazri",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-04-14",
+            "playerCount": 4,
+            "deck": "Yarok",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-04-14",
+            "playerCount": 3,
+            "deck": "Green Stompy",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-04-23",
+            "playerCount": 4,
+            "deck": "Chainer",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-04-23",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": "das war lang :D"
+        },
+        {
+            "playedAt": "2021-04-25",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-04-25",
+            "playerCount": 3,
+            "deck": "UR Spellslinger",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-04-29",
+            "playerCount": 3,
+            "deck": "None",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": "Codie"
+        },
+        {
+            "playedAt": "2021-04-29",
+            "playerCount": 3,
+            "deck": "UR Spellslinger",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-04-29",
+            "playerCount": 3,
+            "deck": "Estrid",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-05-04",
+            "playerCount": 4,
+            "deck": "UR Spellslinger",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-05-04",
+            "playerCount": 4,
+            "deck": "Akiri",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-05-13",
+            "playerCount": 4,
+            "deck": "Najeela",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-05-13",
+            "playerCount": 4,
+            "deck": "Oloro",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-05-13",
+            "playerCount": 4,
+            "deck": "Yuriko",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-05-15",
+            "playerCount": 3,
+            "deck": "Surgeon General",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-05-15",
+            "playerCount": 3,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-05-24",
+            "playerCount": 3,
+            "deck": "Yarok",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-05-24",
+            "playerCount": 3,
+            "deck": "Odric",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-05-28",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-05-28",
+            "playerCount": 4,
+            "deck": "Teysa Karlov",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-05-31",
+            "playerCount": 3,
+            "deck": "Tazri",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-06-06",
+            "playerCount": 3,
+            "deck": "Grenzo",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": "Wieder in Person bei uns in Fuwa :)"
+        },
+        {
+            "playedAt": "2021-06-06",
+            "playerCount": 3,
+            "deck": "Green Stompy",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-06-06",
+            "playerCount": 3,
+            "deck": "Queen Marchesa",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-06-11",
+            "playerCount": 4,
+            "deck": "Muzzio",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-06-11",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-06-16",
+            "playerCount": 4,
+            "deck": "Hapatra",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-06-16",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-07-06",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-07-06",
+            "playerCount": 4,
+            "deck": "UR Spellslinger",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-07-06",
+            "playerCount": 4,
+            "deck": "Oloro",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-07-13",
+            "playerCount": 4,
+            "deck": "Kumena",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-07-13",
+            "playerCount": 4,
+            "deck": "Green Stompy",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-07-15",
+            "playerCount": 3,
+            "deck": "Kumena",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-07-15",
+            "playerCount": 3,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-07-23",
+            "playerCount": 4,
+            "deck": "Queen Marchesa",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-07-23",
+            "playerCount": 4,
+            "deck": "Teysa Karlov",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-07-23",
+            "playerCount": 4,
+            "deck": "Tazri",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-07-25",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-07-25",
+            "playerCount": 5,
+            "deck": "Grenzo",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-07-25",
+            "playerCount": 5,
+            "deck": "Teysa Karlov",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-07-25",
+            "playerCount": 5,
+            "deck": "Tazri",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-07-25",
+            "playerCount": 5,
+            "deck": "Tazri",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-07",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": "Kainskind!"
+        },
+        {
+            "playedAt": "2021-08-07",
+            "playerCount": 4,
+            "deck": "Kumena",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-07",
+            "playerCount": 4,
+            "deck": "Najeela",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-07",
+            "playerCount": 4,
+            "deck": "Zedruu",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-07",
+            "playerCount": 5,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-07",
+            "playerCount": 5,
+            "deck": "Kumena",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-07",
+            "playerCount": 5,
+            "deck": "Chainer",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-07",
+            "playerCount": 5,
+            "deck": "Windgrace",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-07",
+            "playerCount": 5,
+            "deck": "Chainer",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-14",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 4,
+            "notes": "Erstes Mal Commander Kompass!"
+        },
+        {
+            "playedAt": "2021-08-14",
+            "playerCount": 3,
+            "deck": "Estrid",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-14",
+            "playerCount": 3,
+            "deck": "Windgrace",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-16",
+            "playerCount": 4,
+            "deck": "Chainer",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-16",
+            "playerCount": 4,
+            "deck": "Yuriko",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-18",
+            "playerCount": 4,
+            "deck": "Oloro",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-18",
+            "playerCount": 4,
+            "deck": "Tazri",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-18",
+            "playerCount": 4,
+            "deck": "UR Spellslinger",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-22",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": "Stax..."
+        },
+        {
+            "playedAt": "2021-08-22",
+            "playerCount": 4,
+            "deck": "Akiri",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-24",
+            "playerCount": 4,
+            "deck": "Odric",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-29",
+            "playerCount": 4,
+            "deck": "Depala",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-29",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-30",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-30",
+            "playerCount": 4,
+            "deck": "Queen Marchesa",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-08-30",
+            "playerCount": 3,
+            "deck": "Muzzio",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-09-03",
+            "playerCount": 4,
+            "deck": "Teysa Karlov",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-09-03",
+            "playerCount": 3,
+            "deck": "Yarok",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-09-04",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-09-04",
+            "playerCount": 4,
+            "deck": "Tazri",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-09-04",
+            "playerCount": 4,
+            "deck": "Green Stompy",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-09-12",
+            "playerCount": 4,
+            "deck": "UR Spellslinger",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-09-12",
+            "playerCount": 4,
+            "deck": "Hapatra",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-09-12",
+            "playerCount": 4,
+            "deck": "Queen Marchesa",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-09-15",
+            "playerCount": 4,
+            "deck": "Najeela",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": "edh fight club powerlevel"
+        },
+        {
+            "playedAt": "2021-09-15",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-09-15",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-09-16",
+            "playerCount": 4,
+            "deck": "Muzzio",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-09-16",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-09-17",
+            "playerCount": 4,
+            "deck": "Hapatra",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-09-22",
+            "playerCount": 4,
+            "deck": "Odric",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-09-22",
+            "playerCount": 4,
+            "deck": "Oloro",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-10-06",
+            "playerCount": 4,
+            "deck": "Queen Marchesa",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": "erstes mal wieder in der Uni :)"
+        },
+        {
+            "playedAt": "2021-10-06",
+            "playerCount": 4,
+            "deck": "Kumena",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-10-08",
+            "playerCount": 4,
+            "deck": "Tazri",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-10-08",
+            "playerCount": 4,
+            "deck": "Chainer",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-10-10",
+            "playerCount": 3,
+            "deck": "Green Stompy",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-10-10",
+            "playerCount": 3,
+            "deck": "Grenzo",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-10-10",
+            "playerCount": 5,
+            "deck": "Counters",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-10-10",
+            "playerCount": 5,
+            "deck": "Depala",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-10-10",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": "ging viel zu lange"
+        },
+        {
+            "playedAt": "2021-10-23",
+            "playerCount": 4,
+            "deck": "Chainer",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-10-23",
+            "playerCount": 4,
+            "deck": "Yuriko",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-10-23",
+            "playerCount": 4,
+            "deck": "Muzzio",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-10-24",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-10-26",
+            "playerCount": 4,
+            "deck": "Muzzio",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-10-26",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-10-26",
+            "playerCount": 4,
+            "deck": "Xyris",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-11-04",
+            "playerCount": 5,
+            "deck": "None",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": null,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-11-04",
+            "playerCount": 5,
+            "deck": "Tazri",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-11-09",
+            "playerCount": 5,
+            "deck": "Odric",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-11-09",
+            "playerCount": 5,
+            "deck": "Yarok",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-11-09",
+            "playerCount": 4,
+            "deck": "Teysa Karlov",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-11-18",
+            "playerCount": 5,
+            "deck": "Akiri",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-11-18",
+            "playerCount": 5,
+            "deck": "Chainer",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-11-18",
+            "playerCount": 5,
+            "deck": "Teysa Karlov",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-11-18",
+            "playerCount": 5,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-11-23",
+            "playerCount": 4,
+            "deck": "Zedruu",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-11-23",
+            "playerCount": 5,
+            "deck": "Hapatra",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-11-23",
+            "playerCount": 5,
+            "deck": "UR Spellslinger",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-12-02",
+            "playerCount": 3,
+            "deck": "Chainer",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": "Tabeltop sim :D"
+        },
+        {
+            "playedAt": "2021-12-02",
+            "playerCount": 3,
+            "deck": "None",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": "Lol, daxos"
+        },
+        {
+            "playedAt": "2021-12-10",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-12-10",
+            "playerCount": 4,
+            "deck": "Oloro",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-12-29",
+            "playerCount": 4,
+            "deck": "Green Stompy",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-12-29",
+            "playerCount": 4,
+            "deck": "Kumena",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2021-12-29",
+            "playerCount": 4,
+            "deck": "Akiri",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-01-14",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-01-14",
+            "playerCount": 4,
+            "deck": "Queen Marchesa",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-01-14",
+            "playerCount": 4,
+            "deck": "Yarok",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-02-05",
+            "playerCount": 4,
+            "deck": "Depala",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-02-05",
+            "playerCount": 4,
+            "deck": "Teysa Karlov",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-02-05",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-02-09",
+            "playerCount": 4,
+            "deck": "Hapatra",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-02-09",
+            "playerCount": 4,
+            "deck": "Green Stompy",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-02-19",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 4,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-02-19",
+            "playerCount": 4,
+            "deck": "Muzzio",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-02-25",
+            "playerCount": 4,
+            "deck": "Green Stompy",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-02-25",
+            "playerCount": 4,
+            "deck": "Akiri",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-02-25",
+            "playerCount": 4,
+            "deck": "Oloro",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-03-10",
+            "playerCount": 3,
+            "deck": "Queen Marchesa",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-03-10",
+            "playerCount": 3,
+            "deck": "Chainer",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-03-10",
+            "playerCount": 3,
+            "deck": "Estrid",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-03-10",
+            "playerCount": 3,
+            "deck": "Esika",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-03-30",
+            "playerCount": 4,
+            "deck": "Muzzio",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-03-30",
+            "playerCount": 4,
+            "deck": "UR Spellslinger",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-03-30",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-04-13",
+            "playerCount": 4,
+            "deck": "Hapatra",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-04-13",
+            "playerCount": 4,
+            "deck": "UR Spellslinger",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-04-20",
+            "playerCount": 3,
+            "deck": "Chainer",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-04-20",
+            "playerCount": 3,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-04-28",
+            "playerCount": 4,
+            "deck": "Depala",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-04-28",
+            "playerCount": 4,
+            "deck": "Grenzo",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-04-28",
+            "playerCount": 5,
+            "deck": "Kumena",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-04-28",
+            "playerCount": 5,
+            "deck": "Queen Marchesa",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-05-03",
+            "playerCount": 4,
+            "deck": "Yuriko",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-05-03",
+            "playerCount": 4,
+            "deck": "Chainer",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-05-12",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-05-12",
+            "playerCount": 4,
+            "deck": "Oloro",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-05-12",
+            "playerCount": 4,
+            "deck": "Teysa Karlov",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-05-17",
+            "playerCount": 3,
+            "deck": "Doggo",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-05-17",
+            "playerCount": 4,
+            "deck": "Akiri",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-05-17",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-05-17",
+            "playerCount": 4,
+            "deck": "Doggo",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 5,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-05-26",
+            "playerCount": 5,
+            "deck": "Odric",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-05-31",
+            "playerCount": 4,
+            "deck": "Doggo",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-06-04",
+            "playerCount": 4,
+            "deck": "Doggo",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-06-04",
+            "playerCount": 4,
+            "deck": "Teysa Karlov",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-06-04",
+            "playerCount": 4,
+            "deck": "Teysa Karlov",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 4,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-06-05",
+            "playerCount": 4,
+            "deck": "Tazri",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-06-15",
+            "playerCount": 5,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-06-15",
+            "playerCount": 5,
+            "deck": "Zedruu",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-06-15",
+            "playerCount": 5,
+            "deck": "Chainer",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-06-15",
+            "playerCount": 5,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-07-24",
+            "playerCount": 4,
+            "deck": "Odric",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-07-24",
+            "playerCount": 4,
+            "deck": "Green Stompy",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-07-24",
+            "playerCount": 3,
+            "deck": "Teysa Karlov",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-07-31",
+            "playerCount": 4,
+            "deck": "Doggo",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 5,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-07-31",
+            "playerCount": 4,
+            "deck": "Tazri",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-08-13",
+            "playerCount": 3,
+            "deck": "Muzzio",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": "combo :("
+        },
+        {
+            "playedAt": "2022-08-13",
+            "playerCount": 3,
+            "deck": "Esika",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-08-13",
+            "playerCount": 3,
+            "deck": "Yuriko",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-08-13",
+            "playerCount": 3,
+            "deck": "Yarok",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-08-13",
+            "playerCount": 3,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-08-13",
+            "playerCount": 3,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-08-13",
+            "playerCount": 3,
+            "deck": "Doggo",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-09-03",
+            "playerCount": 4,
+            "deck": "Depala",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-09-03",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-09-03",
+            "playerCount": 3,
+            "deck": "UR Spellslinger",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-09-03",
+            "playerCount": 3,
+            "deck": "Green Stompy",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-09-16",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-09-16",
+            "playerCount": 4,
+            "deck": "Akiri",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-09-16",
+            "playerCount": 4,
+            "deck": "Doggo",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 4,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-10-01",
+            "playerCount": 4,
+            "deck": "Kumena",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-10-01",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-10-01",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-10-12",
+            "playerCount": 4,
+            "deck": "Queen Marchesa",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-10-12",
+            "playerCount": 4,
+            "deck": "Doggo",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-10-12",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-10-14",
+            "playerCount": 6,
+            "deck": "Queen Marchesa",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-10-14",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-10-14",
+            "playerCount": 4,
+            "deck": "Doggo",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 4,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-10-15",
+            "playerCount": 4,
+            "deck": "Chainer",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-10-15",
+            "playerCount": 5,
+            "deck": "Tazri",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-10-15",
+            "playerCount": 5,
+            "deck": "Teysa Karlov",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-10-22",
+            "playerCount": 3,
+            "deck": "Akiri",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-10-26",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-10-26",
+            "playerCount": 4,
+            "deck": "Yarok",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-10-26",
+            "playerCount": 4,
+            "deck": "Green Stompy",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-10-26",
+            "playerCount": 4,
+            "deck": "Oloro",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-11-01",
+            "playerCount": 4,
+            "deck": "None",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-11-04",
+            "playerCount": 4,
+            "deck": "Queen Marchesa",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-11-04",
+            "playerCount": 4,
+            "deck": "Muzzio",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-11-04",
+            "playerCount": 4,
+            "deck": "Hapatra",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-11-04",
+            "playerCount": 4,
+            "deck": "Depala",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-11-13",
+            "playerCount": 3,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-11-18",
+            "playerCount": 4,
+            "deck": "Zedruu",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-11-18",
+            "playerCount": 4,
+            "deck": "Doggo",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 4,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-11-18",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-11-22",
+            "playerCount": 4,
+            "deck": "Odric",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-11-22",
+            "playerCount": 5,
+            "deck": "Teysa Karlov",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-11-22",
+            "playerCount": 4,
+            "deck": "Kumena",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-11-22",
+            "playerCount": 3,
+            "deck": "Oloro",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-11-27",
+            "playerCount": 3,
+            "deck": "Depala",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-11-27",
+            "playerCount": 3,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-11-27",
+            "playerCount": 3,
+            "deck": "Yarok",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-11-27",
+            "playerCount": 3,
+            "deck": "Green Stompy",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-11-27",
+            "playerCount": 3,
+            "deck": "Chainer",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-12-20",
+            "playerCount": 3,
+            "deck": "Kumena",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-12-20",
+            "playerCount": 3,
+            "deck": "Kumena",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-12-20",
+            "playerCount": 3,
+            "deck": "Estrid",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2022-12-20",
+            "playerCount": 3,
+            "deck": "Muzzio",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-01-20",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-01-20",
+            "playerCount": 4,
+            "deck": "Teysa Karlov",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-02-15",
+            "playerCount": 3,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-02-15",
+            "playerCount": 4,
+            "deck": "UR Spellslinger",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-02-15",
+            "playerCount": 4,
+            "deck": "Odric",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-02-15",
+            "playerCount": 4,
+            "deck": "Yarok",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-03-15",
+            "playerCount": 4,
+            "deck": "Green Stompy",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-03-15",
+            "playerCount": 5,
+            "deck": "Chainer",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-03-15",
+            "playerCount": 3,
+            "deck": "Depala",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-03-19",
+            "playerCount": 4,
+            "deck": "Doggo",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-03-19",
+            "playerCount": 3,
+            "deck": "Hapatra",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-04-01",
+            "playerCount": 5,
+            "deck": "Kumena",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-04-01",
+            "playerCount": 5,
+            "deck": "Esika",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-04-12",
+            "playerCount": 4,
+            "deck": "Najeela",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-04-12",
+            "playerCount": 5,
+            "deck": "Najeela",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-04-12",
+            "playerCount": 4,
+            "deck": "Chainer",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-04-15",
+            "playerCount": 6,
+            "deck": "Green Stompy",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-04-16",
+            "playerCount": 8,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-04-16",
+            "playerCount": 4,
+            "deck": "Queen Marchesa",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-04-18",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-04-18",
+            "playerCount": 3,
+            "deck": "Muzzio",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-04-18",
+            "playerCount": 3,
+            "deck": "Yuriko",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-04-22",
+            "playerCount": 3,
+            "deck": "Estrid",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-04-22",
+            "playerCount": 4,
+            "deck": "Tazri",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": "Mit Lukas :D"
+        },
+        {
+            "playedAt": "2023-04-22",
+            "playerCount": 3,
+            "deck": "Teysa Karlov",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-04-22",
+            "playerCount": 3,
+            "deck": "Doggo",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-05-01",
+            "playerCount": 3,
+            "deck": "Najeela",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-05-01",
+            "playerCount": 3,
+            "deck": "Chainer",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-05-01",
+            "playerCount": 6,
+            "deck": "Counters",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-06-07",
+            "playerCount": 3,
+            "deck": "Hapatra",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-06-07",
+            "playerCount": 3,
+            "deck": "Estrid",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-06-10",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-06-10",
+            "playerCount": 4,
+            "deck": "Queen Marchesa",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-06-16",
+            "playerCount": 7,
+            "deck": "Esika",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-06-17",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-06-17",
+            "playerCount": 3,
+            "deck": "Akiri",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-06-17",
+            "playerCount": 3,
+            "deck": "None",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-06-18",
+            "playerCount": 3,
+            "deck": "Queen Marchesa",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-06-21",
+            "playerCount": 3,
+            "deck": "Najeela",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-06-21",
+            "playerCount": 3,
+            "deck": "Green Stompy",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-06-21",
+            "playerCount": 3,
+            "deck": "Akiri",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-07-06",
+            "playerCount": 3,
+            "deck": "Chainer",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-07-06",
+            "playerCount": 4,
+            "deck": "Oloro",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-08-10",
+            "playerCount": 3,
+            "deck": "Tor Wauki",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-08-10",
+            "playerCount": 3,
+            "deck": "Tor Wauki",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-08-10",
+            "playerCount": 3,
+            "deck": "Odric",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-08-10",
+            "playerCount": 3,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-08-23",
+            "playerCount": 4,
+            "deck": "Doggo",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-08-23",
+            "playerCount": 4,
+            "deck": "Yarok",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-08-23",
+            "playerCount": 4,
+            "deck": "UR Spellslinger",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-09-06",
+            "playerCount": 3,
+            "deck": "Queen Marchesa",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-09-06",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-09-06",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-09-13",
+            "playerCount": 4,
+            "deck": "Tor Wauki",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-09-29",
+            "playerCount": 4,
+            "deck": "Teysa Karlov",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-10-13",
+            "playerCount": 4,
+            "deck": "Hapatra",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-10-13",
+            "playerCount": 4,
+            "deck": "Doggo",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-10-27",
+            "playerCount": 4,
+            "deck": "Tazri",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-10-27",
+            "playerCount": 4,
+            "deck": "Kumena",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-10-27",
+            "playerCount": 4,
+            "deck": "Green Stompy",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-10-31",
+            "playerCount": 4,
+            "deck": "Tor Wauki",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-10-31",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-11-04",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-11-18",
+            "playerCount": 4,
+            "deck": "Zedruu",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-11-18",
+            "playerCount": 4,
+            "deck": "Tazri",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-11-24",
+            "playerCount": 4,
+            "deck": "Odric",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-12-01",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 5,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-12-29",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-12-29",
+            "playerCount": 4,
+            "deck": "Yarok",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-12-29",
+            "playerCount": 4,
+            "deck": "Akiri",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2023-12-29",
+            "playerCount": 4,
+            "deck": "Chainer",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-01-03",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-01-03",
+            "playerCount": 4,
+            "deck": "Muzzio",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-01-03",
+            "playerCount": 4,
+            "deck": "Oloro",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-01-03",
+            "playerCount": 4,
+            "deck": "Depala",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-01-05",
+            "playerCount": 4,
+            "deck": "Queen Marchesa",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-01-05",
+            "playerCount": 4,
+            "deck": "Hapatra",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-01-05",
+            "playerCount": 4,
+            "deck": "Tor Wauki",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-01-12",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-01-12",
+            "playerCount": 4,
+            "deck": "Tazri",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-01-12",
+            "playerCount": 4,
+            "deck": "Odric",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-01-12",
+            "playerCount": 3,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-01-26",
+            "playerCount": 5,
+            "deck": "Green Stompy",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-01-26",
+            "playerCount": 4,
+            "deck": "Doggo",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-01-26",
+            "playerCount": 4,
+            "deck": "Kumena",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-02-09",
+            "playerCount": 3,
+            "deck": "Muzzio",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-02-09",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-02-09",
+            "playerCount": 4,
+            "deck": "Teysa Karlov",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-02-16",
+            "playerCount": 4,
+            "deck": "Oloro",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-02-16",
+            "playerCount": 4,
+            "deck": "Green Stompy",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-03-01",
+            "playerCount": 4,
+            "deck": "UR Spellslinger",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-03-01",
+            "playerCount": 4,
+            "deck": "Akiri",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-03-08",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-03-08",
+            "playerCount": 3,
+            "deck": "Chainer",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-03-15",
+            "playerCount": 4,
+            "deck": "Yarok",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-03-15",
+            "playerCount": 4,
+            "deck": "Yuriko",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-03-15",
+            "playerCount": 4,
+            "deck": "Tor Wauki",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-03-15",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-03-22",
+            "playerCount": 4,
+            "deck": "Odric",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-03-22",
+            "playerCount": 3,
+            "deck": "Kumena",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-04-05",
+            "playerCount": 3,
+            "deck": "Muzzio",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-04-21",
+            "playerCount": 6,
+            "deck": "Akiri",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-04-21",
+            "playerCount": 6,
+            "deck": "Doggo",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-04-21",
+            "playerCount": 3,
+            "deck": "Akiri",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-05-03",
+            "playerCount": 4,
+            "deck": "Evelyn",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-05-03",
+            "playerCount": 4,
+            "deck": "Tameshi",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-05-10",
+            "playerCount": 4,
+            "deck": "Tazri",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-05-10",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-05-17",
+            "playerCount": 4,
+            "deck": "Evelyn",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-05-17",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-05-17",
+            "playerCount": 4,
+            "deck": "Naya Equipments",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-05-25",
+            "playerCount": 4,
+            "deck": "Zedruu",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-05-25",
+            "playerCount": 4,
+            "deck": "Chainer",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-05-25",
+            "playerCount": 4,
+            "deck": "Oloro",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-06-05",
+            "playerCount": 4,
+            "deck": "Green Stompy",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-06-05",
+            "playerCount": 4,
+            "deck": "Hapatra",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-06-15",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-06-15",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-06-21",
+            "playerCount": 4,
+            "deck": "Teysa Karlov",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-06-21",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-07-05",
+            "playerCount": 4,
+            "deck": "Rosheen",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-07-05",
+            "playerCount": 4,
+            "deck": "Rosheen",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-07-05",
+            "playerCount": 4,
+            "deck": "Queen Marchesa",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-07-12",
+            "playerCount": 4,
+            "deck": "Tameshi",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-07-12",
+            "playerCount": 4,
+            "deck": "Rosheen",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-07-12",
+            "playerCount": 4,
+            "deck": "Muzzio",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-07-12",
+            "playerCount": 3,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-07-19",
+            "playerCount": 3,
+            "deck": "Rosheen",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-07-19",
+            "playerCount": 3,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-07-19",
+            "playerCount": 3,
+            "deck": "Najeela",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-08-02",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-08-02",
+            "playerCount": 4,
+            "deck": "Yarok",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-08-02",
+            "playerCount": 4,
+            "deck": "Evelyn",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-08-17",
+            "playerCount": 4,
+            "deck": "Doggo",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 5,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-08-17",
+            "playerCount": 4,
+            "deck": "Najeela",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-08-17",
+            "playerCount": 4,
+            "deck": "Kumena",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-08-28",
+            "playerCount": 3,
+            "deck": "Rosheen",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-08-28",
+            "playerCount": 4,
+            "deck": "Green Stompy",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-08-28",
+            "playerCount": 3,
+            "deck": "Tameshi",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-08-28",
+            "playerCount": 4,
+            "deck": "Tazri",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-09-06",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-09-06",
+            "playerCount": 4,
+            "deck": "Teysa Karlov",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-09-06",
+            "playerCount": 4,
+            "deck": "Tor Wauki",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-09-21",
+            "playerCount": 3,
+            "deck": "Oloro",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-09-21",
+            "playerCount": 4,
+            "deck": "Grenzo",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-09-21",
+            "playerCount": 4,
+            "deck": "Yarok",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-09-21",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-09-27",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-09-27",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-09-27",
+            "playerCount": 4,
+            "deck": "Doggo",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-10-04",
+            "playerCount": 4,
+            "deck": "Hapatra",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-10-04",
+            "playerCount": 4,
+            "deck": "Chainer",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-10-04",
+            "playerCount": 4,
+            "deck": "Naya Equipments",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-10-11",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-10-11",
+            "playerCount": 4,
+            "deck": "Yuriko",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-10-11",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-10-11",
+            "playerCount": 4,
+            "deck": "Rosheen",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-10-11",
+            "playerCount": 4,
+            "deck": "Yuriko",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-10-18",
+            "playerCount": 4,
+            "deck": "Kumena",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-10-18",
+            "playerCount": 3,
+            "deck": "Najeela",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-10-18",
+            "playerCount": 3,
+            "deck": "Teysa Karlov",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-10-18",
+            "playerCount": 4,
+            "deck": "Evelyn",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-10-18",
+            "playerCount": 3,
+            "deck": "Kumena",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-10-31",
+            "playerCount": 4,
+            "deck": "Yarok",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-10-31",
+            "playerCount": 3,
+            "deck": "Naya Equipments",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-10-31",
+            "playerCount": 3,
+            "deck": "Teysa Karlov",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-10-31",
+            "playerCount": 3,
+            "deck": "Depala",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-10-31",
+            "playerCount": 3,
+            "deck": "Teysa Karlov",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-11-10",
+            "playerCount": 4,
+            "deck": "Tor Wauki",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-11-15",
+            "playerCount": 4,
+            "deck": "Toughness Matters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-11-15",
+            "playerCount": 4,
+            "deck": "Evelyn",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-11-15",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-11-16",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-11-16",
+            "playerCount": 4,
+            "deck": "Muzzio",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-11-22",
+            "playerCount": 3,
+            "deck": "Toughness Matters",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-11-22",
+            "playerCount": 4,
+            "deck": "Chainer",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-11-22",
+            "playerCount": 4,
+            "deck": "Toughness Matters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-11-22",
+            "playerCount": 4,
+            "deck": "Tazri",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-11-22",
+            "playerCount": 4,
+            "deck": "Yarok",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-11-29",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-12-06",
+            "playerCount": 4,
+            "deck": "Toughness Matters",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-12-06",
+            "playerCount": 4,
+            "deck": "Doggo",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-12-06",
+            "playerCount": 4,
+            "deck": "Kumena",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-12-15",
+            "playerCount": 4,
+            "deck": "Toughness Matters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-12-21",
+            "playerCount": 4,
+            "deck": "Teysa Karlov",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-12-21",
+            "playerCount": 4,
+            "deck": "Najeela",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-12-21",
+            "playerCount": 4,
+            "deck": "Tameshi",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-12-27",
+            "playerCount": 4,
+            "deck": "Rosheen",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-12-27",
+            "playerCount": 4,
+            "deck": "Yarok",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2024-12-27",
+            "playerCount": 4,
+            "deck": "Green Stompy",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-01-10",
+            "playerCount": 4,
+            "deck": "Toughness Matters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-01-10",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-01-17",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-01-17",
+            "playerCount": 3,
+            "deck": "Oloro",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-01-17",
+            "playerCount": 4,
+            "deck": "Chainer",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-01-17",
+            "playerCount": 4,
+            "deck": "UR Spellslinger",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-01-18",
+            "playerCount": 4,
+            "deck": "Naya Equipments",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-01-18",
+            "playerCount": 4,
+            "deck": "Depala",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-01-24",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-01-24",
+            "playerCount": 4,
+            "deck": "Rosheen",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-01-24",
+            "playerCount": 4,
+            "deck": "Doggo",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-02-21",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 4,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-02-21",
+            "playerCount": 4,
+            "deck": "Muzzio",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-02-21",
+            "playerCount": 4,
+            "deck": "Teysa Karlov",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-02-22",
+            "playerCount": 4,
+            "deck": "Rosheen",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": "Spelltable mit Nico :3"
+        },
+        {
+            "playedAt": "2025-02-22",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 5,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-02-28",
+            "playerCount": 4,
+            "deck": "Depala",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-02-28",
+            "playerCount": 4,
+            "deck": "Hapatra",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-02-28",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-02-28",
+            "playerCount": 4,
+            "deck": "Naya Equipments",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-03-01",
+            "playerCount": 4,
+            "deck": "Tor Wauki",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-03-01",
+            "playerCount": 4,
+            "deck": "Kumena",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-03-01",
+            "playerCount": 4,
+            "deck": "Yarok",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-03-07",
+            "playerCount": 3,
+            "deck": "Oloro",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-03-07",
+            "playerCount": 3,
+            "deck": "Green Stompy",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-03-07",
+            "playerCount": 3,
+            "deck": "Evelyn",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-03-07",
+            "playerCount": 3,
+            "deck": "Teysa Karlov",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-03-14",
+            "playerCount": 3,
+            "deck": "Toughness Matters",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-03-14",
+            "playerCount": 4,
+            "deck": "Najeela",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-03-14",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-03-14",
+            "playerCount": 4,
+            "deck": "Chainer",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-03-14",
+            "playerCount": 4,
+            "deck": "Toughness Matters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-03-21",
+            "playerCount": 4,
+            "deck": "Eldrazi",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-03-21",
+            "playerCount": 4,
+            "deck": "Odric",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-03-28",
+            "playerCount": 4,
+            "deck": "Eldrazi",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-03-28",
+            "playerCount": 4,
+            "deck": "Queen Marchesa",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-03-28",
+            "playerCount": 4,
+            "deck": "Doggo",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-04-11",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-04-11",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-04-11",
+            "playerCount": 4,
+            "deck": "Eldrazi",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-04-25",
+            "playerCount": 4,
+            "deck": "Najeela",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-04-25",
+            "playerCount": 4,
+            "deck": "Hapatra",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-04-25",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-04-25",
+            "playerCount": 4,
+            "deck": "Chainer",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-05-03",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": "Online mit Nico"
+        },
+        {
+            "playedAt": "2025-05-03",
+            "playerCount": 4,
+            "deck": "Yuriko",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-05-09",
+            "playerCount": 4,
+            "deck": "Naya Equipments",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-05-09",
+            "playerCount": 4,
+            "deck": "Teysa Karlov",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-05-09",
+            "playerCount": 3,
+            "deck": "Green Stompy",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-05-09",
+            "playerCount": 3,
+            "deck": "Teysa Karlov",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-05-16",
+            "playerCount": 4,
+            "deck": "UR Spellslinger",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-05-16",
+            "playerCount": 4,
+            "deck": "Eldrazi",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-05-23",
+            "playerCount": 4,
+            "deck": "Tazri",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-05-23",
+            "playerCount": 4,
+            "deck": "Rosheen",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-05-23",
+            "playerCount": 4,
+            "deck": "Naya Equipments",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-05-23",
+            "playerCount": 4,
+            "deck": "Muzzio",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-05-24",
+            "playerCount": 5,
+            "deck": "Eldrazi",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-05-24",
+            "playerCount": 5,
+            "deck": "Esika",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-05-24",
+            "playerCount": 5,
+            "deck": "Naya Equipments",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-05-25",
+            "playerCount": 5,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-05-25",
+            "playerCount": 4,
+            "deck": "Queen Marchesa",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-05-30",
+            "playerCount": 4,
+            "deck": "Oloro",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-05-30",
+            "playerCount": 4,
+            "deck": "Yarok",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-05-30",
+            "playerCount": 4,
+            "deck": "Evelyn",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-05-30",
+            "playerCount": 4,
+            "deck": "Chainer",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-05-30",
+            "playerCount": 4,
+            "deck": "Yarok",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-06-06",
+            "playerCount": 3,
+            "deck": "Najeela",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-06-06",
+            "playerCount": 4,
+            "deck": "Odric",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-06-27",
+            "playerCount": 4,
+            "deck": "Hapatra",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-06-27",
+            "playerCount": 4,
+            "deck": "Tazri",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-06-27",
+            "playerCount": 5,
+            "deck": "Eldrazi",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-07-04",
+            "playerCount": 4,
+            "deck": "Kumena",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-07-04",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-07-04",
+            "playerCount": 4,
+            "deck": "Naya Equipments",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-07-18",
+            "playerCount": 4,
+            "deck": "Rosheen",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-07-18",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-07-18",
+            "playerCount": 4,
+            "deck": "Muzzio",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-08-01",
+            "playerCount": 4,
+            "deck": "Tor Wauki",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-08-01",
+            "playerCount": 4,
+            "deck": "Eldrazi",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-08-01",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-08-09",
+            "playerCount": 4,
+            "deck": "Hapatra",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-08-09",
+            "playerCount": 4,
+            "deck": "Zedruu",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-08-09",
+            "playerCount": 4,
+            "deck": "Green Stompy",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-08-09",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-08-09",
+            "playerCount": 4,
+            "deck": "Yarok",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-08-15",
+            "playerCount": 3,
+            "deck": "Chainer",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-08-15",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-09-05",
+            "playerCount": 4,
+            "deck": "Evelyn",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-09-05",
+            "playerCount": 4,
+            "deck": "Eldrazi",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-09-05",
+            "playerCount": 4,
+            "deck": "Tazri",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-09-05",
+            "playerCount": 3,
+            "deck": "Hapatra",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-09-05",
+            "playerCount": 3,
+            "deck": "Tazri",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-09-12",
+            "playerCount": 4,
+            "deck": "Muzzio",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-09-12",
+            "playerCount": 4,
+            "deck": "Naya Equipments",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-09-12",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-09-12",
+            "playerCount": 4,
+            "deck": "Toughness Matters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-09-12",
+            "playerCount": 4,
+            "deck": "Naya Equipments",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-09-13",
+            "playerCount": 3,
+            "deck": "Yarok",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-09-13",
+            "playerCount": 3,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-09-26",
+            "playerCount": 4,
+            "deck": "Rosheen",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-09-26",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-09-26",
+            "playerCount": 4,
+            "deck": "Chainer",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-09-26",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-09-26",
+            "playerCount": 4,
+            "deck": "Rosheen",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-09-27",
+            "playerCount": 5,
+            "deck": "Eldrazi",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-10-04",
+            "playerCount": 3,
+            "deck": "Eldrazi",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-10-04",
+            "playerCount": 4,
+            "deck": "Yarok",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-10-10",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-10-10",
+            "playerCount": 4,
+            "deck": "Doggo",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-10-10",
+            "playerCount": 4,
+            "deck": "Odric",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-10-17",
+            "playerCount": 4,
+            "deck": "Najeela",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-10-17",
+            "playerCount": 4,
+            "deck": "Green Stompy",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-10-17",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-11-08",
+            "playerCount": 4,
+            "deck": "Tor Wauki",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-11-08",
+            "playerCount": 4,
+            "deck": "Oloro",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-11-08",
+            "playerCount": 4,
+            "deck": "Zedruu",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-11-08",
+            "playerCount": 4,
+            "deck": "Depala",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-11-28",
+            "playerCount": 3,
+            "deck": "Tazri",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-11-28",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-11-28",
+            "playerCount": 4,
+            "deck": "Green Stompy",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-11-28",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2025-12-05",
+            "playerCount": 4,
+            "deck": "Muzzio",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-01-09",
+            "playerCount": 3,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-01-09",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-01-09",
+            "playerCount": 4,
+            "deck": "Eldrazi",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-01-09",
+            "playerCount": 4,
+            "deck": "Teysa Karlov",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-01-09",
+            "playerCount": 3,
+            "deck": "Hapatra",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-01-14",
+            "playerCount": 4,
+            "deck": "Yarok",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-01-14",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-01-17",
+            "playerCount": 5,
+            "deck": "Evelyn",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-01-17",
+            "playerCount": 5,
+            "deck": "Green Stompy",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-01-23",
+            "playerCount": 4,
+            "deck": "Kumena",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-01-23",
+            "playerCount": 4,
+            "deck": "Rosheen",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-02-07",
+            "playerCount": 4,
+            "deck": "Odric",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-02-07",
+            "playerCount": 4,
+            "deck": "Queen Marchesa",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-02-13",
+            "playerCount": 4,
+            "deck": "Tameshi",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-02-13",
+            "playerCount": 4,
+            "deck": "Tazri",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-02-13",
+            "playerCount": 4,
+            "deck": "UR Spellslinger",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-02-20",
+            "playerCount": 3,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-02-27",
+            "playerCount": 4,
+            "deck": "Kumena",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-02-27",
+            "playerCount": 4,
+            "deck": "Kumena",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-02-27",
+            "playerCount": 4,
+            "deck": "Naya Equipments",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-03-06",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-03-06",
+            "playerCount": 4,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-03-13",
+            "playerCount": 4,
+            "deck": "Evelyn",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-03-13",
+            "playerCount": 4,
+            "deck": "Eldrazi",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-03-13",
+            "playerCount": 4,
+            "deck": "Teysa Karlov",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-03-21",
+            "playerCount": 5,
+            "deck": "Eldrazi",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-03-21",
+            "playerCount": 6,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": "Patric hat Simic Dinge getan"
+        },
+        {
+            "playedAt": "2026-03-22",
+            "playerCount": 6,
+            "deck": "Estrid",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-04-10",
+            "playerCount": 4,
+            "deck": "Yarok",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-04-10",
+            "playerCount": 4,
+            "deck": "Muzzio",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-04-10",
+            "playerCount": 4,
+            "deck": "Chainer",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-04-10",
+            "playerCount": 4,
+            "deck": "Yuriko",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-04-10",
+            "playerCount": 4,
+            "deck": "Yarok",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-04-24",
+            "playerCount": 4,
+            "deck": "Green Stompy",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-04-24",
+            "playerCount": 4,
+            "deck": "Doggo",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-04-24",
+            "playerCount": 4,
+            "deck": "Esika",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-05-01",
+            "playerCount": 5,
+            "deck": "Naya Equipments",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": "Sergio :)"
+        },
+        {
+            "playedAt": "2026-05-01",
+            "playerCount": 5,
+            "deck": "Yarok",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-05-01",
+            "playerCount": 5,
+            "deck": "Yarok",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-05-08",
+            "playerCount": 3,
+            "deck": "Tor Wauki",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-05-08",
+            "playerCount": 3,
+            "deck": "Najeela",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 5,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-05-08",
+            "playerCount": 3,
+            "deck": "Rosheen",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-05-08",
+            "playerCount": 4,
+            "deck": "Hapatra",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-05-15",
+            "playerCount": 4,
+            "deck": "Oloro",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-05-15",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-05-22",
+            "playerCount": 4,
+            "deck": "Doggo",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-05-22",
+            "playerCount": 5,
+            "deck": "Windgrace",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-05-22",
+            "playerCount": 5,
+            "deck": "Eldrazi",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-06-10",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-06-27",
+            "playerCount": 4,
+            "deck": "Kumena",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-06-27",
+            "playerCount": 4,
+            "deck": "Estrid",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-06-27",
+            "playerCount": 4,
+            "deck": "UR Spellslinger",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-06-27",
+            "playerCount": 4,
+            "deck": "UR Spellslinger",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-07-03",
+            "playerCount": 3,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-07-03",
+            "playerCount": 3,
+            "deck": "Green Stompy",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 3,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-07-03",
+            "playerCount": 3,
+            "deck": "Zedruu",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-07-03",
+            "playerCount": 4,
+            "deck": "Teysa Karlov",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-07-17",
+            "playerCount": 3,
+            "deck": "Tor Wauki",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-07-17",
+            "playerCount": 5,
+            "deck": "Estrid",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-07-17",
+            "playerCount": 4,
+            "deck": "Odric",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-07-24",
+            "playerCount": 4,
+            "deck": "Oloro",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-07-24",
+            "playerCount": 4,
+            "deck": "Tazri",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-07-24",
+            "playerCount": 4,
+            "deck": "Muzzio",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        }
+    ]
+}

@@ -1,0 +1,14 @@
+{
+    "nodeModulesDir": "manual",
+    "workspace": ["./apps/backend", "./packages/shared"],
+    "fmt": {
+        "indentWidth": 4,
+        "lineWidth": 100,
+        "semiColons": false,
+        "singleQuote": true,
+        "include": ["apps/backend", "packages/shared"]
+    },
+    "lint": {
+        "include": ["apps/backend", "packages/shared"]
+    }
+}

@@ -1,0 +1,137 @@
+import type {
+    CreateGameInput,
+    Dashboard,
+    Deck,
+    DeckPerformance,
+    Game,
+    MonthlyPerformance,
+    SaveDeckInput,
+} from '@commander-journal/shared'
+import { and, asc, desc, eq } from 'drizzle-orm'
+import { db, sqlite } from './client.ts'
+import { decks, games } from './schema.ts'
+
+export function listDecks(ownerId: string, activeOnly = true): Deck[] {
+    const query = db.select().from(decks)
+    const rows = activeOnly
+        ? query
+            .where(and(eq(decks.ownerId, ownerId), eq(decks.active, true)))
+            .orderBy(asc(decks.name))
+            .all()
+        : query
+            .where(eq(decks.ownerId, ownerId))
+            .orderBy(desc(decks.active), asc(decks.name))
+            .all()
+    return rows.map((deck) => ({
+        id: deck.id,
+        name: deck.name,
+        commander: deck.commander,
+        colors: deck.colors,
+        theme: deck.theme,
+        commanderBracket: deck.commanderBracket as Deck['commanderBracket'],
+        active: deck.active,
+        decklistUrl: deck.decklistUrl,
+        notes: deck.notes,
+    }))
+}
+
+export function createDeck(ownerId: string, input: SaveDeckInput): Deck {
+    const id = crypto.randomUUID()
+    db.insert(decks).values({ id, ownerId, ...input }).run()
+    return listDecks(ownerId, false).find((deck) => deck.id === id)!
+}
+
+export function updateDeck(ownerId: string, id: string, input: SaveDeckInput): Deck | null {
+    const result = db.update(decks).set(input).where(
+        and(eq(decks.id, id), eq(decks.ownerId, ownerId)),
+    ).run()
+    if (result.changes === 0) return null
+    return listDecks(ownerId, false).find((deck) => deck.id === id) ?? null
+}
+
+export function listGames(ownerId: string, limit = 10): Game[] {
+    return db
+        .select({
+            id: games.id,
+            playedAt: games.playedAt,
+            playerCount: games.playerCount,
+            result: games.result,
+            wentFirst: games.wentFirst,
+            commanderCasts: games.commanderCasts,
+            notes: games.notes,
+            deckId: decks.id,
+            deckName: decks.name,
+            commander: decks.commander,
+            colors: decks.colors,
+        })
+        .from(games)
+        .innerJoin(decks, eq(games.deckId, decks.id))
+        .where(eq(games.ownerId, ownerId))
+        .orderBy(desc(games.playedAt), desc(games.createdAt))
+        .limit(limit)
+        .all()
+        .map((row) => ({
+            id: row.id,
+            playedAt: row.playedAt,
+            playerCount: row.playerCount,
+            result: row.result,
+            wentFirst: row.wentFirst,
+            commanderCasts: row.commanderCasts,
+            notes: row.notes,
+            deck: {
+                id: row.deckId,
+                name: row.deckName,
+                commander: row.commander,
+                colors: row.colors,
+            },
+        }))
+}
+
+export function createGame(ownerId: string, input: CreateGameInput): Game {
+    const id = crypto.randomUUID()
+    db.insert(games).values({ id, ownerId, ...input }).run()
+    const created = listGames(ownerId, 100).find((game) => game.id === id)
+    if (!created) throw new Error('The game was inserted but could not be read back')
+    return created
+}
+
+interface TotalsRow {
+    games: number
+    wins: number
+    winRate: number
+    averagePlayerCount: number
+    favoriteDeck: string | null
+}
+
+export function getDashboard(ownerId: string): Dashboard {
+    const totals = sqlite.prepare(`
+    SELECT
+      COUNT(*) AS games,
+      COALESCE(SUM(result = 'win'), 0) AS wins,
+      COALESCE(ROUND(100.0 * SUM(result = 'win') / NULLIF(COUNT(*), 0), 1), 0) AS winRate,
+      COALESCE(ROUND(AVG(player_count), 1), 0) AS averagePlayerCount,
+      (SELECT d.name FROM games g JOIN decks d ON d.id = g.deck_id
+       WHERE g.owner_id = ? GROUP BY g.deck_id ORDER BY COUNT(*) DESC, d.name LIMIT 1) AS favoriteDeck
+    FROM games WHERE owner_id = ?
+  `).get(ownerId, ownerId) as unknown as TotalsRow
+
+    const byDeck = sqlite.prepare(`
+    SELECT d.id, d.name, d.colors, COUNT(g.id) AS games,
+      COALESCE(SUM(g.result = 'win'), 0) AS wins,
+      COALESCE(ROUND(100.0 * SUM(g.result = 'win') / NULLIF(COUNT(g.id), 0), 1), 0) AS winRate
+    FROM decks d LEFT JOIN games g ON g.deck_id = d.id
+    WHERE d.owner_id = ? AND d.active = 1 GROUP BY d.id ORDER BY games DESC, d.name
+  `).all(ownerId).map((row) => {
+        const value = row as Record<string, unknown>
+        return { ...value, colors: JSON.parse(String(value.colors)) } as unknown as DeckPerformance
+    })
+
+    const byMonth = sqlite.prepare(`
+    SELECT substr(played_at, 1, 7) AS month, COUNT(*) AS games,
+      SUM(result = 'win') AS wins,
+      ROUND(100.0 * SUM(result = 'win') / COUNT(*), 1) AS winRate
+    FROM games WHERE owner_id = ? GROUP BY month ORDER BY month DESC LIMIT 7
+  `).all(ownerId).reverse() as unknown as MonthlyPerformance[]
+
+    return { totals, byDeck, byMonth, recentGames: listGames(ownerId, 6) }
+}
