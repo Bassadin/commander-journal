@@ -16,11 +16,11 @@
     "dependencies": {
         "@commander-journal/shared": "workspace:*",
         "drizzle-orm": "1.0.0-rc.4",
-        "hono": "^4.13.0",
-        "zod": "^4.1.5"
+        "hono": "4.13.0",
+        "zod": "4.1.5"
     },
     "devDependencies": {
-        "@types/node": "^24.13.3",
+        "@types/node": "24.13.3",
         "drizzle-kit": "1.0.0-rc.4"
     }
 }
