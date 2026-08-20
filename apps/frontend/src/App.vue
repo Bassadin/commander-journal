@@ -56,7 +56,11 @@ onMounted(loadDecks)
                 >
                     <LayoutDashboardIcon /> Overview
                 </RouterLink>
-                <RouterLink :to="{ path: '/', hash: '#recent' }" @click="closeNavigation">
+                <RouterLink
+                    to="/games"
+                    :class="{ active: route.name === 'games' }"
+                    @click="closeNavigation"
+                >
                     <BookOpenIcon /> Game history
                 </RouterLink>
                 <RouterLink

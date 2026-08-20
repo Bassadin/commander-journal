@@ -531,6 +531,41 @@ main {
 .recent-card {
     margin-bottom: 26px;
 }
+.games-page,
+.decks-page {
+    display: grid;
+    gap: 1.5rem;
+}
+.history-filters [data-slot='card-header'] {
+    align-items: center;
+}
+.history-filters [data-slot='card-title'] {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+.form-input {
+    min-height: 2.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background: var(--background);
+    padding: 0 0.75rem;
+}
+.text-button {
+    color: var(--primary);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+.empty-history {
+    padding: 3rem 1rem;
+    color: var(--muted-foreground);
+    text-align: center;
+}
 .recent-card [data-slot='card-content'] {
     padding: 0 20px 10px;
 }
@@ -918,6 +953,9 @@ footer {
     .deck-manager {
         grid-template-columns: 1fr;
     }
+    .filter-grid {
+        grid-template-columns: 1fr 1fr;
+    }
     .deck-card [data-slot='card-content'] {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -931,6 +969,9 @@ footer {
     }
 }
 @media (max-width: 720px) {
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
     .app-shell {
         display: block;
     }

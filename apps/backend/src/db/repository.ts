@@ -4,10 +4,11 @@ import type {
     Deck,
     DeckPerformance,
     Game,
+    GameFilters,
     MonthlyPerformance,
     SaveDeckInput,
 } from '@commander-journal/shared'
-import { and, asc, desc, eq } from 'drizzle-orm'
+import { and, asc, desc, eq, gte, lte } from 'drizzle-orm'
 import { db, sqlite } from './client.ts'
 import { decks, games } from './schema.ts'
 
@@ -49,7 +50,13 @@ export function updateDeck(ownerId: string, id: string, input: SaveDeckInput): D
     return listDecks(ownerId, false).find((deck) => deck.id === id) ?? null
 }
 
-export function listGames(ownerId: string, limit = 10): Game[] {
+export function listGames(ownerId: string, filters: GameFilters = {}): Game[] {
+    const conditions = [eq(games.ownerId, ownerId)]
+    if (filters.deckId) conditions.push(eq(games.deckId, filters.deckId))
+    if (filters.result) conditions.push(eq(games.result, filters.result))
+    if (filters.from) conditions.push(gte(games.playedAt, filters.from))
+    if (filters.to) conditions.push(lte(games.playedAt, filters.to))
+
     return db
         .select({
             id: games.id,
@@ -66,9 +73,9 @@ export function listGames(ownerId: string, limit = 10): Game[] {
         })
         .from(games)
         .innerJoin(decks, eq(games.deckId, decks.id))
-        .where(eq(games.ownerId, ownerId))
+        .where(and(...conditions))
         .orderBy(desc(games.playedAt), desc(games.createdAt))
-        .limit(limit)
+        .limit(filters.limit ?? 10)
         .all()
         .map((row) => ({
             id: row.id,
@@ -90,7 +97,7 @@ export function listGames(ownerId: string, limit = 10): Game[] {
 export function createGame(ownerId: string, input: CreateGameInput): Game {
     const id = crypto.randomUUID()
     db.insert(games).values({ id, ownerId, ...input }).run()
-    const created = listGames(ownerId, 100).find((game) => game.id === id)
+    const created = listGames(ownerId, { limit: 100 }).find((game) => game.id === id)
     if (!created) throw new Error('The game was inserted but could not be read back')
     return created
 }
@@ -133,5 +140,5 @@ export function getDashboard(ownerId: string): Dashboard {
     FROM games WHERE owner_id = ? GROUP BY month ORDER BY month DESC LIMIT 7
   `).all(ownerId).reverse() as unknown as MonthlyPerformance[]
 
-    return { totals, byDeck, byMonth, recentGames: listGames(ownerId, 6) }
+    return { totals, byDeck, byMonth, recentGames: listGames(ownerId, { limit: 6 }) }
 }

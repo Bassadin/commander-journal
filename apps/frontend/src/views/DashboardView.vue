@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Dashboard } from '@commander-journal/shared'
 import { computed, onMounted, ref, watch } from 'vue'
+import { RouterLink } from 'vue-router'
 import {
     BookOpenIcon,
     CalendarDaysIcon,
@@ -198,7 +199,9 @@ onMounted(load)
                         <p class="eyebrow">Latest entries</p>
                         <CardTitle>Recent games</CardTitle>
                     </div>
-                    <Button variant="ghost" size="sm">View all <ChevronRightIcon /></Button>
+                    <Button as-child variant="ghost" size="sm"
+                        ><RouterLink to="/games">View all <ChevronRightIcon /></RouterLink
+                    ></Button>
                 </CardHeader>
                 <CardContent>
                     <div class="table-scroll">

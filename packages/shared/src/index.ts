@@ -45,6 +45,14 @@ export interface CreateGameInput {
     notes: string | null
 }
 
+export interface GameFilters {
+    deckId?: string
+    result?: GameResult
+    from?: string
+    to?: string
+    limit?: number
+}
+
 export interface DeckPerformance {
     id: string
     name: string

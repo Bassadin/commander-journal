@@ -1,9 +1,8 @@
-import type { ApiError, CreateGameInput } from '@commander-journal/shared'
+import type { ApiError, CreateGameInput, GameFilters, GameResult } from '@commander-journal/shared'
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { HTTPException } from 'hono/http-exception'
-import { migrate } from 'drizzle-orm/node-sqlite/migrator'
-import { db } from './db/client.ts'
+import { runMigrations } from './db/client.ts'
 import {
     createDeck,
     createGame,
@@ -16,7 +15,7 @@ import { seedSheetSnapshot } from './db/seed.ts'
 import { createGameSchema, saveDeckSchema } from './validation.ts'
 
 const migrationsFolder = new URL('../drizzle', import.meta.url).pathname
-migrate(db, { migrationsFolder })
+runMigrations(migrationsFolder)
 
 if ((Deno.env.get('SEED_SAMPLE_DATA') ?? 'true') === 'true') {
     seedSheetSnapshot()
@@ -35,8 +34,15 @@ app.get(
 )
 app.get('/api/games', (context) => {
     const requestedLimit = Number(context.req.query('limit') ?? '10')
-    const limit = Number.isFinite(requestedLimit) ? Math.min(Math.max(requestedLimit, 1), 100) : 10
-    return context.json(listGames(localOwnerId, limit))
+    const result = context.req.query('result')
+    const filters: GameFilters = {
+        limit: Number.isFinite(requestedLimit) ? Math.min(Math.max(requestedLimit, 1), 1000) : 10,
+        deckId: context.req.query('deckId') || undefined,
+        result: result === 'win' || result === 'loss' ? result as GameResult : undefined,
+        from: context.req.query('from') || undefined,
+        to: context.req.query('to') || undefined,
+    }
+    return context.json(listGames(localOwnerId, filters))
 })
 app.get('/api/dashboard', (context) => context.json(getDashboard(localOwnerId)))
 

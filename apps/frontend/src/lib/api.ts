@@ -4,6 +4,7 @@ import type {
     Dashboard,
     Deck,
     Game,
+    GameFilters,
     SaveDeckInput,
 } from '@commander-journal/shared'
 
@@ -34,6 +35,16 @@ export const api = {
         request<Deck>('/api/decks', { method: 'POST', body: JSON.stringify(deck) }),
     updateDeck: (id: string, deck: SaveDeckInput) =>
         request<Deck>(`/api/decks/${id}`, { method: 'PATCH', body: JSON.stringify(deck) }),
+    games: (filters: GameFilters = {}) => {
+        const params = new URLSearchParams()
+        if (filters.deckId) params.set('deckId', filters.deckId)
+        if (filters.result) params.set('result', filters.result)
+        if (filters.from) params.set('from', filters.from)
+        if (filters.to) params.set('to', filters.to)
+        if (filters.limit) params.set('limit', String(filters.limit))
+        const query = params.toString()
+        return request<Game[]>(`/api/games${query ? `?${query}` : ''}`)
+    },
     createGame: (game: CreateGameInput) =>
         request<Game>('/api/games', { method: 'POST', body: JSON.stringify(game) }),
 }
