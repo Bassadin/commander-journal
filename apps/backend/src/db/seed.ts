@@ -1,4 +1,4 @@
-import { count } from 'drizzle-orm'
+import { count, eq } from 'drizzle-orm'
 import currentDecksSnapshot from '../../seed/current-decks-snapshot.json' with { type: 'json' }
 import snapshot from '../../seed/google-sheet-snapshot.json' with { type: 'json' }
 import { db } from './client.ts'
@@ -65,14 +65,42 @@ const gameSeeds: NewGameRow[] = records.map((record, index) => ({
     notes: record.notes,
 }))
 
-export function seedSheetSnapshot(): boolean {
-    const [{ value }] = db.select({ value: count() }).from(games).all()
+export function seedSheetSnapshot(
+    ownerId = Deno.env.get('LOCAL_USER_ID') ?? 'local-user',
+): boolean {
+    const [{ value }] = db.select({ value: count() }).from(games).where(
+        eq(games.ownerId, ownerId),
+    ).all()
     if (value > 0) return false
 
+    // Keep the original local-user IDs compatible with existing journals.
+    const prefix = ownerId === 'local-user' ? '' : `${ownerId}:`
+    const existingDecks = db.select({ name: decks.name, id: decks.id }).from(decks).where(
+        eq(decks.ownerId, ownerId),
+    ).all()
+    const existingIds = new Map(existingDecks.map((deck) => [deck.name, deck.id]))
+    const seededIds = new Map(deckSeeds.map((deck) => [
+        deck.id,
+        existingIds.get(deck.name) ?? `${prefix}${deck.id}`,
+    ]))
     db.transaction((tx) => {
-        tx.insert(decks).values(deckSeeds).run()
+        const missingDecks = deckSeeds.filter((deck) => !existingIds.has(deck.name)).map((
+            deck,
+        ) => ({
+            ...deck,
+            id: `${prefix}${deck.id}`,
+            ownerId,
+        }))
+        if (missingDecks.length) tx.insert(decks).values(missingDecks).run()
         for (let offset = 0; offset < gameSeeds.length; offset += 75) {
-            tx.insert(games).values(gameSeeds.slice(offset, offset + 75)).run()
+            tx.insert(games).values(
+                gameSeeds.slice(offset, offset + 75).map((game) => ({
+                    ...game,
+                    id: `${prefix}${game.id}`,
+                    deckId: seededIds.get(game.deckId)!,
+                    ownerId,
+                })),
+            ).run()
         }
     })
     return true

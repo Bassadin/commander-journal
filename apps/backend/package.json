@@ -4,23 +4,24 @@
     "version": "0.1.0",
     "type": "module",
     "scripts": {
-        "dev": "deno run --watch=src,../../packages/shared/src --allow-net --allow-env --allow-read --allow-write src/main.ts",
-        "start": "deno run --allow-net --allow-env --allow-read --allow-write src/main.ts",
+        "dev": "deno run --env-file=../../.env --watch=src,../../packages/shared/src --allow-net --allow-env --allow-read --allow-write src/main.ts",
+        "start": "deno run --env-file=../../.env --allow-net --allow-env --allow-read --allow-write src/main.ts",
         "build": "deno check src/main.ts",
         "check": "deno check src/main.ts",
-        "test": "deno test --allow-env --allow-read --allow-write",
+        "test": "deno test --allow-env --allow-read --allow-write src",
+        "test:coverage": "DENO_DIR=../../node_modules/.cache/deno deno test --allow-env --allow-read --allow-write --coverage=coverage --clean --coverage-threshold=90 src",
         "db:generate": "drizzle-kit generate",
-        "db:migrate": "deno run --allow-env --allow-read --allow-write src/db/migrate.ts",
-        "db:seed": "deno run --allow-env --allow-read --allow-write src/db/seed.ts"
+        "db:migrate": "deno run --env-file=../../.env --allow-env --allow-read --allow-write src/db/migrate.ts",
+        "db:seed": "deno run --env-file=../../.env --allow-env --allow-read --allow-write src/db/seed.ts"
     },
     "dependencies": {
         "@commander-journal/shared": "workspace:*",
         "drizzle-orm": "1.0.0-rc.4",
-        "hono": "4.13.0",
-        "zod": "4.1.5"
+        "hono": "4.13.13",
+        "zod": "4.6.5"
     },
     "devDependencies": {
-        "@types/node": "24.13.3",
+        "@types/node": "24.19.1",
         "drizzle-kit": "1.0.0-rc.4"
     }
 }

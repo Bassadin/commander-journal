@@ -2,7 +2,7 @@ FROM node:24-alpine AS dependencies
 
 ENV PNPM_HOME=/pnpm
 ENV PATH=$PNPM_HOME:$PATH
-RUN corepack enable && corepack prepare pnpm@10.14.0 --activate
+RUN corepack enable && corepack prepare pnpm@10.34.6 --activate
 WORKDIR /app
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
@@ -16,7 +16,7 @@ COPY . .
 EXPOSE 5173
 CMD ["pnpm", "--filter", "@commander-journal/frontend", "dev", "--host", "0.0.0.0"]
 
-FROM denoland/deno:2.9.4 AS backend-dev
+FROM denoland/deno:2.9.7 AS backend-dev
 USER root
 WORKDIR /app
 COPY --from=dependencies /app/node_modules ./node_modules

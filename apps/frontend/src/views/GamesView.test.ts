@@ -1,0 +1,127 @@
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
+import GamesView from './GamesView.vue'
+import { api } from '@/lib/api'
+import { deck, game } from '../test-fixtures'
+
+vi.mock('@/lib/api', () => ({ api: { games: vi.fn(), decks: vi.fn() } }))
+enableAutoUnmount(afterEach)
+beforeEach(() => {
+    vi.mocked(api.decks).mockResolvedValue([deck])
+    vi.mocked(api.games).mockResolvedValue([game])
+})
+
+it('loads archived deck choices and displays game history', async () => {
+    const wrapper = mount(GamesView)
+    expect(wrapper.text()).toContain('Loading your games')
+    await flushPromises()
+    expect(api.decks).toHaveBeenCalledWith(true)
+    expect(wrapper.find('tbody').text()).toContain('Windgrace')
+    expect(wrapper.find('tbody').text()).toContain('Great game')
+    expect(wrapper.text()).toContain('1 game')
+})
+
+it('applies every filter and clears them', async () => {
+    const wrapper = mount(GamesView)
+    await flushPromises()
+    await wrapper.get('#history-deck').setValue(deck.id)
+    await wrapper.get('#history-result').setValue('loss')
+    await wrapper.get('#history-from').setValue('2026-08-01')
+    await wrapper.get('#history-to').setValue('2026-08-31')
+    await flushPromises()
+    expect(api.games).toHaveBeenLastCalledWith({
+        deckId: deck.id,
+        result: 'loss',
+        from: '2026-08-01',
+        to: '2026-08-31',
+        limit: 1000,
+    })
+    expect(wrapper.text()).toContain('4 active')
+    await wrapper.get('.text-button').trigger('click')
+    await flushPromises()
+    expect(api.games).toHaveBeenLastCalledWith({
+        deckId: '',
+        result: undefined,
+        from: '',
+        to: '',
+        limit: 1000,
+    })
+})
+
+it('refreshes history after a game is logged', async () => {
+    const wrapper = mount(GamesView, { props: { refreshKey: 0 } })
+    await flushPromises()
+    vi.mocked(api.games).mockResolvedValue([])
+    await wrapper.setProps({ refreshKey: 1 })
+    await flushPromises()
+    expect(wrapper.text()).toContain('No games match these filters')
+})
+
+it('keeps the newest filter response when requests finish out of order', async () => {
+    let resolveOld!: (games: (typeof game)[]) => void
+    vi.mocked(api.games).mockImplementationOnce(
+        () =>
+            new Promise((resolve) => {
+                resolveOld = resolve
+            }),
+    )
+    const wrapper = mount(GamesView)
+    await flushPromises()
+    vi.mocked(api.games).mockResolvedValue([])
+    await wrapper.get('#history-result').setValue('loss')
+    await flushPromises()
+    resolveOld([game])
+    await flushPromises()
+    expect(wrapper.text()).toContain('No games match these filters')
+    expect(wrapper.find('tbody').exists()).toBe(false)
+})
+
+it('ignores a stale request error and continues without deck choices', async () => {
+    let rejectOld!: (error: Error) => void
+    vi.mocked(api.decks).mockRejectedValue(new Error('Decks unavailable'))
+    vi.mocked(api.games).mockImplementationOnce(
+        () =>
+            new Promise((_, reject) => {
+                rejectOld = reject
+            }),
+    )
+    const wrapper = mount(GamesView)
+    await flushPromises()
+    await wrapper.get('#history-result').setValue('win')
+    await flushPromises()
+    rejectOld(new Error('Old request failed'))
+    await flushPromises()
+    expect(wrapper.find('tbody').exists()).toBe(true)
+    expect(wrapper.text()).not.toContain('Old request failed')
+})
+
+it('displays errors, including a fallback for non-Error rejections', async () => {
+    vi.mocked(api.games)
+        .mockRejectedValueOnce(new Error('API unavailable'))
+        .mockRejectedValueOnce('failure')
+    const wrapper = mount(GamesView, { props: { refreshKey: 0 } })
+    await flushPromises()
+    expect(wrapper.text()).toContain('API unavailable')
+    await wrapper.setProps({ refreshKey: 1 })
+    await flushPromises()
+    expect(wrapper.text()).toContain('Could not load the game history')
+})
+
+it('renders losses, unknown casts, blank notes and multiple games', async () => {
+    vi.mocked(api.games).mockResolvedValue([
+        game,
+        {
+            ...game,
+            id: 'game-2',
+            result: 'loss',
+            wentFirst: false,
+            commanderCasts: null,
+            notes: null,
+        },
+    ])
+    const wrapper = mount(GamesView)
+    await flushPromises()
+    expect(wrapper.text()).toContain('2 games')
+    expect(wrapper.findAll('tbody tr')[1]?.text()).toContain('No')
+    expect(wrapper.findAll('tbody tr')[1]?.text()).toContain('—')
+})

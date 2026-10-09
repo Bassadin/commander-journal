@@ -1,0 +1,131 @@
+import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
+import LogGameDialog from './LogGameDialog.vue'
+import { api } from '@/lib/api'
+import { deck, game } from '../test-fixtures'
+
+vi.mock('@/lib/api', () => ({ api: { createGame: vi.fn() } }))
+beforeEach(() => vi.mocked(api.createGame).mockResolvedValue(game))
+afterEach(() => document.body.replaceChildren())
+enableAutoUnmount(afterEach)
+
+async function openDialog(decks = [deck]) {
+    const wrapper = mount(LogGameDialog, { props: { decks }, attachTo: document.body })
+    await wrapper.get('button').trigger('click')
+    await flushPromises()
+    return wrapper
+}
+
+function input(id: string, value: string) {
+    const element = document.querySelector<HTMLInputElement>(`#${id}`)!
+    element.value = value
+    element.dispatchEvent(new Event('input', { bubbles: true }))
+}
+
+async function submit() {
+    document
+        .querySelector('form')!
+        .dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }))
+    await flushPromises()
+}
+
+it('logs a game and preserves unknown casts as null', async () => {
+    const wrapper = await openDialog()
+    input('played-at', '2026-08-05')
+    input('casts', '')
+    input('notes', '  Great finish  ')
+    await flushPromises()
+    await submit()
+    expect(api.createGame).toHaveBeenCalledWith({
+        playedAt: '2026-08-05',
+        playerCount: 4,
+        deckId: deck.id,
+        result: 'loss',
+        wentFirst: false,
+        commanderCasts: null,
+        notes: 'Great finish',
+    })
+    expect(wrapper.emitted('created')).toHaveLength(1)
+})
+
+it('searches commanders and selects decks with the keyboard', async () => {
+    const other = {
+        ...deck,
+        id: 'deck-2',
+        name: 'Blue deck',
+        commander: 'Talrand',
+        commanderBracket: null,
+    }
+    const wrapper = await openDialog([deck, other])
+    const search = document.querySelector<HTMLInputElement>('#deck-search')!
+    search.dispatchEvent(new FocusEvent('focus'))
+    input('deck-search', 'talrand')
+    await flushPromises()
+    expect(document.querySelector('[role=listbox]')?.textContent).toContain('Blue deck')
+    expect(document.querySelector('[role=listbox]')?.textContent).not.toContain('Windgrace')
+    search.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }))
+    search.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true }))
+    search.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    await flushPromises()
+    await submit()
+    expect(api.createGame).toHaveBeenCalledWith(
+        expect.objectContaining({ deckId: other.id, notes: null, commanderCasts: 1 }),
+    )
+    expect(wrapper.emitted('created')).toHaveLength(1)
+})
+
+it('allows clicking a deck option and handles unmatched search text', async () => {
+    await openDialog()
+    input('deck-search', 'unknown commander')
+    await flushPromises()
+    expect(document.body.textContent).toContain('No deck or commander matches')
+    const search = document.querySelector<HTMLInputElement>('#deck-search')!
+    search.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true }))
+    search.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    input('deck-search', 'Windgrace')
+    await flushPromises()
+    document.querySelector<HTMLElement>('[role=option]')!.click()
+    await flushPromises()
+    expect(search.value).toContain('Lord Windgrace')
+    await submit()
+    expect(api.createGame).toHaveBeenCalledWith(expect.objectContaining({ deckId: deck.id }))
+})
+
+it('retains the dialog and reports save failures', async () => {
+    vi.mocked(api.createGame)
+        .mockRejectedValueOnce(new Error('Could not save'))
+        .mockRejectedValueOnce('failure')
+    const wrapper = await openDialog()
+    await submit()
+    expect(document.body.textContent).toContain('Could not save')
+    expect(wrapper.emitted('created')).toBeUndefined()
+    await submit()
+    expect(document.body.textContent).toContain('Could not save the game')
+})
+
+it('disables saving without decks and selects a deck when choices arrive', async () => {
+    const wrapper = await openDialog([])
+    expect(document.querySelector<HTMLButtonElement>('button[type=submit]')?.disabled).toBe(true)
+    await wrapper.setProps({ decks: [deck] })
+    expect(document.querySelector<HTMLButtonElement>('button[type=submit]')?.disabled).toBe(false)
+    await wrapper.setProps({ decks: [{ ...deck, name: 'Renamed' }] })
+    expect(document.querySelector<HTMLInputElement>('#deck-search')?.value).toContain('Renamed')
+})
+
+it('restores the selected label on blur and reopens the list with Enter', async () => {
+    await openDialog()
+    const search = document.querySelector<HTMLInputElement>('#deck-search')!
+    search.dispatchEvent(new FocusEvent('focus'))
+    await flushPromises()
+    search.dispatchEvent(new FocusEvent('focusout', { bubbles: true }))
+    await flushPromises()
+    expect(search.value).toContain('Windgrace')
+    search.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }))
+    await flushPromises()
+    expect(search.getAttribute('aria-expanded')).toBe('true')
+    input('deck-search', 'invalid')
+    await flushPromises()
+    search.dispatchEvent(new FocusEvent('focusout', { bubbles: true }))
+    await flushPromises()
+    expect(search.value).toBe('')
+})

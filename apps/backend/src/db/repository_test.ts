@@ -1,0 +1,157 @@
+import { deepStrictEqual, equal, throws } from 'node:assert/strict'
+import { deckInput, gameInput, resetDatabase, sqlite } from '../test_support.ts'
+
+const { createDeck, updateDeck, listDecks, createGame, listGames, getDashboard } = await import(
+    './repository.ts'
+)
+
+Deno.test('decks are sorted, archived, renamed and isolated by owner', () => {
+    resetDatabase()
+    const first = createDeck('alice', deckInput)
+    const archived = createDeck('alice', { ...deckInput, name: 'Archived', active: false })
+    createDeck('bob', deckInput)
+    deepStrictEqual(listDecks('alice').map((deck) => deck.id), [first.id])
+    deepStrictEqual(listDecks('alice', false).map((deck) => deck.id), [first.id, archived.id])
+    equal(updateDeck('bob', first.id, { ...deckInput, name: 'Stolen' }), null)
+    equal(updateDeck('alice', 'missing', deckInput), null)
+    equal(updateDeck('alice', first.id, { ...deckInput, name: 'Renamed' })?.name, 'Renamed')
+    equal(listDecks('bob')[0].name, 'Windgrace')
+    throws(() => createDeck('bob', deckInput), /already exists/)
+    throws(
+        () => updateDeck('alice', first.id, { ...deckInput, name: 'Archived' }),
+        /already exists/,
+    )
+    equal(
+        updateDeck('alice', archived.id, { ...deckInput, name: 'Archived', active: true })?.active,
+        true,
+    )
+})
+
+Deno.test('games support combined inclusive filters, sorting and limits', () => {
+    resetDatabase()
+    const first = createDeck('alice', deckInput)
+    const second = createDeck('alice', { ...deckInput, name: 'Second' })
+    createGame('alice', gameInput(first.id, { playedAt: '2026-07-31' }))
+    const win = createGame('alice', gameInput(first.id, { playedAt: '2026-08-01' }))
+    const loss = createGame(
+        'alice',
+        gameInput(second.id, { playedAt: '2026-08-31', result: 'loss' }),
+    )
+    createGame('alice', gameInput(second.id, { playedAt: '2026-09-01' }))
+    deepStrictEqual(
+        listGames('alice', { from: '2026-08-01', to: '2026-08-31' }).map((game) => game.id),
+        [loss.id, win.id],
+    )
+    deepStrictEqual(
+        listGames('alice', {
+            deckId: first.id,
+            result: 'win',
+            from: '2026-08-01',
+            to: '2026-08-31',
+        }),
+        [win],
+    )
+    equal(listGames('alice', { limit: 1 }).length, 1)
+    equal(listGames('bob').length, 0)
+})
+
+Deno.test('creating a backdated game works with more than 100 newer games', () => {
+    resetDatabase()
+    const deck = createDeck('alice', deckInput)
+    for (let index = 0; index < 101; index++) createGame('alice', gameInput(deck.id))
+    const old = createGame(
+        'alice',
+        gameInput(deck.id, { playedAt: '2001-01-01', commanderCasts: null }),
+    )
+    equal(old.playedAt, '2001-01-01')
+    equal(old.commanderCasts, null)
+    equal(listGames('alice', { limit: 1000 }).length, 102)
+})
+
+Deno.test('games require an existing deck owned by the caller', () => {
+    resetDatabase()
+    const deck = createDeck('alice', deckInput)
+    throws(() => createGame('bob', gameInput(deck.id)), /choose one of your decks/)
+    throws(() => createGame('alice', gameInput('missing')), /choose one of your decks/)
+    equal(listGames('alice').length, 0)
+    equal(listGames('bob').length, 0)
+})
+
+Deno.test('dashboard computes empty totals and includes unplayed active decks', () => {
+    resetDatabase()
+    deepStrictEqual(JSON.parse(JSON.stringify(getDashboard('alice'))), {
+        totals: { games: 0, wins: 0, winRate: 0, averagePlayerCount: 0, favoriteDeck: null },
+        byDeck: [],
+        byMonth: [],
+        recentGames: [],
+    })
+    const deck = createDeck('alice', deckInput)
+    deepStrictEqual(getDashboard('alice').byDeck, [{
+        id: deck.id,
+        name: deck.name,
+        colors: deck.colors,
+        games: 0,
+        wins: 0,
+        winRate: 0,
+    }])
+})
+
+Deno.test('dashboard rounds statistics, keeps archived history and isolates owners', () => {
+    resetDatabase()
+    const active = createDeck('alice', deckInput)
+    const archived = createDeck('alice', { ...deckInput, name: 'Archived', active: false })
+    const bob = createDeck('bob', deckInput)
+    createGame('alice', gameInput(active.id, { playedAt: '2026-07-01', playerCount: 3 }))
+    createGame('alice', gameInput(active.id, { playedAt: '2026-08-01', result: 'loss' }))
+    createGame(
+        'alice',
+        gameInput(archived.id, { playedAt: '2026-08-02', playerCount: 5, result: 'loss' }),
+    )
+    createGame('bob', gameInput(bob.id))
+    const dashboard = getDashboard('alice')
+    deepStrictEqual({ ...dashboard.totals }, {
+        games: 3,
+        wins: 1,
+        winRate: 33.3,
+        averagePlayerCount: 4,
+        favoriteDeck: 'Windgrace',
+    })
+    equal(dashboard.byDeck.length, 1)
+    deepStrictEqual(dashboard.byDeck[0], {
+        id: active.id,
+        name: active.name,
+        colors: active.colors,
+        games: 2,
+        wins: 1,
+        winRate: 50,
+    })
+    deepStrictEqual(dashboard.byMonth.map((month) => ({ ...month })), [
+        { month: '2026-07', games: 1, wins: 1, winRate: 100 },
+        { month: '2026-08', games: 2, wins: 0, winRate: 0 },
+    ])
+    equal(dashboard.recentGames[0].deck.id, archived.id)
+    equal(getDashboard('bob').totals.games, 1)
+    // Defend analytics against legacy or externally imported inconsistent owner IDs.
+    sqlite.prepare(
+        'INSERT INTO games (id, owner_id, played_at, player_count, deck_id, result) VALUES (?, ?, ?, ?, ?, ?)',
+    )
+        .run('legacy-mismatch', 'bob', '2026-08-03', 4, active.id, 'win')
+    equal(getDashboard('alice').byDeck[0].games, 2)
+    equal(listGames('bob').length, 1)
+})
+
+Deno.test('dashboard limits recent games and monthly history', () => {
+    resetDatabase()
+    const deck = createDeck('alice', deckInput)
+    for (let month = 1; month <= 9; month++) {
+        createGame(
+            'alice',
+            gameInput(deck.id, { playedAt: `2026-${String(month).padStart(2, '0')}-01` }),
+        )
+    }
+    const dashboard = getDashboard('alice')
+    equal(dashboard.recentGames.length, 6)
+    equal(dashboard.byMonth.length, 7)
+    equal(dashboard.byMonth[0].month, '2026-03')
+    equal(dashboard.byMonth[6].month, '2026-09')
+})

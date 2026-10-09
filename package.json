@@ -2,16 +2,24 @@
     "name": "commander-journal",
     "private": true,
     "version": "0.1.0",
-    "packageManager": "pnpm@10.14.0",
+    "packageManager": "pnpm@10.34.6",
+    "engines": {
+        "node": ">=24.15.0 <25",
+        "pnpm": ">=10.34.6 <11"
+    },
     "pnpm": {
+        "overrides": {
+            "nanoid@<3.3.18": "3.3.18",
+            "source-map-js@<1.2.2": "1.2.2"
+        },
         "onlyBuiltDependencies": [
             "esbuild",
             "vue-demi"
         ]
     },
     "devDependencies": {
-        "@types/node": "24.13.3",
-        "prettier": "3.9.6"
+        "@types/node": "24.19.1",
+        "prettier": "3.9.9"
     },
     "scripts": {
         "dev": "pnpm --parallel --filter './apps/*' dev",
@@ -20,8 +28,10 @@
         "build": "pnpm --recursive --if-present build",
         "check": "pnpm --recursive --if-present check",
         "test": "pnpm --recursive --if-present test",
-        "format": "deno fmt apps/backend packages/shared && prettier --write apps/frontend '*.{json,yaml,yml,md}'",
-        "format:check": "deno fmt --check apps/backend packages/shared && prettier --check apps/frontend '*.{json,yaml,yml,md}'",
+        "test:coverage": "pnpm --recursive --if-present test:coverage",
+        "lint": "deno lint",
+        "format": "deno fmt apps/backend packages/shared && prettier --write apps/frontend .github '*.{json,yaml,yml,md}'",
+        "format:check": "deno fmt --check apps/backend packages/shared && prettier --check apps/frontend .github '*.{json,yaml,yml,md}'",
         "db:generate": "pnpm --filter @commander-journal/backend db:generate",
         "db:migrate": "pnpm --filter @commander-journal/backend db:migrate",
         "db:seed": "pnpm --filter @commander-journal/backend db:seed"

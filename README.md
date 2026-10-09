@@ -24,19 +24,26 @@ SQLite data lives in the `commander_data` Docker volume. To stop the app without
 docker compose down
 ```
 
-For native development, install Deno 2.9+, Node 24+, and pnpm 10.14+, then run:
+For native development, use Node 24.15+ (the Node 24 line), Deno 2.9.7, and pnpm 10.34.6. The tested versions are pinned in [`.nvmrc`](.nvmrc), [`.dvmrc`](.dvmrc), and `package.json`. From the repository root:
 
 ```fish
+cp .env.example .env
 pnpm install
 pnpm dev
 ```
 
-Useful checks:
+The backend loads the root `.env` and applies migrations automatically before starting. Its working directory is `apps/backend`, so the default relative database path resolves to `apps/backend/data/commander-journal.sqlite`. Vite proxies `/api` to the backend during development.
+
+Useful checks, run from the repository root:
 
 ```fish
+pnpm format:check
+pnpm lint
 pnpm check
 pnpm test
+pnpm test:coverage
 pnpm build
+pnpm audit --audit-level=moderate
 ```
 
 ## Stack decision
@@ -48,6 +55,69 @@ pnpm build
 - **Development:** Docker Compose runs separate hot-reloading frontend and backend services and persists SQLite in a named volume.
 
 Drizzle's native `node:sqlite` adapter is currently on its 1.0 release-candidate line, so it is pinned deliberately. Revisit that pin before a production release.
+
+Dependencies are pinned to exact versions and installed from `pnpm-lock.yaml`. Keep Node types on the Node 24 line, and update Drizzle ORM and Kit together. VueUse 14 and TypeScript 6 remain deliberate major-version choices. The `pnpm.overrides` entries select patched `nanoid` and `source-map-js` versions until upstream dependency ranges resolve them without overrides.
+
+## Configuration
+
+Copy [`.env.example`](.env.example) to `.env` for native development. Existing environment variables take precedence over the file. Docker Compose also reads `.env` for the owner, seed flag, and CORS origin; its database path and port stay fixed inside the container.
+
+| Variable                | Default                           | Purpose                                                                                                            |
+| ----------------------- | --------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `DATABASE_URL`          | `./data/commander-journal.sqlite` | Native SQLite file path, relative to `apps/backend`; Docker uses `/data/commander-journal.sqlite`.                 |
+| `PORT`                  | `8000`                            | Native API port. Update the frontend proxy target if changed.                                                      |
+| `CORS_ORIGIN`           | `http://localhost:5173`           | Allowed browser origin for direct API requests.                                                                    |
+| `SEED_SAMPLE_DATA`      | `true`                            | Set to `false` to disable automatic sample import.                                                                 |
+| `LOCAL_USER_ID`         | `local-user`                      | Owner used by API queries and sample import. Changing it selects a different journal.                              |
+| `VITE_API_PROXY_TARGET` | `http://localhost:8000`           | Frontend development proxy target; Compose sets `http://backend:8000`. Set it in the frontend process environment. |
+
+## Tests and CI
+
+Backend tests use Deno with isolated in-memory SQLite databases and a temporary file-backed database. They cover request validation, HTTP responses, owner isolation, filtered history, backdated inserts, analytics, sample imports, and migration upgrades with existing records. They never open the configured application database. Coverage fails below 90% for lines, branches, or functions in the imported backend modules. The small server and migration CLI entry points are checked by type checks and the Docker smoke test.
+
+Frontend tests use Vitest, Vue Test Utils, and jsdom. They exercise API errors, navigation, game entry, filtering and refresh, response ordering, deck editing, and dashboard states. Coverage includes app-owned views, the application shell, API/helpers, game entry, and mana pips, including files with no tests. Generated `components/ui` wrappers and the Vite bootstrap/router configuration are outside the coverage gate. Thresholds are 80% for lines/statements/functions and 75% for branches. These are component tests, not browser end-to-end tests.
+
+`pnpm test:coverage` generates HTML and LCOV reports:
+
+- Backend: `apps/backend/coverage/html/index.html` and `apps/backend/coverage/lcov.info`
+- Frontend: `apps/frontend/coverage/index.html` and `apps/frontend/coverage/lcov.info`
+
+[GitHub Actions](.github/workflows/ci.yml) runs on pull requests, pushes to `main`, and manual dispatch. Separate jobs check formatting/lint, types/build, backend coverage, frontend coverage, dependency vulnerabilities, and Docker Compose startup with the frontend API proxy. Coverage reports and the frontend build are retained as artifacts for seven days.
+
+## Database maintenance
+
+For native development:
+
+```fish
+pnpm db:generate
+pnpm db:migrate
+pnpm db:seed
+```
+
+Generate a migration after editing the schema, review its SQL, and commit its snapshot together with the migration. `db:migrate` applies pending migrations; it is also run automatically at API startup. `db:seed` imports the checked-in snapshots for `LOCAL_USER_ID` only when that owner has no games. It reuses existing decks by name and never replaces their metadata.
+
+Before upgrading an existing Docker journal, create a consistent SQLite backup while the app is running:
+
+```fish
+docker compose exec backend deno eval 'import { DatabaseSync } from "node:sqlite"; const db = new DatabaseSync("/data/commander-journal.sqlite"); db.prepare("VACUUM INTO ?").run("/data/journal-backup.sqlite"); db.close()'
+docker compose cp backend:/data/journal-backup.sqlite ./journal-backup.sqlite
+```
+
+Use a new backup filename each time; SQLite refuses to overwrite an existing backup. Keep the exported file outside the repository. `docker compose down` preserves the journal; `docker compose down --volumes` deletes its database and dependency volumes.
+
+## API
+
+| Method | Path             | Behavior                                                                                                                                                                       |
+| ------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| GET    | `/api/health`    | Health response.                                                                                                                                                               |
+| GET    | `/api/dashboard` | Totals, active-deck performance, seven most recent recorded months, and six recent games. Archived games remain in totals and history.                                         |
+| GET    | `/api/decks`     | Active decks; add `includeInactive=true` for archived decks.                                                                                                                   |
+| POST   | `/api/decks`     | Create a deck from `SaveDeckInput`. Names are unique per owner.                                                                                                                |
+| PATCH  | `/api/decks/:id` | Replace editable metadata using the full `SaveDeckInput`; archive with `active=false`.                                                                                         |
+| GET    | `/api/games`     | Newest first; optional `deckId`, `result=win\|loss`, inclusive `from`/`to` ISO dates, and integer `limit` from 1 to 1000 (default 10). Invalid or reversed filters return 422. |
+| POST   | `/api/games`     | Create a game from `CreateGameInput` using a deck owned by the configured owner.                                                                                               |
+
+Contracts live in [`packages/shared/src/index.ts`](packages/shared/src/index.ts). Errors use `{ error, issues? }`: malformed JSON returns 400, missing resources 404, duplicate deck names 409, and invalid fields/deck references 422. Decklist URLs accept HTTP(S) only. The game history view currently fetches up to 1000 matches; pagination is a future improvement for larger journals.
 
 ## Repository layout
 
@@ -75,7 +145,7 @@ The checked-in JSON snapshots are deterministic seed data:
 - [`apps/backend/seed/google-sheet-snapshot.json`](apps/backend/seed/google-sheet-snapshot.json)
 - [`apps/backend/seed/current-decks-snapshot.json`](apps/backend/seed/current-decks-snapshot.json)
 
-They are imported only when the database contains no games. Set `SEED_SAMPLE_DATA=false` to start empty.
+They are imported only when the configured owner has no games. Set `SEED_SAMPLE_DATA=false` before starting a new journal to start empty; it does not remove data already imported.
 
 ## Multi-user direction
 

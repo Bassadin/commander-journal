@@ -26,14 +26,15 @@ const error = ref<string | null>(null)
 const deckSearch = ref('')
 const deckMenuOpen = ref(false)
 const highlightedDeckIndex = ref(0)
-const today = new Date().toISOString().slice(0, 10)
+const now = new Date()
+const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
 const form = ref({
     playedAt: today,
     playerCount: 4,
     deckId: '',
     result: 'loss' as GameResult,
     wentFirst: false,
-    commanderCasts: 1,
+    commanderCasts: 1 as number | string,
     notes: '',
 })
 
@@ -116,7 +117,8 @@ async function submit() {
         const input: CreateGameInput = {
             ...form.value,
             playerCount: Number(form.value.playerCount),
-            commanderCasts: Number(form.value.commanderCasts),
+            commanderCasts:
+                form.value.commanderCasts === '' ? null : Number(form.value.commanderCasts),
             notes: form.value.notes.trim() || null,
         }
         await api.createGame(input)
@@ -213,6 +215,7 @@ async function submit() {
                                         :aria-selected="form.deckId === deck.id"
                                         @mouseenter="highlightedDeckIndex = index"
                                         @mousedown.prevent="selectDeck(deck)"
+                                        @click="selectDeck(deck)"
                                     >
                                         <span>
                                             <strong>{{ deck.name }}</strong>

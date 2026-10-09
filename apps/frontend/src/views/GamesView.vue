@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import { api } from '@/lib/api'
 
+const props = defineProps<{ refreshKey?: number }>()
 const games = ref<Game[]>([])
 const decks = ref<Deck[]>([])
 const loading = ref(true)
@@ -19,6 +20,7 @@ const filters = ref<{ deckId: string; result: '' | GameResult; from: string; to:
     to: '',
 })
 const activeFilters = computed(() => Object.values(filters.value).filter(Boolean).length)
+let latestRequest = 0
 
 function formatDate(date: string) {
     return new Intl.DateTimeFormat('en', {
@@ -29,18 +31,23 @@ function formatDate(date: string) {
 }
 
 async function load() {
+    const requestId = ++latestRequest
     loading.value = true
     error.value = null
     try {
-        games.value = await api.games({
+        const result = await api.games({
             ...filters.value,
             result: filters.value.result || undefined,
             limit: 1000,
         })
+        if (requestId === latestRequest) games.value = result
     } catch (caught) {
-        error.value = caught instanceof Error ? caught.message : 'Could not load the game history.'
+        if (requestId === latestRequest) {
+            error.value =
+                caught instanceof Error ? caught.message : 'Could not load the game history.'
+        }
     } finally {
-        loading.value = false
+        if (requestId === latestRequest) loading.value = false
     }
 }
 
@@ -49,14 +56,15 @@ function resetFilters() {
 }
 
 onMounted(async () => {
+    void load()
     try {
         decks.value = await api.decks(true)
     } catch {
         /* history works without deck choices */
     }
-    await load()
 })
 watch(filters, load, { deep: true })
+watch(() => props.refreshKey, load)
 </script>
 
 <template>

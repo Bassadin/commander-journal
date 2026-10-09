@@ -1,0 +1,96 @@
+name: CI
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ci-${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    quality:
+        name: Formatting and lint
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v7
+            - uses: ./.github/actions/setup
+            - run: pnpm format:check
+            - run: pnpm lint
+
+    build:
+        name: Type checks and production build
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v7
+            - uses: ./.github/actions/setup
+            - run: pnpm check
+            - run: pnpm build
+            - uses: actions/upload-artifact@v7
+              with:
+                  name: frontend-dist
+                  path: apps/frontend/dist
+                  retention-days: 7
+
+    backend-tests:
+        name: Backend integration tests and coverage
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v7
+            - uses: ./.github/actions/setup
+            - run: pnpm --filter @commander-journal/backend test:coverage
+            - uses: actions/upload-artifact@v7
+              if: always()
+              with:
+                  name: backend-coverage
+                  path: |
+                      apps/backend/coverage/lcov.info
+                      apps/backend/coverage/html
+                  retention-days: 7
+
+    frontend-tests:
+        name: Frontend tests and coverage
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v7
+            - uses: ./.github/actions/setup
+            - run: pnpm --filter @commander-journal/frontend test:coverage
+            - uses: actions/upload-artifact@v7
+              if: always()
+              with:
+                  name: frontend-coverage
+                  path: apps/frontend/coverage
+                  retention-days: 7
+
+    dependencies:
+        name: Dependency audit
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        steps:
+            - uses: actions/checkout@v7
+            - uses: ./.github/actions/setup
+            - run: pnpm audit --audit-level=moderate
+
+    docker:
+        name: Docker Compose smoke test
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@v7
+            - run: docker compose up --build --wait --wait-timeout 180
+            - run: curl --fail --retry 20 --retry-connrefused --retry-delay 2 http://localhost:5173/
+            - run: curl --fail http://localhost:5173/api/dashboard
+            - run: curl --fail http://localhost:8000/api/health
+            - run: docker compose logs --no-color
+              if: failure()
+            - run: docker compose down --volumes
+              if: always()

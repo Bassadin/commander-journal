@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 apps/backend/data/
+coverage/
+.env
+.env.*
+!.env.example
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal

@@ -22,9 +22,9 @@ services:
         environment:
             DATABASE_URL: /data/commander-journal.sqlite
             PORT: '8000'
-            CORS_ORIGIN: http://localhost:5173
-            SEED_SAMPLE_DATA: 'true'
-            LOCAL_USER_ID: local-user
+            CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
+            SEED_SAMPLE_DATA: ${SEED_SAMPLE_DATA:-true}
+            LOCAL_USER_ID: ${LOCAL_USER_ID:-local-user}
         ports:
             - '8000:8000'
         volumes:

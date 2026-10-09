@@ -23,6 +23,17 @@ export const saveDeckSchema = z.object({
         z.literal(5),
     ]).nullable(),
     active: z.boolean(),
-    decklistUrl: z.url().nullable(),
+    decklistUrl: z.url({ protocol: /^https?$/ }).nullable(),
     notes: z.string().trim().max(2000).nullable(),
+})
+
+export const gameFiltersSchema = z.object({
+    limit: z.coerce.number().int().min(1).max(1000).default(10),
+    deckId: z.string().min(1).optional(),
+    result: z.enum(['win', 'loss']).optional(),
+    from: z.iso.date().optional(),
+    to: z.iso.date().optional(),
+}).refine((filters) => !filters.from || !filters.to || filters.from <= filters.to, {
+    message: 'The start date must be on or before the end date.',
+    path: ['from'],
 })

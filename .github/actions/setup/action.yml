@@ -1,0 +1,15 @@
+name: Set up workspace
+description: Install the pinned Node, pnpm, Deno and workspace dependencies
+runs:
+    using: composite
+    steps:
+        - uses: pnpm/action-setup@v6
+        - uses: actions/setup-node@v7
+          with:
+              node-version-file: .nvmrc
+              cache: pnpm
+        - uses: denoland/setup-deno@v2
+          with:
+              deno-version-file: .dvmrc
+        - run: pnpm install --frozen-lockfile
+          shell: bash
