@@ -22,17 +22,26 @@ it('shows the two win rates with sample sizes and an observed difference', async
         },
     })
     expect(wrapper.text()).toContain('4 games in shared pod sizes')
-    await wrapper.findAll('.comparison-mode button')[1]!.trigger('click')
     expect(wrapper.get('.turn-order-card').text()).toContain('75%')
     expect(wrapper.get('.turn-order-card').text()).toContain('80%')
-    expect(wrapper.text()).toContain('3 wins · 4 games')
-    expect(wrapper.text()).toContain('4 wins · 5 games')
+    expect(wrapper.text()).not.toContain('Raw')
+    expect(wrapper.text()).toContain('5 games in shared pod sizes')
     expect(wrapper.text()).toContain('-5 percentage points when going first')
     const streaks = wrapper.findAll('.streak-card .insight-metrics strong')
     expect(streaks.map((streak) => streak.text())).toEqual(['2', '3'])
-    await wrapper.setProps({ turnOrder: { ...wrapper.props('turnOrder'), advantagePoints: 10 } })
+    await wrapper.setProps({
+        turnOrder: {
+            ...wrapper.props('turnOrder'),
+            adjusted: { ...wrapper.props('turnOrder').adjusted, advantagePoints: 10 },
+        },
+    })
     expect(wrapper.text()).toContain('+10 percentage points when going first')
-    await wrapper.setProps({ turnOrder: { ...wrapper.props('turnOrder'), advantagePoints: 0 } })
+    await wrapper.setProps({
+        turnOrder: {
+            ...wrapper.props('turnOrder'),
+            adjusted: { ...wrapper.props('turnOrder').adjusted, advantagePoints: 0 },
+        },
+    })
     expect(wrapper.text()).toContain('No observed difference in win rate')
 })
 
@@ -56,13 +65,12 @@ it('distinguishes missing samples from losses and handles single wins', async ()
         },
     })
     expect(wrapper.text()).toContain('same pod size to compare')
-    await wrapper.findAll('.comparison-mode button')[1]!.trigger('click')
     expect(wrapper.findAll('.turn-order-card strong').map((value) => value.text())).toEqual([
         '—',
-        '0%',
+        '—',
     ])
-    expect(wrapper.text()).toContain('0 wins · 1 game')
-    expect(wrapper.text()).toContain('Record games in both groups to compare')
+    expect(wrapper.text()).toContain('0 games in shared pod sizes')
+    expect(wrapper.text()).toContain('same pod size to compare')
     const single = mount(GameInsights, {
         props: {
             turnOrder: {
@@ -81,7 +89,6 @@ it('distinguishes missing samples from losses and handles single wins', async ()
             streaks: { current: 1, best: 1 },
         },
     })
-    await single.findAll('.comparison-mode button')[1]!.trigger('click')
-    expect(single.text()).toContain('1 win · 1 game')
+    expect(single.text()).toContain('1 game in shared pod sizes')
     expect(single.text()).toContain('win in a row')
 })

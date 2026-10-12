@@ -1,5 +1,7 @@
 import { z } from '@hono/zod-openapi'
 
+export const cardSearchSchema = z.object({ q: z.string().trim().min(2).max(100) })
+
 export const createGameSchema = z.object({
     playedAt: z.iso.date(),
     playerCount: z.number().int().min(2).max(8),

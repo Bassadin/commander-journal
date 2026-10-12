@@ -52,6 +52,8 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
+    cardNames: (query: string, signal?: AbortSignal) =>
+        request<string[]>(`/api/cards/names?${new URLSearchParams({ q: query })}`, { signal }),
     dashboard: () => request<Dashboard>('/api/dashboard'),
     decks: (includeInactive = false) =>
         request<Deck[]>(`/api/decks${includeInactive ? '?includeInactive=true' : ''}`),

@@ -954,8 +954,12 @@ td:nth-child(3) svg {
 }
 .form-grid {
     display: grid;
+    align-items: start;
     grid-template-columns: 1fr 1fr;
     gap: 14px;
+}
+.partner-toggle input {
+    accent-color: var(--primary);
 }
 .field-hint {
     color: var(--muted-foreground);

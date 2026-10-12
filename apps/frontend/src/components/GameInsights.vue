@@ -1,42 +1,26 @@
 <script setup lang="ts">
 import type { TurnOrderPerformance, WinStreaks } from '@commander-journal/shared'
-import { computed, ref } from 'vue'
-import { Button } from '@/components/ui/button'
+import { computed } from 'vue'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 
 const props = defineProps<{ turnOrder: TurnOrderPerformance; streaks: WinStreaks }>()
-const adjusted = ref(true)
 const groups = computed(() => [
     {
         label: 'Went first',
-        ...props.turnOrder.wentFirst,
-        winRate: adjusted.value
-            ? props.turnOrder.adjusted.wentFirstWinRate
-            : props.turnOrder.wentFirst.winRate,
-        games: adjusted.value
-            ? props.turnOrder.adjusted.wentFirstGames
-            : props.turnOrder.wentFirst.games,
+        winRate: props.turnOrder.adjusted.wentFirstWinRate,
+        games: props.turnOrder.adjusted.wentFirstGames,
     },
     {
         label: 'Did not go first',
-        ...props.turnOrder.didNotGoFirst,
-        winRate: adjusted.value
-            ? props.turnOrder.adjusted.didNotGoFirstWinRate
-            : props.turnOrder.didNotGoFirst.winRate,
-        games: adjusted.value
-            ? props.turnOrder.adjusted.didNotGoFirstGames
-            : props.turnOrder.didNotGoFirst.games,
+        winRate: props.turnOrder.adjusted.didNotGoFirstWinRate,
+        games: props.turnOrder.adjusted.didNotGoFirstGames,
     },
 ])
 const comparison = computed(() => {
-    const points = adjusted.value
-        ? props.turnOrder.adjusted.advantagePoints
-        : props.turnOrder.advantagePoints
+    const points = props.turnOrder.adjusted.advantagePoints
     if (points === null)
-        return adjusted.value
-            ? 'Record games in both turn-order groups at the same pod size to compare.'
-            : 'Record games in both groups to compare.'
+        return 'Record games in both turn-order groups at the same pod size to compare.'
     if (points === 0) return 'No observed difference in win rate.'
     return `${points > 0 ? '+' : ''}${points} percentage points when going first`
 })
@@ -53,43 +37,23 @@ const comparison = computed(() => {
                 <Badge variant="outline">Lifetime</Badge></CardHeader
             >
             <CardContent>
-                <div class="comparison-mode" role="group" aria-label="Going-first comparison mode">
-                    <Button
-                        size="sm"
-                        :variant="adjusted ? 'default' : 'outline'"
-                        :aria-pressed="adjusted"
-                        @click="adjusted = true"
-                        >Pod-adjusted</Button
-                    >
-                    <Button
-                        size="sm"
-                        :variant="adjusted ? 'outline' : 'default'"
-                        :aria-pressed="!adjusted"
-                        @click="adjusted = false"
-                        >Raw</Button
-                    >
-                </div>
+                <p class="field-hint">Pod-adjusted win rates</p>
                 <div class="insight-metrics">
                     <div v-for="group in groups" :key="group.label">
                         <span>{{ group.label }}</span>
                         <strong>{{ group.winRate === null ? '—' : `${group.winRate}%` }}</strong>
-                        <small v-if="adjusted">{{ group.games }} games in shared pod sizes</small>
-                        <small v-else
-                            >{{ group.wins }} {{ group.wins === 1 ? 'win' : 'wins' }} ·
-                            {{ group.games }} {{ group.games === 1 ? 'game' : 'games' }}</small
+                        <small
+                            >{{ group.games }} {{ group.games === 1 ? 'game' : 'games' }} in shared
+                            pod sizes</small
                         >
                     </div>
                 </div>
                 <p class="insight-comparison">{{ comparison }}</p>
-                <p v-if="adjusted && turnOrder.adjusted.playerCounts.length" class="field-hint">
+                <p v-if="turnOrder.adjusted.playerCounts.length" class="field-hint">
                     Same pod-size mix · {{ turnOrder.adjusted.playerCounts.join(', ') }} players
                 </p>
                 <p class="field-hint">
-                    {{
-                        adjusted
-                            ? 'Adjusted for pod size; deck choice can still affect the comparison.'
-                            : 'Observed win rates; deck choice and pod size can affect the comparison.'
-                    }}
+                    Adjusted for pod size; deck choice can still affect the comparison.
                 </p>
             </CardContent>
         </Card>
@@ -157,11 +121,6 @@ const comparison = computed(() => {
     margin: 16px 0 5px;
     font-size: 12px;
     font-weight: 600;
-}
-.comparison-mode {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 14px;
 }
 .streak-note {
     margin-top: 20px;

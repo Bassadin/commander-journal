@@ -115,3 +115,14 @@ it('supports pages, game updates/deletes, full performance and raw CSV imports',
     expect(fetch.mock.calls[4]?.[1].headers['Content-Type']).toBe('text/csv')
     expect(fetch.mock.calls[4]?.[1].body).toBe('id,playedAt')
 })
+
+it('encodes card-name searches and supports cancelling requests', async () => {
+    const fetch = vi.fn().mockResolvedValue(Response.json(['Lord Windgrace']))
+    vi.stubGlobal('fetch', fetch)
+    const controller = new AbortController()
+    expect(await api.cardNames('Lord & Windgrace', controller.signal)).toEqual(['Lord Windgrace'])
+    expect(fetch).toHaveBeenCalledWith(
+        '/api/cards/names?q=Lord+%26+Windgrace',
+        expect.objectContaining({ signal: controller.signal }),
+    )
+})

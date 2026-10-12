@@ -1,5 +1,10 @@
 import { type OpenAPIHono, z } from '@hono/zod-openapi'
-import { createGameSchema, gameFiltersSchema, saveDeckSchema } from './validation.ts'
+import {
+    cardSearchSchema,
+    createGameSchema,
+    gameFiltersSchema,
+    saveDeckSchema,
+} from './validation.ts'
 
 export interface AppEnv {
     Variables: { ownerId: string }
@@ -91,7 +96,7 @@ const json = (schema: z.ZodType) => ({
     content: { 'application/json': { schema } },
 })
 const errors = Object.fromEntries(
-    [400, 404, 409, 413, 422, 500].map((
+    [400, 404, 409, 413, 422, 500, 503].map((
         status,
     ) => [status, {
         ...json(error),
@@ -108,6 +113,7 @@ export function registerApiDocumentation(app: OpenAPIHono<AppEnv>) {
             responses: { 200: json(schema), ...errors },
         })
     read('/api/health', z.object({ status: z.literal('ok') }))
+    read('/api/cards/names', z.array(z.string()), cardSearchSchema)
     read('/api/dashboard', dashboard)
     read(
         '/api/decks',

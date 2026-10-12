@@ -12,6 +12,7 @@ import { api, ApiRequestError } from '@/lib/api'
 import FormField from '@/components/FormField.vue'
 import FormInput from '@/components/FormInput.vue'
 import CsvTransfer from '@/components/CsvTransfer.vue'
+import CommanderSelection from '@/components/CommanderSelection.vue'
 import ColorIdentityFilter from '@/components/ColorIdentityFilter.vue'
 import { colorOptions, colorName, compareColors, matchesColor } from '@/lib/colors'
 
@@ -252,12 +253,10 @@ async function imported() {
                                 placeholder="e.g. Windgrace"
                                 required
                             />
-                            <FormInput
-                                id="commander"
-                                label="Commander"
+                            <CommanderSelection
+                                :key="selectedId ?? 'new-deck'"
                                 :error="issues.commander"
                                 v-model="form.commander"
-                                placeholder="e.g. Lord Windgrace"
                             />
                         </div>
 
@@ -344,7 +343,7 @@ async function imported() {
                         </FormField>
 
                         <label class="check-row">
-                            <input v-model="form.active" type="checkbox" />
+                            <input id="deck-active" v-model="form.active" type="checkbox" />
                             <span
                                 ><strong>Active deck</strong
                                 ><small

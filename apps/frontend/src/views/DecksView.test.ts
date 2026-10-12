@@ -78,7 +78,7 @@ it('updates metadata, colors, bracket and archive status', async () => {
     await wrapper.get('#deck-notes').setValue('  Updated  ')
     await wrapper.get('.mana-b.color-choice').trigger('click')
     await wrapper.get('.mana-u.color-choice').trigger('click')
-    await wrapper.get('input[type=checkbox]').setValue(false)
+    await wrapper.get('#deck-active').setValue(false)
     await wrapper.get('form').trigger('submit')
     await flushPromises()
     expect(api.updateDeck).toHaveBeenCalledWith(deck.id, {
@@ -113,6 +113,23 @@ it('creates a new deck with nullable optional fields', async () => {
         notes: null,
         active: true,
     })
+})
+
+it('edits imported partner names and saves both canonical card names together', async () => {
+    vi.mocked(api.decks).mockResolvedValue([{ ...deck, commander: 'Ishai / Reyhan' }])
+    const wrapper = mount(DecksView)
+    await flushPromises()
+    expect(wrapper.find('#partner-commander').exists()).toBe(true)
+    await wrapper.get('#commander').setValue('Ishai, Ojutai Dragonspeaker')
+    await wrapper.get('#partner-commander').setValue('Reyhan, Last of the Abzan')
+    await wrapper.get('form').trigger('submit')
+    await flushPromises()
+    expect(api.updateDeck).toHaveBeenCalledWith(
+        deck.id,
+        expect.objectContaining({
+            commander: 'Ishai, Ojutai Dragonspeaker // Reyhan, Last of the Abzan',
+        }),
+    )
 })
 
 it('shows load and save errors without reporting success', async () => {

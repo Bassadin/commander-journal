@@ -16,7 +16,13 @@ import {
     updateDeck,
     updateGame,
 } from './db/repository.ts'
-import { createGameSchema, gameFiltersSchema, saveDeckSchema } from './validation.ts'
+import {
+    cardSearchSchema,
+    createGameSchema,
+    gameFiltersSchema,
+    saveDeckSchema,
+} from './validation.ts'
+import { searchCardNames } from './card-catalog.ts'
 import { exportDecks, exportGames, importDecks, importGames } from './csv.ts'
 import { type AppEnv, registerApiDocumentation } from './openapi.ts'
 
@@ -28,7 +34,10 @@ async function readJson(context: Context): Promise<unknown> {
     }
 }
 
-export function createApp(localOwnerId = Deno.env.get('LOCAL_USER_ID') ?? 'local-user') {
+export function createApp(
+    localOwnerId = Deno.env.get('LOCAL_USER_ID') ?? 'local-user',
+    cardSearch = searchCardNames,
+) {
     const app = new OpenAPIHono<AppEnv>()
     // Replace this middleware with authenticated per-request identity when login is added.
     app.use('/api/*', async (context, next) => {
@@ -46,6 +55,15 @@ export function createApp(localOwnerId = Deno.env.get('LOCAL_USER_ID') ?? 'local
     app.use('/api/*', cors({ origin: Deno.env.get('CORS_ORIGIN') ?? 'http://localhost:5173' }))
 
     app.get('/api/health', (context) => context.json({ status: 'ok' }))
+    app.get('/api/cards/names', async (context) => {
+        const parsed = cardSearchSchema.safeParse(context.req.query())
+        if (!parsed.success) {
+            return context.json<ApiError>({
+                error: 'Enter between 2 and 100 characters to search card names.',
+            }, 422)
+        }
+        return context.json(await cardSearch(parsed.data.q))
+    })
     app.get(
         '/api/decks',
         (context) =>
