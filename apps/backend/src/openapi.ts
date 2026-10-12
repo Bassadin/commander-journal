@@ -32,12 +32,34 @@ const winSummary = z.object({
     wins: z.number().int().nonnegative(),
     winRate: z.number().nullable().describe('Win percentage, or null when no games are recorded.'),
 }).openapi('WinSummary')
+const podPerformance = winSummary.extend({
+    baselineWinRate: z.number().nullable().describe(
+        'Average equal-chance win percentage: average of 100 / playerCount.',
+    ),
+    performanceRatio: z.number().nullable().describe(
+        'Actual wins divided by the sum of 1 / playerCount over all games; 1 is the equal-chance baseline.',
+    ),
+}).openapi('PodPerformance')
 const dashboard = z.object({
+    podSize: z.object({
+        overall: podPerformance,
+        byPlayerCount: z.array(podPerformance.extend({ playerCount: z.number().int() })),
+    }),
     turnOrder: z.object({
         wentFirst: winSummary,
         didNotGoFirst: winSummary,
         advantagePoints: z.number().nullable().describe(
             'Went-first win rate minus did-not-go-first win rate, in percentage points. Null unless both groups have games.',
+        ),
+        adjusted: z.object({
+            wentFirstWinRate: z.number().nullable(),
+            didNotGoFirstWinRate: z.number().nullable(),
+            advantagePoints: z.number().nullable(),
+            wentFirstGames: z.number().int().nonnegative(),
+            didNotGoFirstGames: z.number().int().nonnegative(),
+            playerCounts: z.array(z.number().int()),
+        }).describe(
+            'Both turn-order groups are standardized to the pooled pod-size distribution, using only player counts present in both groups. Rates and differences are null when no pod sizes overlap.',
         ),
     }),
     winStreaks: z.object({

@@ -21,6 +21,7 @@ USER root
 WORKDIR /app
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY --from=dependencies /app/apps/backend/node_modules ./apps/backend/node_modules
+COPY --from=dependencies /app/apps/frontend/node_modules ./apps/frontend/node_modules
 COPY . .
 RUN mkdir -p /data && chown -R deno:deno /app /data
 USER deno

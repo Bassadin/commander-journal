@@ -5,12 +5,14 @@ services:
             target: frontend-dev
         environment:
             VITE_API_PROXY_TARGET: http://backend:8000
+            VITE_SITE_URL: ${VITE_SITE_URL:-}
         ports:
             - '5173:5173'
         volumes:
             - .:/app
             - workspace_node_modules:/app/node_modules
             - frontend_node_modules:/app/apps/frontend/node_modules
+            - backend_node_modules:/app/apps/backend/node_modules
         healthcheck:
             test:
                 [
@@ -44,6 +46,7 @@ services:
             - .:/app
             - workspace_node_modules:/app/node_modules
             - backend_node_modules:/app/apps/backend/node_modules
+            - frontend_node_modules:/app/apps/frontend/node_modules
             - commander_data:/data
         healthcheck:
             test:

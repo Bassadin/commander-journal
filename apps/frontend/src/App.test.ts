@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import { createMemoryHistory, createRouter } from 'vue-router'
+import { createHead, renderDOMHead } from '@unhead/vue/client'
 import App from './App.vue'
 import DashboardView from './views/DashboardView.vue'
 import GamesView from './views/GamesView.vue'
@@ -39,10 +40,34 @@ async function render() {
     })
     await router.push('/')
     await router.isReady()
-    const wrapper = mount(App, { global: { plugins: [router] } })
+    const head = createHead()
+    const wrapper = mount(App, { global: { plugins: [router, head] } })
     await flushPromises()
-    return { wrapper, router }
+    return { wrapper, router, head }
 }
+
+it('updates page titles and SEO metadata without duplicating tags during navigation', async () => {
+    const { router, head } = await render()
+    await renderDOMHead(head)
+    expect(document.title).toBe('Overview | Commander Journal')
+    for (const [path, title] of [
+        ['/games', 'Game history'],
+        ['/decks', 'Decks'],
+        ['/#analytics', 'Analytics'],
+    ]) {
+        await router.push(path!)
+        await flushPromises()
+        await renderDOMHead(head)
+        expect(document.title).toBe(`${title} | Commander Journal`)
+        expect(document.querySelectorAll('meta[name="description"]')).toHaveLength(1)
+        expect(document.querySelector('meta[property="og:title"]')?.getAttribute('content')).toBe(
+            `${title} | Commander Journal`,
+        )
+        expect(document.querySelector('meta[name="twitter:title"]')?.getAttribute('content')).toBe(
+            `${title} | Commander Journal`,
+        )
+    }
+})
 
 it('navigates between views and closes the mobile menu', async () => {
     const { wrapper, router } = await render()

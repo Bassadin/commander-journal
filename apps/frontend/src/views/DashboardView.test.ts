@@ -25,7 +25,7 @@ it('renders totals, deck performance, monthly activity and recent games', async 
     expect(wrapper.text()).toContain('Aug')
     expect(wrapper.text()).toContain('Going first')
     expect(wrapper.text()).toContain('Win streaks')
-    expect(wrapper.find('tbody').text()).toContain('win')
+    expect(wrapper.find('#recent tbody').text()).toContain('win')
 })
 
 it('retries API failures and refreshes when a game is logged', async () => {
@@ -57,6 +57,24 @@ it('handles an empty journal and fallback errors', async () => {
             wentFirst: { games: 0, wins: 0, winRate: null },
             didNotGoFirst: { games: 0, wins: 0, winRate: null },
             advantagePoints: null,
+            adjusted: {
+                wentFirstWinRate: null,
+                didNotGoFirstWinRate: null,
+                advantagePoints: null,
+                wentFirstGames: 0,
+                didNotGoFirstGames: 0,
+                playerCounts: [],
+            },
+        },
+        podSize: {
+            overall: {
+                games: 0,
+                wins: 0,
+                winRate: null,
+                baselineWinRate: null,
+                performanceRatio: null,
+            },
+            byPlayerCount: [],
         },
         winStreaks: { current: 0, best: 0 },
         byMonth: [],
@@ -79,5 +97,5 @@ it('renders losing games and unknown commander casts', async () => {
     })
     const wrapper = mount(DashboardView, options)
     await flushPromises()
-    expect(wrapper.find('tbody').text()).toContain('loss')
+    expect(wrapper.find('#recent tbody').text()).toContain('loss')
 })

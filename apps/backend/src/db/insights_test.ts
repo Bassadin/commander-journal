@@ -1,6 +1,12 @@
 import { deepStrictEqual, equal } from 'node:assert/strict'
 import { db, deckInput, gameInput, resetDatabase } from '../test_support.ts'
 import { games } from './schema.ts'
+import type { TurnOrderPerformance } from '@commander-journal/shared'
+
+function rawTurnOrder(value: TurnOrderPerformance) {
+    const { wentFirst, didNotGoFirst, advantagePoints } = value
+    return { wentFirst, didNotGoFirst, advantagePoints }
+}
 
 const { createDeck, createGame, updateGame, deleteGame, getDashboard, listGames } = await import(
     './repository.ts'
@@ -9,7 +15,7 @@ const { createDeck, createGame, updateGame, deleteGame, getDashboard, listGames 
 Deno.test('empty and one-sided turn order samples report unavailable comparisons, not zero rates', () => {
     resetDatabase()
     const empty = getDashboard('alice')
-    deepStrictEqual(empty.turnOrder, {
+    deepStrictEqual(rawTurnOrder(empty.turnOrder), {
         wentFirst: { games: 0, wins: 0, winRate: null },
         didNotGoFirst: { games: 0, wins: 0, winRate: null },
         advantagePoints: null,
@@ -24,7 +30,7 @@ Deno.test('empty and one-sided turn order samples report unavailable comparisons
     resetDatabase()
     const other = createDeck('alice', deckInput)
     createGame('alice', gameInput(other.id))
-    deepStrictEqual(getDashboard('alice').turnOrder, {
+    deepStrictEqual(rawTurnOrder(getDashboard('alice').turnOrder), {
         wentFirst: { games: 0, wins: 0, winRate: null },
         didNotGoFirst: { games: 1, wins: 1, winRate: 100 },
         advantagePoints: null,
@@ -55,12 +61,19 @@ Deno.test('insights include archived lifetime games, use played dates and remain
         createGame('bob', gameInput(bob.id, { wentFirst: true }))
     }
     const dashboard = getDashboard('alice')
-    deepStrictEqual(dashboard.turnOrder, {
+    deepStrictEqual(rawTurnOrder(dashboard.turnOrder), {
         wentFirst: { games: 4, wins: 3, winRate: 75 },
         didNotGoFirst: { games: 5, wins: 4, winRate: 80 },
         advantagePoints: -5,
     })
     deepStrictEqual(dashboard.winStreaks, { current: 2, best: 3 })
+    equal(dashboard.podSize.overall.games, 9)
+    equal(dashboard.podSize.overall.baselineWinRate, 25)
+    deepStrictEqual(dashboard.turnOrder.adjusted.playerCounts, [4])
+    equal(dashboard.turnOrder.adjusted.wentFirstGames, 4)
+    equal(dashboard.turnOrder.adjusted.didNotGoFirstGames, 5)
+    equal(getDashboard('bob').podSize.overall.games, 6)
+    equal(getDashboard('bob').turnOrder.adjusted.advantagePoints, null)
     deepStrictEqual(getDashboard('bob').winStreaks, { current: 6, best: 6 })
     updateGame(
         'alice',
@@ -77,7 +90,7 @@ Deno.test('insights include archived lifetime games, use played dates and remain
     )
     const updated = getDashboard('alice')
     deepStrictEqual(updated.winStreaks, { current: 4, best: 4 })
-    deepStrictEqual(updated.turnOrder, {
+    deepStrictEqual(rawTurnOrder(updated.turnOrder), {
         wentFirst: { games: 3, wins: 3, winRate: 100 },
         didNotGoFirst: { games: 5, wins: 4, winRate: 80 },
         advantagePoints: 20,

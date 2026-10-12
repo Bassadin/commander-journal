@@ -17,6 +17,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import MonthlyActivityChart from '@/components/MonthlyActivityChart.vue'
 import GameInsights from '@/components/GameInsights.vue'
+import PodSizeReport from '@/components/PodSizeReport.vue'
 import DeckPerformanceReport from '@/components/DeckPerformanceReport.vue'
 import { Separator } from '@/components/ui/separator'
 import { api } from '@/lib/api'
@@ -124,6 +125,7 @@ onMounted(load)
 
             <section id="analytics" class="analytics-grid">
                 <GameInsights :turn-order="dashboard.turnOrder" :streaks="dashboard.winStreaks" />
+                <PodSizeReport :performance="dashboard.podSize" />
                 <MonthlyActivityChart :months="dashboard.byMonth" />
 
                 <DeckPerformanceReport :decks="dashboard.byDeck" />

@@ -100,6 +100,24 @@ export interface TurnOrderPerformance {
     wentFirst: WinSummary
     didNotGoFirst: WinSummary
     advantagePoints: number | null
+    adjusted: {
+        wentFirstWinRate: number | null
+        didNotGoFirstWinRate: number | null
+        advantagePoints: number | null
+        wentFirstGames: number
+        didNotGoFirstGames: number
+        playerCounts: number[]
+    }
+}
+
+export interface PodPerformance extends WinSummary {
+    baselineWinRate: number | null
+    performanceRatio: number | null
+}
+
+export interface PodSizePerformance {
+    overall: PodPerformance
+    byPlayerCount: (PodPerformance & { playerCount: number })[]
 }
 
 export interface WinStreaks {
@@ -108,6 +126,7 @@ export interface WinStreaks {
 }
 
 export interface Dashboard {
+    podSize: PodSizePerformance
     turnOrder: TurnOrderPerformance
     winStreaks: WinStreaks
     season: Season

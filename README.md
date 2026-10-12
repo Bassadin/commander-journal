@@ -72,6 +72,7 @@ Copy [`.env.example`](.env.example) to `.env` for native development. Existing e
 | `SEED_SAMPLE_DATA`      | `true`                            | Set to `false` to disable automatic sample import.                                                                 |
 | `LOCAL_USER_ID`         | `local-user`                      | Owner used by API queries and sample import. Changing it selects a different journal.                              |
 | `VITE_API_PROXY_TARGET` | `http://localhost:8000`           | Frontend development proxy target; Compose sets `http://backend:8000`. Set it in the frontend process environment. |
+| `VITE_SITE_URL`         | unset                             | Public origin for canonical page URLs and Open Graph URLs.                                                         |
 
 ## Tests and CI
 
@@ -148,9 +149,21 @@ The most-played deck summary includes its lifetime game count (`totals.favoriteD
 
 Game history has quick date filters for the last 7 days, last 30 days, this year, and all time. Rolling ranges include today and use local browser dates; selecting one preserves the deck/result filters and resets pagination. The From/To inputs still support custom inclusive ranges.
 
-Analytics also compares lifetime win rates when going first and when not going first, with games/wins for both groups and their difference in percentage points (`turnOrder`). A group without games has a null win rate; the comparison is null until both groups have games. This is an observed comparison that does not adjust for deck choice or pod size.
+Analytics also compares lifetime win rates when going first and when not going first, with games/wins for both groups and their difference in percentage points (`turnOrder`). A group without games has a null win rate; the comparison is null until both groups have games. These raw rates do not adjust for deck choice or pod size.
+
+The going-first card defaults to a pod-adjusted comparison, with a Raw option. For each pod size present in both turn-order groups, it calculates the two win rates and averages them with the same weights: that pod size's combined game count divided by all matched games. Only shared pod sizes enter the adjusted rates; the API reports the matched game counts and sizes in `turnOrder.adjusted`. No shared sizes means null adjusted rates and difference. This uses [direct standardization](https://www.cdc.gov/nchs/hus/sources-definitions/age-adjustment.htm) with pod size as the grouping variable; deck choice and player skill remain uncontrolled.
+
+Pod-adjusted performance (`podSize`) compares actual wins with the equal-chance baseline, summing `1 / playerCount` across games. The baseline win percentage is that sum divided by the number of games, and the performance ratio is actual wins divided by that sum. 1.00× matches the baseline; ratios may exceed 1 without implying a win percentage over 100%. It uses each game's pod size, rather than the average pod size. A collapsible table shows results for each player count. Empty journals return null percentages and ratios. All calculations use unrounded counts and round only the reported results.
 
 Current and longest lifetime win streaks (`winStreaks`) count consecutive wins across active and archived decks. A loss ends a run; the current streak is zero if the latest game is a loss or the journal is empty. Streaks follow game history order: played date descending, then creation timestamp descending, then ID descending for ties. Backdated games, edits, deletes, and imports recalculate these statistics. They use all owned games without the history pagination limit.
+
+## Frontend branding and metadata
+
+The crown favicon matches the navigation icon. Page titles, descriptions, Open Graph fields, and Twitter summary metadata are managed by [`@unhead/vue`](https://unhead.unjs.io/) and update when navigating to Overview, Analytics, Game history, or Decks. Metadata uses generic product descriptions, without personal journal content. `index.html` includes default metadata for the initial HTML response; page-specific updates happen in the browser because this is a client-rendered SPA, not an SSR/prerendered site.
+
+Set `VITE_SITE_URL` in the root `.env` to the public HTTP(S) origin when hosting, for example `https://journal.example`. Vite reads the root environment file for native development; Compose forwards this value to the frontend. Rebuild/restart the frontend after changing it. Without a valid public origin, canonical links and Open Graph URLs are omitted. Canonicals use the page path without filter/query/hash state; Analytics shares the Overview canonical because it is a section on that page.
+
+The deck library and performance report share color identity helpers and a color filter. A single-color filter includes multicolor decks containing that color; a named combination filter matches that exact identity regardless of stored color order. Sorting groups by color count, then WUBRG order, with deck name as a stable tiebreaker. Names follow the [Ravnica guilds, Alara shards, and Tarkir clans](https://magic.wizards.com/en/news/making-magic/faction-packed-2018-10-15); four-color identities use descriptive “Non-white”/“Non-blue” etc. labels, and five colors use “Five-color.” Empty color metadata is labeled “Colors not set” and sorted last; explicit `C` means colorless. Both have separate filter options.
 
 ## Repository layout
 

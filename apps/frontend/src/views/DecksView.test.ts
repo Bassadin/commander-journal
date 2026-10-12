@@ -18,6 +18,30 @@ beforeEach(() => {
     vi.mocked(api.updateDeck).mockResolvedValue(deck)
 })
 
+it('filters by included colors or exact combinations and sorts the deck library by color', async () => {
+    vi.mocked(api.decks).mockResolvedValue([
+        { ...deck, id: 'orzhov', name: 'Orzhov deck', colors: ['B', 'W'] },
+        { ...deck, id: 'white', name: 'White deck', colors: ['W'] },
+        { ...deck, id: 'jund', name: 'Jund deck', colors: ['R', 'G', 'B'] },
+    ])
+    const wrapper = mount(DecksView)
+    await flushPromises()
+    expect(wrapper.text()).toContain('Orzhov')
+    await wrapper.get('.color-identity-filter').setValue('contains:B')
+    expect(wrapper.findAll('.library-deck')).toHaveLength(2)
+    await wrapper.get('select[aria-label="Sort decks"]').setValue('colors')
+    expect(wrapper.findAll('.library-deck')[0]!.text()).toContain('Orzhov deck')
+    await wrapper.get('select[aria-label="Sort decks"]').setValue('colors-desc')
+    expect(wrapper.findAll('.library-deck')[0]!.text()).toContain('Jund deck')
+    await wrapper.get('.color-identity-filter').setValue('identity:WB')
+    expect(wrapper.findAll('.library-deck')).toHaveLength(1)
+    await wrapper.get('.color-identity-filter').setValue('contains:U')
+    expect(wrapper.text()).toContain('No decks match this color filter')
+    await wrapper.get('.color-identity-filter').setValue('all')
+    await wrapper.get('select[aria-label="Sort decks"]').setValue('name')
+    expect(wrapper.findAll('.library-deck')[0]!.text()).toContain('Jund deck')
+})
+
 it('loads deck metadata and displays active and archived decks', async () => {
     vi.mocked(api.decks).mockResolvedValue([
         deck,

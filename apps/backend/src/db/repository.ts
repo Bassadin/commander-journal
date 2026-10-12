@@ -8,14 +8,13 @@ import type {
     GamePage,
     MonthlyPerformance,
     SaveDeckInput,
-    TurnOrderPerformance,
     WinStreaks,
-    WinSummary,
 } from '@commander-journal/shared'
 import { and, asc, count, desc, eq, gte, lte } from 'drizzle-orm'
 import { HTTPException } from 'hono/http-exception'
 import { db, sqlite } from './client.ts'
 import { decks, games } from './schema.ts'
+import { analyzePods, type PodRow } from './analytics.ts'
 
 export function listDecks(ownerId: string, activeOnly = true): Deck[] {
     const query = db.select().from(decks)
@@ -204,30 +203,13 @@ interface TotalsRow {
     favoriteDeckGames: number
 }
 
-function turnOrderPerformance(ownerId: string): TurnOrderPerformance {
+function podInsights(ownerId: string) {
     const rows = sqlite.prepare(`
-        SELECT went_first AS wentFirst, COUNT(*) AS games,
-            SUM(result = 'win') AS wins,
-            ROUND(100.0 * SUM(result = 'win') / COUNT(*), 1) AS winRate
-        FROM games WHERE owner_id = ? GROUP BY went_first
-    `).all(ownerId) as unknown as (WinSummary & { wentFirst: number })[]
-    const summary = (first: number): WinSummary => {
-        const row = rows.find((row) => row.wentFirst === first)
-        return row
-            ? { games: row.games, wins: row.wins, winRate: row.winRate }
-            : { games: 0, wins: 0, winRate: null }
-    }
-    const wentFirst = summary(1), didNotGoFirst = summary(0)
-    return {
-        wentFirst,
-        didNotGoFirst,
-        advantagePoints: wentFirst.winRate === null || didNotGoFirst.winRate === null
-            ? null
-            : Math.round(
-                1000 *
-                    (wentFirst.wins / wentFirst.games - didNotGoFirst.wins / didNotGoFirst.games),
-            ) / 10,
-    }
+        SELECT player_count AS playerCount, went_first AS wentFirst,
+            COUNT(*) AS games, SUM(result = 'win') AS wins
+        FROM games WHERE owner_id = ? GROUP BY player_count, went_first
+    `).all(ownerId) as unknown as PodRow[]
+    return analyzePods(rows)
 }
 
 function winStreaks(ownerId: string): WinStreaks {
@@ -297,7 +279,7 @@ export function getDashboard(ownerId: string, now = new Date()): Dashboard {
     >
 
     return {
-        turnOrder: turnOrderPerformance(ownerId),
+        ...podInsights(ownerId),
         winStreaks: winStreaks(ownerId),
         totals,
         byDeck,

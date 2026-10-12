@@ -24,10 +24,31 @@ export const game: Game = {
 }
 
 export const dashboard: Dashboard = {
+    podSize: {
+        overall: { games: 3, wins: 1, winRate: 33.3, baselineWinRate: 25, performanceRatio: 1.33 },
+        byPlayerCount: [
+            {
+                playerCount: 4,
+                games: 3,
+                wins: 1,
+                winRate: 33.3,
+                baselineWinRate: 25,
+                performanceRatio: 1.33,
+            },
+        ],
+    },
     turnOrder: {
         wentFirst: { games: 1, wins: 1, winRate: 100 },
         didNotGoFirst: { games: 2, wins: 0, winRate: 0 },
         advantagePoints: 100,
+        adjusted: {
+            wentFirstWinRate: 100,
+            didNotGoFirstWinRate: 0,
+            advantagePoints: 100,
+            wentFirstGames: 1,
+            didNotGoFirstGames: 2,
+            playerCounts: [4],
+        },
     },
     winStreaks: { current: 1, best: 1 },
     season: { year: 2026, games: 3, wins: 1, winRate: 33.3 },

@@ -12,18 +12,11 @@ import { api, ApiRequestError } from '@/lib/api'
 import FormField from '@/components/FormField.vue'
 import FormInput from '@/components/FormInput.vue'
 import CsvTransfer from '@/components/CsvTransfer.vue'
+import ColorIdentityFilter from '@/components/ColorIdentityFilter.vue'
+import { colorOptions, colorName, compareColors, matchesColor } from '@/lib/colors'
 
 defineProps<{ refreshKey?: number }>()
 const emit = defineEmits<{ decksChanged: [] }>()
-
-const colorOptions = [
-    { value: 'W', label: 'White' },
-    { value: 'U', label: 'Blue' },
-    { value: 'B', label: 'Black' },
-    { value: 'R', label: 'Red' },
-    { value: 'G', label: 'Green' },
-    { value: 'C', label: 'Colorless' },
-]
 
 const bracketOptions: { value: CommanderBracket; label: string }[] = [
     { value: 1, label: 'Exhibition' },
@@ -34,6 +27,20 @@ const bracketOptions: { value: CommanderBracket; label: string }[] = [
 ]
 
 const decks = ref<Deck[]>([])
+const colorFilter = ref('all')
+const sort = ref('roster')
+const visibleDecks = computed(() =>
+    decks.value
+        .filter((deck) => matchesColor(deck.colors, colorFilter.value))
+        .sort((a, b) => {
+            if (sort.value === 'colors')
+                return compareColors(a.colors, b.colors) || a.name.localeCompare(b.name)
+            if (sort.value === 'colors-desc')
+                return compareColors(b.colors, a.colors) || a.name.localeCompare(b.name)
+            if (sort.value === 'name') return a.name.localeCompare(b.name)
+            return Number(b.active) - Number(a.active) || a.name.localeCompare(b.name)
+        }),
+)
 const selectedId = ref<string | null>(null)
 const loading = ref(true)
 const saving = ref(false)
@@ -176,8 +183,23 @@ async function imported() {
                     </div>
                 </CardHeader>
                 <CardContent>
+                    <div class="library-filters">
+                        <ColorIdentityFilter
+                            v-model="colorFilter"
+                            :identities="decks.map((deck) => deck.colors)"
+                        />
+                        <select v-model="sort" class="form-select" aria-label="Sort decks">
+                            <option value="roster">Active first</option>
+                            <option value="name">Name</option>
+                            <option value="colors">Color (WUBRG)</option>
+                            <option value="colors-desc">Color (reverse)</option>
+                        </select>
+                    </div>
+                    <p v-if="!visibleDecks.length" class="empty-history">
+                        No decks match this color filter.
+                    </p>
                     <button
-                        v-for="deck in decks"
+                        v-for="deck in visibleDecks"
                         :key="deck.id"
                         type="button"
                         class="library-deck"
@@ -187,7 +209,10 @@ async function imported() {
                         <span class="deck-avatar">{{ deck.name.slice(0, 1) }}</span>
                         <span
                             ><strong>{{ deck.name }}</strong
-                            ><small>{{ deck.commander || 'Commander not set' }}</small></span
+                            ><small>{{ deck.commander || 'Commander not set' }}</small
+                            ><small class="color-combination">{{
+                                colorName(deck.colors)
+                            }}</small></span
                         >
                         <ManaPips :colors="deck.colors" />
                         <Badge v-if="deck.commanderBracket" variant="secondary">

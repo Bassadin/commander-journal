@@ -6,10 +6,13 @@ import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Progress } from '@/components/ui/progress'
 import { Input } from '@/components/ui/input'
+import ColorIdentityFilter from '@/components/ColorIdentityFilter.vue'
+import { colorName, compareColors, matchesColor } from '@/lib/colors'
 const props = defineProps<{ decks: DeckPerformance[] }>()
 const search = ref(''),
     status = ref('all'),
     sort = ref('games')
+const color = ref('all')
 const visible = computed(() =>
     props.decks
         .filter(
@@ -17,10 +20,14 @@ const visible = computed(() =>
                 deck.name.toLocaleLowerCase().includes(search.value.trim().toLocaleLowerCase()) &&
                 (status.value === 'all' || deck.active === (status.value === 'active')),
         )
+        .filter((deck) => matchesColor(deck.colors, color.value))
         .sort(
             (a, b) =>
-                (sort.value === 'winRate' ? b.winRate - a.winRate : b.games - a.games) ||
-                a.name.localeCompare(b.name),
+                (sort.value === 'colors'
+                    ? compareColors(a.colors, b.colors)
+                    : sort.value === 'winRate'
+                      ? b.winRate - a.winRate
+                      : b.games - a.games) || a.name.localeCompare(b.name),
         ),
 )
 </script>
@@ -39,9 +46,15 @@ const visible = computed(() =>
                     <option value="active">Active</option>
                     <option value="archived">Archived</option>
                 </select>
+                <ColorIdentityFilter
+                    v-model="color"
+                    :identities="decks.map((deck) => deck.colors)"
+                    label="Filter deck performance by color"
+                />
                 <select v-model="sort" class="form-select" aria-label="Sort deck performance">
                     <option value="games">Most games</option>
                     <option value="winRate">Win rate</option>
+                    <option value="colors">Color (WUBRG)</option>
                 </select>
             </div>
             <p class="field-hint">Lifetime results · {{ visible.length }} decks</p>
@@ -56,7 +69,9 @@ const visible = computed(() =>
                             >Archived</Badge
                         >
                     </div>
-                    <span>{{ deck.wins }} wins · {{ deck.games }} games</span
+                    <span
+                        >{{ colorName(deck.colors) }} · {{ deck.wins }} wins ·
+                        {{ deck.games }} games</span
                     ><Progress :model-value="deck.winRate" />
                 </div>
                 <strong class="deck-rate">{{ deck.winRate }}%</strong>

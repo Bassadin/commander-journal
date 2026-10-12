@@ -14,6 +14,7 @@ import {
     TrophyIcon,
 } from '@lucide/vue'
 import LogGameDialog from '@/components/LogGameDialog.vue'
+import PageMetadata from '@/components/PageMetadata.vue'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { api } from '@/lib/api'
@@ -62,6 +63,7 @@ watch(() => route.path, loadSeason)
 
 <template>
     <div class="app-shell">
+        <PageMetadata />
         <aside class="sidebar" :class="{ open: mobileNavOpen }">
             <RouterLink
                 to="/"

@@ -55,6 +55,46 @@ it('shows every deck, filters archived decks and searches/sorts the full report'
     expect(wrapper.text()).toContain('No decks match')
 })
 
+it('filters the performance report by included colors and exact identities and sorts by color', async () => {
+    const decks: DeckPerformance[] = [
+        {
+            id: '1',
+            name: 'Jund deck',
+            colors: ['G', 'R', 'B'],
+            active: true,
+            games: 4,
+            wins: 1,
+            winRate: 25,
+        },
+        {
+            id: '2',
+            name: 'Orzhov deck',
+            colors: ['B', 'W'],
+            active: true,
+            games: 2,
+            wins: 1,
+            winRate: 50,
+        },
+        {
+            id: '3',
+            name: 'White deck',
+            colors: ['W'],
+            active: true,
+            games: 1,
+            wins: 1,
+            winRate: 100,
+        },
+    ]
+    const wrapper = mount(DeckPerformanceReport, { props: { decks } })
+    await wrapper.get('.color-identity-filter').setValue('contains:B')
+    expect(wrapper.findAll('.deck-row')).toHaveLength(2)
+    await wrapper.get('select[aria-label="Sort deck performance"]').setValue('colors')
+    expect(wrapper.findAll('.deck-row')[0]!.text()).toContain('Orzhov')
+    await wrapper.get('.color-identity-filter').setValue('identity:WB')
+    expect(wrapper.findAll('.deck-row')).toHaveLength(1)
+    expect(wrapper.text()).toContain('Orzhov · 1 wins · 2 games')
+})
+
 it('connects validation errors to inputs accessibly', () => {
     const wrapper = mount(FormField, {
         props: { id: 'name', label: 'Name', error: 'Required' },
