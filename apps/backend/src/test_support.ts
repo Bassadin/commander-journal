@@ -7,7 +7,7 @@ export const { db, sqlite, runMigrations } = await import('./db/client.ts')
 runMigrations(new URL('../drizzle', import.meta.url).pathname)
 
 export function resetDatabase() {
-    sqlite.exec('DELETE FROM games; DELETE FROM decks;')
+    sqlite.exec('DELETE FROM games; DELETE FROM decks; DELETE FROM sample_imports;')
 }
 
 export const deckInput: SaveDeckInput = {

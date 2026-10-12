@@ -1,0 +1,377 @@
+{
+    "version": "7",
+    "dialect": "sqlite",
+    "id": "18f1f239-0412-42f1-af8f-06b37f334319",
+    "prevIds": [
+        "e0df111e-0de0-4404-9086-5ea1c7f7198e"
+    ],
+    "ddl": [
+        {
+            "name": "decks",
+            "entityType": "tables"
+        },
+        {
+            "name": "games",
+            "entityType": "tables"
+        },
+        {
+            "name": "sample_imports",
+            "entityType": "tables"
+        },
+        {
+            "type": "text",
+            "notNull": false,
+            "autoincrement": false,
+            "default": null,
+            "generated": null,
+            "name": "id",
+            "entityType": "columns",
+            "table": "decks"
+        },
+        {
+            "type": "text",
+            "notNull": true,
+            "autoincrement": false,
+            "default": "'local-user'",
+            "generated": null,
+            "name": "owner_id",
+            "entityType": "columns",
+            "table": "decks"
+        },
+        {
+            "type": "text",
+            "notNull": true,
+            "autoincrement": false,
+            "default": null,
+            "generated": null,
+            "name": "name",
+            "entityType": "columns",
+            "table": "decks"
+        },
+        {
+            "type": "text",
+            "notNull": false,
+            "autoincrement": false,
+            "default": null,
+            "generated": null,
+            "name": "commander",
+            "entityType": "columns",
+            "table": "decks"
+        },
+        {
+            "type": "text",
+            "notNull": true,
+            "autoincrement": false,
+            "default": null,
+            "generated": null,
+            "name": "colors",
+            "entityType": "columns",
+            "table": "decks"
+        },
+        {
+            "type": "text",
+            "notNull": false,
+            "autoincrement": false,
+            "default": null,
+            "generated": null,
+            "name": "theme",
+            "entityType": "columns",
+            "table": "decks"
+        },
+        {
+            "type": "integer",
+            "notNull": false,
+            "autoincrement": false,
+            "default": null,
+            "generated": null,
+            "name": "commander_bracket",
+            "entityType": "columns",
+            "table": "decks"
+        },
+        {
+            "type": "text",
+            "notNull": false,
+            "autoincrement": false,
+            "default": null,
+            "generated": null,
+            "name": "decklist_url",
+            "entityType": "columns",
+            "table": "decks"
+        },
+        {
+            "type": "text",
+            "notNull": false,
+            "autoincrement": false,
+            "default": null,
+            "generated": null,
+            "name": "notes",
+            "entityType": "columns",
+            "table": "decks"
+        },
+        {
+            "type": "integer",
+            "notNull": true,
+            "autoincrement": false,
+            "default": "true",
+            "generated": null,
+            "name": "active",
+            "entityType": "columns",
+            "table": "decks"
+        },
+        {
+            "type": "text",
+            "notNull": true,
+            "autoincrement": false,
+            "default": "CURRENT_TIMESTAMP",
+            "generated": null,
+            "name": "created_at",
+            "entityType": "columns",
+            "table": "decks"
+        },
+        {
+            "type": "text",
+            "notNull": false,
+            "autoincrement": false,
+            "default": null,
+            "generated": null,
+            "name": "id",
+            "entityType": "columns",
+            "table": "games"
+        },
+        {
+            "type": "text",
+            "notNull": true,
+            "autoincrement": false,
+            "default": "'local-user'",
+            "generated": null,
+            "name": "owner_id",
+            "entityType": "columns",
+            "table": "games"
+        },
+        {
+            "type": "text",
+            "notNull": true,
+            "autoincrement": false,
+            "default": null,
+            "generated": null,
+            "name": "played_at",
+            "entityType": "columns",
+            "table": "games"
+        },
+        {
+            "type": "integer",
+            "notNull": true,
+            "autoincrement": false,
+            "default": null,
+            "generated": null,
+            "name": "player_count",
+            "entityType": "columns",
+            "table": "games"
+        },
+        {
+            "type": "text",
+            "notNull": true,
+            "autoincrement": false,
+            "default": null,
+            "generated": null,
+            "name": "deck_id",
+            "entityType": "columns",
+            "table": "games"
+        },
+        {
+            "type": "text",
+            "notNull": true,
+            "autoincrement": false,
+            "default": null,
+            "generated": null,
+            "name": "result",
+            "entityType": "columns",
+            "table": "games"
+        },
+        {
+            "type": "integer",
+            "notNull": true,
+            "autoincrement": false,
+            "default": "false",
+            "generated": null,
+            "name": "went_first",
+            "entityType": "columns",
+            "table": "games"
+        },
+        {
+            "type": "integer",
+            "notNull": false,
+            "autoincrement": false,
+            "default": null,
+            "generated": null,
+            "name": "commander_casts",
+            "entityType": "columns",
+            "table": "games"
+        },
+        {
+            "type": "text",
+            "notNull": false,
+            "autoincrement": false,
+            "default": null,
+            "generated": null,
+            "name": "notes",
+            "entityType": "columns",
+            "table": "games"
+        },
+        {
+            "type": "text",
+            "notNull": true,
+            "autoincrement": false,
+            "default": "CURRENT_TIMESTAMP",
+            "generated": null,
+            "name": "created_at",
+            "entityType": "columns",
+            "table": "games"
+        },
+        {
+            "type": "text",
+            "notNull": false,
+            "autoincrement": false,
+            "default": null,
+            "generated": null,
+            "name": "owner_id",
+            "entityType": "columns",
+            "table": "sample_imports"
+        },
+        {
+            "type": "text",
+            "notNull": true,
+            "autoincrement": false,
+            "default": "CURRENT_TIMESTAMP",
+            "generated": null,
+            "name": "imported_at",
+            "entityType": "columns",
+            "table": "sample_imports"
+        },
+        {
+            "columns": [
+                "deck_id"
+            ],
+            "tableTo": "decks",
+            "columnsTo": [
+                "id"
+            ],
+            "onUpdate": "NO ACTION",
+            "onDelete": "RESTRICT",
+            "nameExplicit": false,
+            "name": "fk_games_deck_id_decks_id_fk",
+            "entityType": "fks",
+            "table": "games"
+        },
+        {
+            "columns": [
+                "id"
+            ],
+            "nameExplicit": false,
+            "name": "decks_pk",
+            "table": "decks",
+            "entityType": "pks"
+        },
+        {
+            "columns": [
+                "id"
+            ],
+            "nameExplicit": false,
+            "name": "games_pk",
+            "table": "games",
+            "entityType": "pks"
+        },
+        {
+            "columns": [
+                "owner_id"
+            ],
+            "nameExplicit": false,
+            "name": "sample_imports_pk",
+            "table": "sample_imports",
+            "entityType": "pks"
+        },
+        {
+            "columns": [
+                {
+                    "value": "owner_id",
+                    "isExpression": false
+                },
+                {
+                    "value": "active",
+                    "isExpression": false
+                }
+            ],
+            "isUnique": false,
+            "where": null,
+            "origin": "manual",
+            "name": "decks_active_idx",
+            "entityType": "indexes",
+            "table": "decks"
+        },
+        {
+            "columns": [
+                {
+                    "value": "owner_id",
+                    "isExpression": false
+                },
+                {
+                    "value": "name",
+                    "isExpression": false
+                }
+            ],
+            "isUnique": true,
+            "where": null,
+            "origin": "manual",
+            "name": "decks_owner_name_unique",
+            "entityType": "indexes",
+            "table": "decks"
+        },
+        {
+            "columns": [
+                {
+                    "value": "played_at",
+                    "isExpression": false
+                }
+            ],
+            "isUnique": false,
+            "where": null,
+            "origin": "manual",
+            "name": "games_played_at_idx",
+            "entityType": "indexes",
+            "table": "games"
+        },
+        {
+            "columns": [
+                {
+                    "value": "deck_id",
+                    "isExpression": false
+                }
+            ],
+            "isUnique": false,
+            "where": null,
+            "origin": "manual",
+            "name": "games_deck_id_idx",
+            "entityType": "indexes",
+            "table": "games"
+        },
+        {
+            "value": "\"commander_bracket\" IS NULL OR \"commander_bracket\" BETWEEN 1 AND 5",
+            "name": "decks_commander_bracket_check",
+            "entityType": "checks",
+            "table": "decks"
+        },
+        {
+            "value": "\"player_count\" BETWEEN 2 AND 8",
+            "name": "games_player_count_check",
+            "entityType": "checks",
+            "table": "games"
+        },
+        {
+            "value": "\"commander_casts\" IS NULL OR \"commander_casts\" >= 0",
+            "name": "games_commander_casts_check",
+            "entityType": "checks",
+            "table": "games"
+        }
+    ],
+    "renames": []
+}

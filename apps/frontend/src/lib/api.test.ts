@@ -86,3 +86,32 @@ describe('API client', () => {
         await expect(api.dashboard()).rejects.toThrow('Network failed')
     })
 })
+
+it('supports pages, game updates/deletes, full performance and raw CSV imports', async () => {
+    const fetch = vi
+        .fn()
+        .mockResolvedValueOnce(Response.json({ items: [game], total: 30, limit: 25, offset: 25 }))
+        .mockResolvedValueOnce(Response.json(game))
+        .mockResolvedValueOnce(new Response(null, { status: 204 }))
+        .mockResolvedValueOnce(Response.json(dashboard.byDeck))
+        .mockResolvedValueOnce(Response.json({ created: 1, updated: 0 }))
+    vi.stubGlobal('fetch', fetch)
+    expect((await api.gamePage({ limit: 25, offset: 25, deckId: '' })).total).toBe(30)
+    expect(fetch.mock.calls[0]?.[0]).toBe('/api/games/page?limit=25&offset=25')
+    const input = {
+        playedAt: game.playedAt,
+        playerCount: 4,
+        deckId: deck.id,
+        result: 'win' as const,
+        wentFirst: true,
+        commanderCasts: 1,
+        notes: null,
+    }
+    await api.updateGame('id with spaces', input)
+    expect(fetch.mock.calls[1]?.[0]).toBe('/api/games/id%20with%20spaces')
+    expect(await api.deleteGame(game.id)).toBeUndefined()
+    expect(await api.deckPerformance()).toEqual(dashboard.byDeck)
+    await api.importCsv('games', 'id,playedAt')
+    expect(fetch.mock.calls[4]?.[1].headers['Content-Type']).toBe('text/csv')
+    expect(fetch.mock.calls[4]?.[1].body).toBe('id,playedAt')
+})

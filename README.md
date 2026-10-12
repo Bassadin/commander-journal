@@ -96,7 +96,7 @@ pnpm db:migrate
 pnpm db:seed
 ```
 
-Generate a migration after editing the schema, review its SQL, and commit its snapshot together with the migration. `db:migrate` applies pending migrations; it is also run automatically at API startup. `db:seed` imports the checked-in snapshots for `LOCAL_USER_ID` only when that owner has no games. It reuses existing decks by name and never replaces their metadata.
+Generate a migration after editing the schema, review its SQL, and commit its snapshot together with the migration. `db:migrate` applies pending migrations; it is also run automatically at API startup. `db:seed` imports the checked-in snapshots for `LOCAL_USER_ID` only when that owner has no games. It reuses existing decks by name and never replaces their metadata. A per-owner import marker prevents sample data from returning after games are deleted.
 
 Before upgrading an existing Docker journal, create a consistent SQLite backup while the app is running:
 
@@ -109,17 +109,40 @@ Use a new backup filename each time; SQLite refuses to overwrite an existing bac
 
 ## API
 
-| Method | Path             | Behavior                                                                                                                                                                       |
-| ------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| GET    | `/api/health`    | Health response.                                                                                                                                                               |
-| GET    | `/api/dashboard` | Totals, active-deck performance, seven most recent recorded months, and six recent games. Archived games remain in totals and history.                                         |
-| GET    | `/api/decks`     | Active decks; add `includeInactive=true` for archived decks.                                                                                                                   |
-| POST   | `/api/decks`     | Create a deck from `SaveDeckInput`. Names are unique per owner.                                                                                                                |
-| PATCH  | `/api/decks/:id` | Replace editable metadata using the full `SaveDeckInput`; archive with `active=false`.                                                                                         |
-| GET    | `/api/games`     | Newest first; optional `deckId`, `result=win\|loss`, inclusive `from`/`to` ISO dates, and integer `limit` from 1 to 1000 (default 10). Invalid or reversed filters return 422. |
-| POST   | `/api/games`     | Create a game from `CreateGameInput` using a deck owned by the configured owner.                                                                                               |
+| Method | Path             | Behavior                                                                                                                                                                                                            |
+| ------ | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET    | `/api/health`    | Health response.                                                                                                                                                                                                    |
+| GET    | `/api/dashboard` | Totals, active and archived deck performance, seven calendar months ending in the current UTC month (including empty months), annual statistics, and six recent games. Archived games remain in totals and history. |
+| GET    | `/api/decks`     | Active decks; add `includeInactive=true` for archived decks.                                                                                                                                                        |
+| POST   | `/api/decks`     | Create a deck from `SaveDeckInput`. Names are unique per owner.                                                                                                                                                     |
+| PATCH  | `/api/decks/:id` | Replace editable metadata using the full `SaveDeckInput`; archive with `active=false`.                                                                                                                              |
+| GET    | `/api/games`     | Newest first; optional `deckId`, `result=win\|loss`, inclusive `from`/`to` ISO dates, and integer `limit` from 1 to 1000 (default 10), and a nonnegative integer `offset`. Invalid or reversed filters return 422.  |
+| POST   | `/api/games`     | Create a game from `CreateGameInput` using a deck owned by the configured owner.                                                                                                                                    |
 
-Contracts live in [`packages/shared/src/index.ts`](packages/shared/src/index.ts). Errors use `{ error, issues? }`: malformed JSON returns 400, missing resources 404, duplicate deck names 409, and invalid fields/deck references 422. Decklist URLs accept HTTP(S) only. The game history view currently fetches up to 1000 matches; pagination is a future improvement for larger journals.
+Contracts live in [`packages/shared/src/index.ts`](packages/shared/src/index.ts). Errors use `{ error, issues? }`: malformed JSON returns 400, missing resources 404, duplicate deck names 409, and invalid fields/deck references 422. Decklist URLs accept HTTP(S) only. The game history view uses 25-row pages with a total count. Deck reports include every active and archived deck, with search, status filtering, and sorting. Game entry and editing share a form with field-specific validation errors; deleting a game requires confirmation.
+
+## API documentation and CSV transfer
+
+Open [interactive API documentation](http://localhost:5173/api/docs) or download the [OpenAPI 3.1 schema](http://localhost:5173/api/openapi.json) to generate API clients. Schemas reuse the request validation definitions; API tests check documentation and response behavior. Interactive docs load pinned Swagger UI assets from unpkg, while the schema is served locally. The API currently uses the configured local owner and has no login or token flow.
+
+Additional endpoints:
+
+| Method | Path                                     | Behavior                                                                                |
+| ------ | ---------------------------------------- | --------------------------------------------------------------------------------------- |
+| GET    | `/api/games/page`                        | `{ items, total, limit, offset }` with the same filters as game history.                |
+| PATCH  | `/api/games/:id`                         | Edit a game using the full `CreateGameInput`; deck references must belong to the owner. |
+| DELETE | `/api/games/:id`                         | Delete a game; returns 204.                                                             |
+| GET    | `/api/decks/performance`                 | Lifetime statistics for all active and archived decks.                                  |
+| GET    | `/api/games/export`, `/api/decks/export` | Complete owner-scoped UTF-8 CSV downloads, without a page-size cap.                     |
+| POST   | `/api/games/import`, `/api/decks/import` | CSV in the request body with `Content-Type: text/csv`; returns `{ created, updated }`.  |
+
+Export and import controls are available on the game history and deck pages. Import deck CSV before game CSV when restoring a journal. Files use comma-separated values, optional UTF-8 BOM, quoted fields, escaped quotes, and CRLF or LF lines. The exported headers are required; their order may change. Import at most 10 MiB and 10,000 records per file. All rows are validated and committed in one transaction; invalid files save nothing and report record-specific errors.
+
+- Deck columns: `id,name,commander,colors,theme,commanderBracket,active,decklistUrl,notes`. Colors use `W|U|B|R|G|C` tokens separated by `|`; an empty cell means no colors. Optional fields may be empty.
+- Game columns: `id,playedAt,playerCount,deckName,result,wentFirst,commanderCasts,notes`. Dates use `YYYY-MM-DD`, results use `win`/`loss`, and booleans use `true`/`false`. Empty casts or notes mean unknown/absent. Deck names must match an existing owned deck, including archived decks.
+- Keep exported IDs to update existing records on re-import. Blank IDs create new records. Deck import also matches existing names so it can restore references without duplicating the roster. Record IDs belonging to another owner are rejected. Omitted records are never deleted by an import.
+
+The season card reports current-year games, wins, and win rate using UTC year boundaries. Calendar activity includes zero-game months and excludes months outside its seven-month window. Lifetime totals and deck reports continue to include older games.
 
 ## Repository layout
 
@@ -147,10 +170,10 @@ The checked-in JSON snapshots are deterministic seed data:
 - [`apps/backend/seed/google-sheet-snapshot.json`](apps/backend/seed/google-sheet-snapshot.json)
 - [`apps/backend/seed/current-decks-snapshot.json`](apps/backend/seed/current-decks-snapshot.json)
 
-They are imported only when the configured owner has no games. Set `SEED_SAMPLE_DATA=false` before starting a new journal to start empty; it does not remove data already imported.
+They are imported once per configured owner, only when that owner has no games and sample initialization has not already completed. Existing journals are marked initialized on their first startup after upgrade. Set `SEED_SAMPLE_DATA=false` before starting a new journal to start empty; it does not remove data already imported.
 
 ## Multi-user direction
 
 The MVP intentionally has no login flow, but `games` and `decks` already carry an `owner_id`. All repository queries are scoped to `LOCAL_USER_ID`, and deck names are unique per owner rather than globally. A later version can replace that local owner context with authenticated user/session middleware without rewriting the core tables.
 
-For a hosted multi-user deployment, the likely next steps are authentication, a `users` table, per-request owner context, authorization tests, and—if writes need to scale across multiple app instances—a move from local SQLite to PostgreSQL. Those concerns are intentionally outside this single-user draft.
+For a hosted multi-user deployment, the likely next steps are authentication, a `users` table, per-request owner context, authorization tests, and—if writes need to scale across multiple app instances—a move from local SQLite to PostgreSQL. Those concerns are intentionally outside this single-user draft. The [authentication and multi-user plan](docs/multi-user-plan.md) covers request identity, legacy journal claiming, API clients, and authorization tests. All new endpoints already use a central request owner context, currently populated from `LOCAL_USER_ID`.

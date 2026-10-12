@@ -4,6 +4,7 @@ import { deckInput, gameInput, resetDatabase, sqlite } from '../test_support.ts'
 const { createDeck, updateDeck, listDecks, createGame, listGames, getDashboard } = await import(
     './repository.ts'
 )
+const now = new Date('2026-09-15T12:00:00Z')
 
 Deno.test('decks are sorted, archived, renamed and isolated by owner', () => {
     resetDatabase()
@@ -79,12 +80,17 @@ Deno.test('games require an existing deck owned by the caller', () => {
 
 Deno.test('dashboard computes empty totals and includes unplayed active decks', () => {
     resetDatabase()
-    deepStrictEqual(JSON.parse(JSON.stringify(getDashboard('alice'))), {
-        totals: { games: 0, wins: 0, winRate: 0, averagePlayerCount: 0, favoriteDeck: null },
-        byDeck: [],
-        byMonth: [],
-        recentGames: [],
+    const empty = getDashboard('alice', now)
+    deepStrictEqual({ ...empty.totals }, {
+        games: 0,
+        wins: 0,
+        winRate: 0,
+        averagePlayerCount: 0,
+        favoriteDeck: null,
     })
+    equal(empty.byMonth.length, 7)
+    equal(empty.byMonth.every((month) => month.games === 0), true)
+    deepStrictEqual(empty.season, { year: 2026, games: 0, wins: 0, winRate: 0 })
     const deck = createDeck('alice', deckInput)
     deepStrictEqual(getDashboard('alice').byDeck, [{
         id: deck.id,
@@ -93,6 +99,7 @@ Deno.test('dashboard computes empty totals and includes unplayed active decks', 
         games: 0,
         wins: 0,
         winRate: 0,
+        active: true,
     }])
 })
 
@@ -108,7 +115,7 @@ Deno.test('dashboard rounds statistics, keeps archived history and isolates owne
         gameInput(archived.id, { playedAt: '2026-08-02', playerCount: 5, result: 'loss' }),
     )
     createGame('bob', gameInput(bob.id))
-    const dashboard = getDashboard('alice')
+    const dashboard = getDashboard('alice', now)
     deepStrictEqual({ ...dashboard.totals }, {
         games: 3,
         wins: 1,
@@ -116,7 +123,7 @@ Deno.test('dashboard rounds statistics, keeps archived history and isolates owne
         averagePlayerCount: 4,
         favoriteDeck: 'Windgrace',
     })
-    equal(dashboard.byDeck.length, 1)
+    equal(dashboard.byDeck.length, 2)
     deepStrictEqual(dashboard.byDeck[0], {
         id: active.id,
         name: active.name,
@@ -124,11 +131,15 @@ Deno.test('dashboard rounds statistics, keeps archived history and isolates owne
         games: 2,
         wins: 1,
         winRate: 50,
+        active: true,
     })
-    deepStrictEqual(dashboard.byMonth.map((month) => ({ ...month })), [
-        { month: '2026-07', games: 1, wins: 1, winRate: 100 },
-        { month: '2026-08', games: 2, wins: 0, winRate: 0 },
-    ])
+    deepStrictEqual(
+        dashboard.byMonth.filter((month) => month.games > 0).map((month) => ({ ...month })),
+        [
+            { month: '2026-07', games: 1, wins: 1, winRate: 100 },
+            { month: '2026-08', games: 2, wins: 0, winRate: 0 },
+        ],
+    )
     equal(dashboard.recentGames[0].deck.id, archived.id)
     equal(getDashboard('bob').totals.games, 1)
     // Defend analytics against legacy or externally imported inconsistent owner IDs.
@@ -149,7 +160,7 @@ Deno.test('dashboard limits recent games and monthly history', () => {
             gameInput(deck.id, { playedAt: `2026-${String(month).padStart(2, '0')}-01` }),
         )
     }
-    const dashboard = getDashboard('alice')
+    const dashboard = getDashboard('alice', now)
     equal(dashboard.recentGames.length, 6)
     equal(dashboard.byMonth.length, 7)
     equal(dashboard.byMonth[0].month, '2026-03')

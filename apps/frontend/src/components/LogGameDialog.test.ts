@@ -1,10 +1,41 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import LogGameDialog from './LogGameDialog.vue'
-import { api } from '@/lib/api'
+import { api, ApiRequestError } from '@/lib/api'
 import { deck, game } from '../test-fixtures'
 
-vi.mock('@/lib/api', () => ({ api: { createGame: vi.fn() } }))
+vi.mock('@/lib/api', async (importOriginal) => {
+    const actual = await importOriginal<typeof import('@/lib/api')>()
+    return {
+        ...actual,
+        api: Object.fromEntries(Object.keys(actual.api).map((key) => [key, vi.fn()])),
+    }
+})
+
+it('edits an existing archived game with the same form and shows field errors', async () => {
+    const wrapper = mount(LogGameDialog, {
+        props: { decks: [{ ...deck, active: false }], game: { ...game, commanderCasts: null } },
+        attachTo: document.body,
+    })
+    await wrapper.get('button').trigger('click')
+    await flushPromises()
+    expect(document.querySelector<HTMLInputElement>('#casts')?.value).toBe('')
+    vi.mocked(api.updateGame).mockRejectedValueOnce(
+        new ApiRequestError('Check fields', 422, { commanderCasts: 'Use a whole number' }),
+    )
+    await submit()
+    expect(document.querySelector('#casts')?.getAttribute('aria-invalid')).toBe('true')
+    expect(document.body.textContent).toContain('Use a whole number')
+    vi.mocked(api.updateGame).mockResolvedValueOnce(game)
+    input('casts', '2')
+    await flushPromises()
+    await submit()
+    expect(api.updateGame).toHaveBeenLastCalledWith(
+        game.id,
+        expect.objectContaining({ commanderCasts: 2, deckId: deck.id }),
+    )
+    expect(wrapper.emitted('created')).toHaveLength(1)
+})
 beforeEach(() => vi.mocked(api.createGame).mockResolvedValue(game))
 afterEach(() => document.body.replaceChildren())
 enableAutoUnmount(afterEach)

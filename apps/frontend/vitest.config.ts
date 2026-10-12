@@ -15,11 +15,10 @@ export default defineConfig({
             include: [
                 'src/lib/**/*.ts',
                 'src/views/**/*.vue',
-                'src/components/LogGameDialog.vue',
-                'src/components/ManaPips.vue',
+                'src/components/*.vue',
                 'src/App.vue',
             ],
-            exclude: ['src/**/*.test.ts'],
+            exclude: ['src/**/*.test.ts', 'src/components/HelloWorld.vue'],
             thresholds: { lines: 80, statements: 80, functions: 80, branches: 75 },
         },
     },

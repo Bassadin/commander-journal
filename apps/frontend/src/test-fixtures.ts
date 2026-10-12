@@ -24,9 +24,18 @@ export const game: Game = {
 }
 
 export const dashboard: Dashboard = {
+    season: { year: 2026, games: 3, wins: 1, winRate: 33.3 },
     totals: { games: 3, wins: 1, winRate: 33.3, averagePlayerCount: 4, favoriteDeck: deck.name },
     byDeck: [
-        { id: deck.id, name: deck.name, colors: deck.colors, games: 3, wins: 1, winRate: 33.3 },
+        {
+            id: deck.id,
+            name: deck.name,
+            colors: deck.colors,
+            games: 3,
+            wins: 1,
+            winRate: 33.3,
+            active: true,
+        },
     ],
     byMonth: [{ month: '2026-08', games: 3, wins: 1, winRate: 33.3 }],
     recentGames: [game],

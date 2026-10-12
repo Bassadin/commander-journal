@@ -51,6 +51,26 @@ export interface GameFilters {
     from?: string
     to?: string
     limit?: number
+    offset?: number
+}
+
+export interface GamePage {
+    items: Game[]
+    total: number
+    limit: number
+    offset: number
+}
+
+export interface ImportResult {
+    created: number
+    updated: number
+}
+
+export interface Season {
+    year: number
+    games: number
+    wins: number
+    winRate: number
 }
 
 export interface DeckPerformance {
@@ -60,6 +80,7 @@ export interface DeckPerformance {
     games: number
     wins: number
     winRate: number
+    active: boolean
 }
 
 export interface MonthlyPerformance {
@@ -70,6 +91,7 @@ export interface MonthlyPerformance {
 }
 
 export interface Dashboard {
+    season: Season
     totals: {
         games: number
         wins: number

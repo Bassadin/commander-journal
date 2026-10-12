@@ -6,10 +6,12 @@ import ManaPips from '@/components/ManaPips.vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import { api } from '@/lib/api'
+import { api, ApiRequestError } from '@/lib/api'
+import FormField from '@/components/FormField.vue'
+import FormInput from '@/components/FormInput.vue'
+import CsvTransfer from '@/components/CsvTransfer.vue'
 
 defineProps<{ refreshKey?: number }>()
 const emit = defineEmits<{ decksChanged: [] }>()
@@ -36,6 +38,7 @@ const selectedId = ref<string | null>(null)
 const loading = ref(true)
 const saving = ref(false)
 const error = ref<string | null>(null)
+const issues = ref<Record<string, string>>({})
 const saved = ref(false)
 const form = ref({
     name: '',
@@ -66,6 +69,7 @@ async function load() {
 }
 
 function selectDeck(deck: Deck) {
+    issues.value = {}
     selectedId.value = deck.id
     form.value = {
         name: deck.name,
@@ -81,6 +85,7 @@ function selectDeck(deck: Deck) {
 }
 
 function newDeck() {
+    issues.value = {}
     selectedId.value = null
     form.value = {
         name: '',
@@ -105,6 +110,7 @@ async function save() {
     saving.value = true
     saved.value = false
     error.value = null
+    issues.value = {}
     const input: SaveDeckInput = {
         name: form.value.name.trim(),
         commander: form.value.commander.trim() || null,
@@ -125,12 +131,17 @@ async function save() {
         emit('decksChanged')
     } catch (caught) {
         error.value = caught instanceof Error ? caught.message : 'Could not save this deck.'
+        if (caught instanceof ApiRequestError) issues.value = caught.issues
     } finally {
         saving.value = false
     }
 }
 
 onMounted(load)
+async function imported() {
+    await load()
+    emit('decksChanged')
+}
 </script>
 
 <template>
@@ -141,7 +152,13 @@ onMounted(load)
                 <h1>Deck configuration</h1>
                 <p>Keep Commander details and decklist links next to your match history.</p>
             </div>
-            <Button class="gap-2" @click="newDeck"><PlusIcon :size="15" /> New deck</Button>
+            <div class="action-row">
+                <CsvTransfer resource="decks" @imported="imported" /><Button
+                    class="gap-2 new-deck-button"
+                    @click="newDeck"
+                    ><PlusIcon :size="15" /> New deck</Button
+                >
+            </div>
         </section>
 
         <div v-if="loading" class="state-panel">
@@ -202,37 +219,39 @@ onMounted(load)
                     </CardHeader>
                     <CardContent class="deck-form">
                         <div class="form-grid">
-                            <div class="grid gap-2">
-                                <Label for="deck-name">Deck name</Label
-                                ><Input
-                                    id="deck-name"
-                                    v-model="form.name"
-                                    placeholder="e.g. Windgrace"
-                                    required
-                                />
-                            </div>
-                            <div class="grid gap-2">
-                                <Label for="commander">Commander</Label
-                                ><Input
-                                    id="commander"
-                                    v-model="form.commander"
-                                    placeholder="e.g. Lord Windgrace"
-                                />
-                            </div>
-                        </div>
-
-                        <div class="grid gap-2">
-                            <Label for="deck-theme">Theme / archetype</Label>
-                            <Input
-                                id="deck-theme"
-                                v-model="form.theme"
-                                placeholder="e.g. Lands matter"
+                            <FormInput
+                                id="deck-name"
+                                label="Deck name"
+                                :error="issues.name"
+                                v-model="form.name"
+                                placeholder="e.g. Windgrace"
+                                required
+                            />
+                            <FormInput
+                                id="commander"
+                                label="Commander"
+                                :error="issues.commander"
+                                v-model="form.commander"
+                                placeholder="e.g. Lord Windgrace"
                             />
                         </div>
 
-                        <div class="grid gap-2">
-                            <Label for="commander-bracket">Commander bracket</Label>
+                        <FormInput
+                            id="deck-theme"
+                            label="Theme / archetype"
+                            :error="issues.theme"
+                            v-model="form.theme"
+                            placeholder="e.g. Lands matter"
+                        />
+
+                        <FormField
+                            id="commander-bracket"
+                            label="Commander bracket"
+                            :error="issues.commanderBracket"
+                            v-slot="{ attrs }"
+                        >
                             <select
+                                v-bind="attrs"
                                 id="commander-bracket"
                                 v-model="form.commanderBracket"
                                 class="form-select"
@@ -249,7 +268,7 @@ onMounted(load)
                             <small class="field-hint">
                                 Wizards' five matchmaking tiers, from Exhibition through cEDH.
                             </small>
-                        </div>
+                        </FormField>
 
                         <fieldset class="grid gap-2">
                             <Label as="legend">Color identity</Label>
@@ -272,27 +291,32 @@ onMounted(load)
                             </div>
                         </fieldset>
 
-                        <div class="grid gap-2">
-                            <Label for="decklist-url">Decklist URL</Label>
-                            <Input
-                                id="decklist-url"
-                                v-model="form.decklistUrl"
-                                type="url"
-                                placeholder="https://moxfield.com/decks/…"
-                            />
+                        <FormInput
+                            id="decklist-url"
+                            label="Decklist URL"
+                            :error="issues.decklistUrl"
+                            v-model="form.decklistUrl"
+                            type="url"
+                            placeholder="https://moxfield.com/decks/…"
+                        >
                             <small class="field-hint"
                                 >Moxfield, Archidekt, TappedOut, or any public decklist URL.</small
                             >
-                        </div>
-                        <div class="grid gap-2">
-                            <Label for="deck-notes">Notes</Label
-                            ><Textarea
+                        </FormInput>
+                        <FormField
+                            id="deck-notes"
+                            label="Notes"
+                            :error="issues.notes"
+                            v-slot="{ attrs }"
+                        >
+                            <Textarea
+                                v-bind="attrs"
                                 id="deck-notes"
                                 v-model="form.notes"
                                 class="min-h-24"
                                 placeholder="Power level, game plan, recent changes…"
                             />
-                        </div>
+                        </FormField>
 
                         <label class="check-row">
                             <input v-model="form.active" type="checkbox" />

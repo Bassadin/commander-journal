@@ -4,7 +4,13 @@ import DashboardView from './DashboardView.vue'
 import { api } from '@/lib/api'
 import { dashboard, game } from '../test-fixtures'
 
-vi.mock('@/lib/api', () => ({ api: { dashboard: vi.fn() } }))
+vi.mock('@/lib/api', async (importOriginal) => {
+    const actual = await importOriginal<typeof import('@/lib/api')>()
+    return {
+        ...actual,
+        api: Object.fromEntries(Object.keys(actual.api).map((key) => [key, vi.fn()])),
+    }
+})
 enableAutoUnmount(afterEach)
 beforeEach(() => vi.mocked(api.dashboard).mockResolvedValue(dashboard))
 const options = { global: { stubs: { RouterLink: { template: '<a><slot /></a>' } } } }

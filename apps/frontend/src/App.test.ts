@@ -9,11 +9,17 @@ import LogGameDialog from './components/LogGameDialog.vue'
 import { api } from '@/lib/api'
 import { deck, game, dashboard } from './test-fixtures'
 
-vi.mock('@/lib/api', () => ({ api: { decks: vi.fn(), games: vi.fn(), dashboard: vi.fn() } }))
+vi.mock('@/lib/api', async (importOriginal) => {
+    const actual = await importOriginal<typeof import('@/lib/api')>()
+    return {
+        ...actual,
+        api: Object.fromEntries(Object.keys(actual.api).map((key) => [key, vi.fn()])),
+    }
+})
 enableAutoUnmount(afterEach)
 beforeEach(() => {
     vi.mocked(api.decks).mockResolvedValue([deck])
-    vi.mocked(api.games).mockResolvedValue([game])
+    vi.mocked(api.gamePage).mockResolvedValue({ items: [game], total: 1, limit: 25, offset: 0 })
     vi.mocked(api.dashboard).mockResolvedValue(dashboard)
 })
 
@@ -59,9 +65,9 @@ it('refreshes the current view and deck choices when a game is created', async (
     const { wrapper, router } = await render()
     await router.push('/games')
     await flushPromises()
-    const calls = vi.mocked(api.games).mock.calls.length
+    const calls = vi.mocked(api.gamePage).mock.calls.length
     wrapper.getComponent(LogGameDialog).vm.$emit('created')
     await flushPromises()
-    expect(api.games).toHaveBeenCalledTimes(calls + 1)
+    expect(api.gamePage).toHaveBeenCalledTimes(calls + 1)
     expect(api.decks).toHaveBeenLastCalledWith()
 })

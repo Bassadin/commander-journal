@@ -4,11 +4,53 @@ import GamesView from './GamesView.vue'
 import { api } from '@/lib/api'
 import { deck, game } from '../test-fixtures'
 
-vi.mock('@/lib/api', () => ({ api: { games: vi.fn(), decks: vi.fn() } }))
+vi.mock('@/lib/api', async (importOriginal) => {
+    const actual = await importOriginal<typeof import('@/lib/api')>()
+    return {
+        ...actual,
+        api: Object.fromEntries(Object.keys(actual.api).map((key) => [key, vi.fn()])),
+    }
+})
+
+it('navigates pages, resets the offset on filtering and recovers after deleting the last page', async () => {
+    vi.mocked(api.gamePage).mockResolvedValueOnce({
+        items: [game],
+        total: 26,
+        limit: 25,
+        offset: 0,
+    })
+    const wrapper = mount(GamesView)
+    await flushPromises()
+    await wrapper.get('.pagination-controls button:last-child').trigger('click')
+    await flushPromises()
+    expect(api.gamePage).toHaveBeenCalledWith(expect.objectContaining({ offset: 25 }))
+    expect(api.gamePage).toHaveBeenLastCalledWith(expect.objectContaining({ offset: 0 }))
+    vi.mocked(api.gamePage).mockResolvedValueOnce({
+        items: [game],
+        total: 60,
+        limit: 25,
+        offset: 0,
+    })
+    await wrapper.setProps({ refreshKey: 1 })
+    await flushPromises()
+    vi.mocked(api.gamePage).mockResolvedValueOnce({
+        items: [game],
+        total: 60,
+        limit: 25,
+        offset: 25,
+    })
+    await wrapper.get('.pagination-controls button:last-child').trigger('click')
+    await flushPromises()
+    await wrapper.get('#history-result').setValue('win')
+    await flushPromises()
+    expect(api.gamePage).toHaveBeenLastCalledWith(
+        expect.objectContaining({ offset: 0, result: 'win' }),
+    )
+})
 enableAutoUnmount(afterEach)
 beforeEach(() => {
     vi.mocked(api.decks).mockResolvedValue([deck])
-    vi.mocked(api.games).mockResolvedValue([game])
+    vi.mocked(api.gamePage).mockResolvedValue({ items: [game], total: 1, limit: 25, offset: 0 })
 })
 
 it('loads archived deck choices and displays game history', async () => {
@@ -29,37 +71,39 @@ it('applies every filter and clears them', async () => {
     await wrapper.get('#history-from').setValue('2026-08-01')
     await wrapper.get('#history-to').setValue('2026-08-31')
     await flushPromises()
-    expect(api.games).toHaveBeenLastCalledWith({
+    expect(api.gamePage).toHaveBeenLastCalledWith({
         deckId: deck.id,
         result: 'loss',
         from: '2026-08-01',
         to: '2026-08-31',
-        limit: 1000,
+        limit: 25,
+        offset: 0,
     })
     expect(wrapper.text()).toContain('4 active')
     await wrapper.get('.text-button').trigger('click')
     await flushPromises()
-    expect(api.games).toHaveBeenLastCalledWith({
+    expect(api.gamePage).toHaveBeenLastCalledWith({
         deckId: '',
         result: undefined,
         from: '',
         to: '',
-        limit: 1000,
+        limit: 25,
+        offset: 0,
     })
 })
 
 it('refreshes history after a game is logged', async () => {
     const wrapper = mount(GamesView, { props: { refreshKey: 0 } })
     await flushPromises()
-    vi.mocked(api.games).mockResolvedValue([])
+    vi.mocked(api.gamePage).mockResolvedValue({ items: [], total: 0, limit: 25, offset: 0 })
     await wrapper.setProps({ refreshKey: 1 })
     await flushPromises()
     expect(wrapper.text()).toContain('No games match these filters')
 })
 
 it('keeps the newest filter response when requests finish out of order', async () => {
-    let resolveOld!: (games: (typeof game)[]) => void
-    vi.mocked(api.games).mockImplementationOnce(
+    let resolveOld!: (page: import('@commander-journal/shared').GamePage) => void
+    vi.mocked(api.gamePage).mockImplementationOnce(
         () =>
             new Promise((resolve) => {
                 resolveOld = resolve
@@ -67,10 +111,10 @@ it('keeps the newest filter response when requests finish out of order', async (
     )
     const wrapper = mount(GamesView)
     await flushPromises()
-    vi.mocked(api.games).mockResolvedValue([])
+    vi.mocked(api.gamePage).mockResolvedValue({ items: [], total: 0, limit: 25, offset: 0 })
     await wrapper.get('#history-result').setValue('loss')
     await flushPromises()
-    resolveOld([game])
+    resolveOld({ items: [game], total: 1, limit: 25, offset: 0 })
     await flushPromises()
     expect(wrapper.text()).toContain('No games match these filters')
     expect(wrapper.find('tbody').exists()).toBe(false)
@@ -79,7 +123,7 @@ it('keeps the newest filter response when requests finish out of order', async (
 it('ignores a stale request error and continues without deck choices', async () => {
     let rejectOld!: (error: Error) => void
     vi.mocked(api.decks).mockRejectedValue(new Error('Decks unavailable'))
-    vi.mocked(api.games).mockImplementationOnce(
+    vi.mocked(api.gamePage).mockImplementationOnce(
         () =>
             new Promise((_, reject) => {
                 rejectOld = reject
@@ -96,7 +140,7 @@ it('ignores a stale request error and continues without deck choices', async () 
 })
 
 it('displays errors, including a fallback for non-Error rejections', async () => {
-    vi.mocked(api.games)
+    vi.mocked(api.gamePage)
         .mockRejectedValueOnce(new Error('API unavailable'))
         .mockRejectedValueOnce('failure')
     const wrapper = mount(GamesView, { props: { refreshKey: 0 } })
@@ -108,17 +152,22 @@ it('displays errors, including a fallback for non-Error rejections', async () =>
 })
 
 it('renders losses, unknown casts, blank notes and multiple games', async () => {
-    vi.mocked(api.games).mockResolvedValue([
-        game,
-        {
-            ...game,
-            id: 'game-2',
-            result: 'loss',
-            wentFirst: false,
-            commanderCasts: null,
-            notes: null,
-        },
-    ])
+    vi.mocked(api.gamePage).mockResolvedValue({
+        items: [
+            game,
+            {
+                ...game,
+                id: 'game-2',
+                result: 'loss',
+                wentFirst: false,
+                commanderCasts: null,
+                notes: null,
+            },
+        ],
+        total: 2,
+        limit: 25,
+        offset: 0,
+    })
     const wrapper = mount(GamesView)
     await flushPromises()
     expect(wrapper.text()).toContain('2 games')

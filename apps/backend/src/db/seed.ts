@@ -2,7 +2,7 @@ import { count, eq } from 'drizzle-orm'
 import currentDecksSnapshot from '../../seed/current-decks-snapshot.json' with { type: 'json' }
 import snapshot from '../../seed/google-sheet-snapshot.json' with { type: 'json' }
 import { db } from './client.ts'
-import { decks, games, type NewDeckRow, type NewGameRow } from './schema.ts'
+import { decks, games, type NewDeckRow, type NewGameRow, sampleImports } from './schema.ts'
 
 interface SheetRecord {
     playedAt: string
@@ -68,10 +68,16 @@ const gameSeeds: NewGameRow[] = records.map((record, index) => ({
 export function seedSheetSnapshot(
     ownerId = Deno.env.get('LOCAL_USER_ID') ?? 'local-user',
 ): boolean {
+    if (db.select().from(sampleImports).where(eq(sampleImports.ownerId, ownerId)).get()) {
+        return false
+    }
     const [{ value }] = db.select({ value: count() }).from(games).where(
         eq(games.ownerId, ownerId),
     ).all()
-    if (value > 0) return false
+    if (value > 0) {
+        db.insert(sampleImports).values({ ownerId }).onConflictDoNothing().run()
+        return false
+    }
 
     // Keep the original local-user IDs compatible with existing journals.
     const prefix = ownerId === 'local-user' ? '' : `${ownerId}:`
@@ -84,6 +90,7 @@ export function seedSheetSnapshot(
         existingIds.get(deck.name) ?? `${prefix}${deck.id}`,
     ]))
     db.transaction((tx) => {
+        tx.insert(sampleImports).values({ ownerId }).run()
         const missingDecks = deckSeeds.filter((deck) => !existingIds.has(deck.name)).map((
             deck,
         ) => ({

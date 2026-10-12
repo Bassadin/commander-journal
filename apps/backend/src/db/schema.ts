@@ -55,3 +55,8 @@ export type DeckRow = typeof decks.$inferSelect
 export type NewDeckRow = typeof decks.$inferInsert
 export type GameRow = typeof games.$inferSelect
 export type NewGameRow = typeof games.$inferInsert
+
+export const sampleImports = sqliteTable('sample_imports', {
+    ownerId: text('owner_id').primaryKey(),
+    importedAt: text('imported_at').notNull().default(sql`CURRENT_TIMESTAMP`),
+})

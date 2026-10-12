@@ -1,4 +1,4 @@
-import { z } from 'zod'
+import { z } from '@hono/zod-openapi'
 
 export const createGameSchema = z.object({
     playedAt: z.iso.date(),
@@ -29,6 +29,7 @@ export const saveDeckSchema = z.object({
 
 export const gameFiltersSchema = z.object({
     limit: z.coerce.number().int().min(1).max(1000).default(10),
+    offset: z.coerce.number().int().min(0).max(Number.MAX_SAFE_INTEGER).default(0),
     deckId: z.string().min(1).optional(),
     result: z.enum(['win', 'loss']).optional(),
     from: z.iso.date().optional(),

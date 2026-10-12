@@ -15,7 +15,7 @@ import ManaPips from '@/components/ManaPips.vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Progress } from '@/components/ui/progress'
+import DeckPerformanceReport from '@/components/DeckPerformanceReport.vue'
 import { Separator } from '@/components/ui/separator'
 import { api } from '@/lib/api'
 
@@ -165,32 +165,7 @@ onMounted(load)
                     </CardContent>
                 </Card>
 
-                <Card class="deck-card">
-                    <CardHeader
-                        ><div>
-                            <p class="eyebrow">Armory</p>
-                            <CardTitle>Deck performance</CardTitle>
-                        </div></CardHeader
-                    >
-                    <CardContent>
-                        <div
-                            v-for="deck in dashboard.byDeck.slice(0, 5)"
-                            :key="deck.id"
-                            class="deck-row"
-                        >
-                            <div class="deck-avatar">{{ deck.name.slice(0, 1) }}</div>
-                            <div class="deck-info">
-                                <div>
-                                    <strong>{{ deck.name }}</strong
-                                    ><ManaPips :colors="deck.colors" />
-                                </div>
-                                <span>{{ deck.wins }} wins · {{ deck.games }} games</span>
-                                <Progress :model-value="deck.winRate" />
-                            </div>
-                            <strong class="deck-rate">{{ deck.winRate }}%</strong>
-                        </div>
-                    </CardContent>
-                </Card>
+                <DeckPerformanceReport :decks="dashboard.byDeck" />
             </section>
 
             <Card id="recent" class="recent-card">

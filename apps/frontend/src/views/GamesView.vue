@@ -7,8 +7,16 @@ import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import { api } from '@/lib/api'
+import LogGameDialog from '@/components/LogGameDialog.vue'
+import DeleteGameDialog from '@/components/DeleteGameDialog.vue'
+import PaginationControls from '@/components/PaginationControls.vue'
+import CsvTransfer from '@/components/CsvTransfer.vue'
 
 const props = defineProps<{ refreshKey?: number }>()
+const emit = defineEmits<{ gamesChanged: [] }>()
+const total = ref(0),
+    offset = ref(0)
+const limit = 25
 const games = ref<Game[]>([])
 const decks = ref<Deck[]>([])
 const loading = ref(true)
@@ -35,12 +43,21 @@ async function load() {
     loading.value = true
     error.value = null
     try {
-        const result = await api.games({
+        const result = await api.gamePage({
             ...filters.value,
             result: filters.value.result || undefined,
-            limit: 1000,
+            limit,
+            offset: offset.value,
         })
-        if (requestId === latestRequest) games.value = result
+        if (requestId === latestRequest) {
+            total.value = result.total
+            if (offset.value >= result.total && offset.value > 0) {
+                offset.value = Math.max(0, Math.ceil(result.total / limit) - 1) * limit
+                await load()
+                return
+            }
+            games.value = result.items
+        }
     } catch (caught) {
         if (requestId === latestRequest) {
             error.value =
@@ -63,8 +80,23 @@ onMounted(async () => {
         /* history works without deck choices */
     }
 })
-watch(filters, load, { deep: true })
+watch(
+    filters,
+    () => {
+        offset.value = 0
+        void load()
+    },
+    { deep: true },
+)
 watch(() => props.refreshKey, load)
+async function changed() {
+    await load()
+    emit('gamesChanged')
+}
+function changePage(next: number) {
+    offset.value = next
+    void load()
+}
 </script>
 
 <template>
@@ -75,6 +107,7 @@ watch(() => props.refreshKey, load)
                 <h1>Game history</h1>
                 <p>Explore every recorded pod and narrow it down when you need an answer.</p>
             </div>
+            <CsvTransfer resource="games" @imported="changed" />
         </section>
 
         <Card class="history-filters">
@@ -137,9 +170,7 @@ watch(() => props.refreshKey, load)
             <CardHeader
                 ><div>
                     <p class="eyebrow">Matches</p>
-                    <CardTitle
-                        >{{ games.length }} {{ games.length === 1 ? 'game' : 'games' }}</CardTitle
-                    >
+                    <CardTitle>{{ total }} {{ total === 1 ? 'game' : 'games' }}</CardTitle>
                 </div></CardHeader
             >
             <CardContent>
@@ -154,6 +185,7 @@ watch(() => props.refreshKey, load)
                                 <th>Casts</th>
                                 <th>Result</th>
                                 <th>Notes</th>
+                                <th>Actions</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -180,11 +212,27 @@ watch(() => props.refreshKey, load)
                                     >
                                 </td>
                                 <td class="notes-cell">{{ game.notes || '—' }}</td>
+                                <td>
+                                    <div class="action-row">
+                                        <LogGameDialog
+                                            :decks="decks"
+                                            :game="game"
+                                            @created="changed"
+                                        /><DeleteGameDialog :game="game" @deleted="changed" />
+                                    </div>
+                                </td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
                 <div v-else class="empty-history">No games match these filters.</div>
+                <PaginationControls
+                    :total="total"
+                    :offset="offset"
+                    :limit="limit"
+                    :loading="loading"
+                    @change="changePage"
+                />
             </CardContent>
         </Card>
     </main>

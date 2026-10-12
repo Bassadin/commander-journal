@@ -30,8 +30,8 @@
         "test": "pnpm --recursive --if-present test",
         "test:coverage": "pnpm --recursive --if-present test:coverage",
         "lint": "deno lint",
-        "format": "deno fmt apps/backend packages/shared && prettier --write apps/frontend .github '*.{json,yaml,yml,md}'",
-        "format:check": "deno fmt --check apps/backend packages/shared && prettier --check apps/frontend .github '*.{json,yaml,yml,md}'",
+        "format": "deno fmt apps/backend packages/shared && prettier --write apps/frontend .github docs '*.{json,yaml,yml,md}'",
+        "format:check": "deno fmt --check apps/backend packages/shared && prettier --check apps/frontend .github docs '*.{json,yaml,yml,md}'",
         "db:generate": "pnpm --filter @commander-journal/backend db:generate",
         "db:migrate": "pnpm --filter @commander-journal/backend db:migrate",
         "db:seed": "pnpm --filter @commander-journal/backend db:seed"

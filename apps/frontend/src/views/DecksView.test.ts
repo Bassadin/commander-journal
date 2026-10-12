@@ -4,7 +4,13 @@ import DecksView from './DecksView.vue'
 import { api } from '@/lib/api'
 import { deck } from '../test-fixtures'
 
-vi.mock('@/lib/api', () => ({ api: { decks: vi.fn(), createDeck: vi.fn(), updateDeck: vi.fn() } }))
+vi.mock('@/lib/api', async (importOriginal) => {
+    const actual = await importOriginal<typeof import('@/lib/api')>()
+    return {
+        ...actual,
+        api: Object.fromEntries(Object.keys(actual.api).map((key) => [key, vi.fn()])),
+    }
+})
 enableAutoUnmount(afterEach)
 beforeEach(() => {
     vi.mocked(api.decks).mockResolvedValue([deck])
@@ -68,7 +74,7 @@ it('updates metadata, colors, bracket and archive status', async () => {
 it('creates a new deck with nullable optional fields', async () => {
     const wrapper = mount(DecksView)
     await flushPromises()
-    await wrapper.get('.page-heading button').trigger('click')
+    await wrapper.get('.new-deck-button').trigger('click')
     expect(wrapper.text()).toContain('Untitled deck')
     await wrapper.get('#deck-name').setValue('New deck')
     await wrapper.get('form').trigger('submit')

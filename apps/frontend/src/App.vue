@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { Deck } from '@commander-journal/shared'
-import { computed, onMounted, ref } from 'vue'
+import type { Deck, Season } from '@commander-journal/shared'
+import { computed, onMounted, ref, watch } from 'vue'
 import { RouterLink, RouterView, useRoute } from 'vue-router'
 import {
     BookOpenIcon,
@@ -21,23 +21,43 @@ import { api } from '@/lib/api'
 const route = useRoute()
 const decks = ref<Deck[]>([])
 const refreshKey = ref(0)
+const season = ref<Season | null>(null)
 const mobileNavOpen = ref(false)
 const pageTitle = computed(() => String(route.meta.title ?? 'Overview'))
 
 async function loadDecks() {
-    decks.value = await api.decks()
+    try {
+        decks.value = await api.decks()
+    } catch {
+        decks.value = []
+    }
+}
+async function loadSeason() {
+    try {
+        season.value = (await api.dashboard()).season
+    } catch {
+        season.value = null
+    }
+}
+async function gamesChanged() {
+    await loadSeason()
 }
 
 async function onGameCreated() {
     refreshKey.value += 1
     await loadDecks()
+    await loadSeason()
 }
 
 function closeNavigation() {
     mobileNavOpen.value = false
 }
 
-onMounted(loadDecks)
+onMounted(() => {
+    void loadDecks()
+    void loadSeason()
+})
+watch(() => route.path, loadSeason)
 </script>
 
 <template>
@@ -77,9 +97,19 @@ onMounted(loadDecks)
 
             <div class="sidebar-spacer" />
             <div class="season-card">
-                <div><TrophyIcon :size="18" /><strong>Season 2026</strong></div>
-                <p>Your local journal is ready for the next pod.</p>
-                <Progress :model-value="64" />
+                <div>
+                    <TrophyIcon :size="18" /><strong
+                        >Season {{ season?.year ?? new Date().getFullYear() }}</strong
+                    >
+                </div>
+                <template v-if="season"
+                    ><p>
+                        {{ season.games }} games · {{ season.wins }} wins · {{ season.winRate }}%
+                        win rate
+                    </p>
+                    <Progress :model-value="season.winRate" aria-label="Season win rate"
+                /></template>
+                <p v-else>Season statistics are unavailable.</p>
             </div>
             <nav class="secondary-nav">
                 <RouterLink :to="{ path: '/', hash: '#about' }" @click="closeNavigation">
@@ -107,7 +137,12 @@ onMounted(loadDecks)
             </header>
 
             <RouterView v-slot="{ Component }">
-                <component :is="Component" :refresh-key="refreshKey" @decks-changed="loadDecks" />
+                <component
+                    :is="Component"
+                    :refresh-key="refreshKey"
+                    @decks-changed="loadDecks"
+                    @games-changed="gamesChanged"
+                />
             </RouterView>
         </div>
     </div>

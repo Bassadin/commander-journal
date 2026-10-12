@@ -5,10 +5,11 @@ import type {
     DeckPerformance,
     Game,
     GameFilters,
+    GamePage,
     MonthlyPerformance,
     SaveDeckInput,
 } from '@commander-journal/shared'
-import { and, asc, desc, eq, gte, lte } from 'drizzle-orm'
+import { and, asc, count, desc, eq, gte, lte } from 'drizzle-orm'
 import { HTTPException } from 'hono/http-exception'
 import { db, sqlite } from './client.ts'
 import { decks, games } from './schema.ts'
@@ -62,7 +63,11 @@ function assertUniqueDeckName(ownerId: string, name: string, exceptId?: string) 
         and(eq(decks.ownerId, ownerId), eq(decks.name, name)),
     ).get()
     if (existing && existing.id !== exceptId) {
-        throw new HTTPException(409, { message: 'A deck with this name already exists.' })
+        const message = 'A deck with this name already exists.'
+        throw new HTTPException(409, {
+            message,
+            res: Response.json({ error: message, issues: { name: message } }, { status: 409 }),
+        })
     }
 }
 
@@ -71,12 +76,8 @@ export function listGames(ownerId: string, filters: GameFilters = {}): Game[] {
 }
 
 function queryGames(ownerId: string, filters: GameFilters = {}, id?: string): Game[] {
-    const conditions = [eq(games.ownerId, ownerId)]
+    const conditions = gameConditions(ownerId, filters)
     if (id) conditions.push(eq(games.id, id))
-    if (filters.deckId) conditions.push(eq(games.deckId, filters.deckId))
-    if (filters.result) conditions.push(eq(games.result, filters.result))
-    if (filters.from) conditions.push(gte(games.playedAt, filters.from))
-    if (filters.to) conditions.push(lte(games.playedAt, filters.to))
 
     return db
         .select({
@@ -95,8 +96,9 @@ function queryGames(ownerId: string, filters: GameFilters = {}, id?: string): Ga
         .from(games)
         .innerJoin(decks, and(eq(games.deckId, decks.id), eq(decks.ownerId, ownerId)))
         .where(and(...conditions))
-        .orderBy(desc(games.playedAt), desc(games.createdAt))
+        .orderBy(desc(games.playedAt), desc(games.createdAt), desc(games.id))
         .limit(filters.limit ?? 10)
+        .offset(filters.offset ?? 0)
         .all()
         .map((row) => ({
             id: row.id,
@@ -115,16 +117,79 @@ function queryGames(ownerId: string, filters: GameFilters = {}, id?: string): Ga
         }))
 }
 
-export function createGame(ownerId: string, input: CreateGameInput): Game {
+function gameConditions(ownerId: string, filters: GameFilters) {
+    const conditions = [eq(games.ownerId, ownerId), eq(decks.ownerId, ownerId)]
+    if (filters.deckId) conditions.push(eq(games.deckId, filters.deckId))
+    if (filters.result) conditions.push(eq(games.result, filters.result))
+    if (filters.from) conditions.push(gte(games.playedAt, filters.from))
+    if (filters.to) conditions.push(lte(games.playedAt, filters.to))
+    return conditions
+}
+
+export function pageGames(ownerId: string, filters: GameFilters = {}): GamePage {
+    const { total } = db.select({ total: count() }).from(games)
+        .innerJoin(decks, eq(games.deckId, decks.id)).where(
+            and(...gameConditions(ownerId, filters)),
+        ).get()!
+    return {
+        items: listGames(ownerId, filters),
+        total,
+        limit: filters.limit ?? 10,
+        offset: filters.offset ?? 0,
+    }
+}
+
+function assertOwnedDeck(ownerId: string, deckId: string) {
     const deck = db.select({ id: decks.id }).from(decks).where(
-        and(eq(decks.id, input.deckId), eq(decks.ownerId, ownerId)),
+        and(eq(decks.id, deckId), eq(decks.ownerId, ownerId)),
     ).get()
-    if (!deck) throw new HTTPException(422, { message: 'Please choose one of your decks.' })
+    if (!deck) {
+        throw new HTTPException(422, {
+            message: 'Please choose one of your decks.',
+            res: Response.json({
+                error: 'Please choose one of your decks.',
+                issues: { deckId: 'Choose a deck from your journal.' },
+            }, { status: 422 }),
+        })
+    }
+}
+
+export function createGame(ownerId: string, input: CreateGameInput): Game {
+    assertOwnedDeck(ownerId, input.deckId)
     const id = crypto.randomUUID()
     db.insert(games).values({ id, ownerId, ...input }).run()
     const [created] = queryGames(ownerId, { limit: 1 }, id)
     if (!created) throw new Error('The game was inserted but could not be read back')
     return created
+}
+
+export function updateGame(ownerId: string, id: string, input: CreateGameInput): Game | null {
+    const existing = db.select({ id: games.id }).from(games).where(
+        and(eq(games.id, id), eq(games.ownerId, ownerId)),
+    ).get()
+    if (!existing) return null
+    assertOwnedDeck(ownerId, input.deckId)
+    db.update(games).set(input).where(and(eq(games.id, id), eq(games.ownerId, ownerId))).run()
+    return queryGames(ownerId, { limit: 1 }, id)[0] ?? null
+}
+
+export function deleteGame(ownerId: string, id: string): boolean {
+    return db.delete(games).where(and(eq(games.id, id), eq(games.ownerId, ownerId))).run().changes >
+        0
+}
+
+export function deckPerformance(ownerId: string): DeckPerformance[] {
+    return sqlite.prepare(`
+        SELECT d.id, d.name, d.colors, d.active, COUNT(g.id) AS games,
+          COALESCE(SUM(g.result = 'win'), 0) AS wins,
+          COALESCE(ROUND(100.0 * SUM(g.result = 'win') / NULLIF(COUNT(g.id), 0), 1), 0) AS winRate
+        FROM decks d LEFT JOIN games g ON g.deck_id = d.id AND g.owner_id = d.owner_id
+        WHERE d.owner_id = ? GROUP BY d.id ORDER BY games DESC, d.name
+    `).all(ownerId).map((row) => ({
+        ...row,
+        colors: JSON.parse(String(row.colors)),
+        active: Boolean(row.active),
+    })) as unknown as DeckPerformance[]
 }
 
 interface TotalsRow {
@@ -135,7 +200,7 @@ interface TotalsRow {
     favoriteDeck: string | null
 }
 
-export function getDashboard(ownerId: string): Dashboard {
+export function getDashboard(ownerId: string, now = new Date()): Dashboard {
     const totals = sqlite.prepare(`
     SELECT
       COUNT(*) AS games,
@@ -148,23 +213,40 @@ export function getDashboard(ownerId: string): Dashboard {
     FROM games WHERE owner_id = ?
   `).get(ownerId, ownerId) as unknown as TotalsRow
 
-    const byDeck = sqlite.prepare(`
-    SELECT d.id, d.name, d.colors, COUNT(g.id) AS games,
-      COALESCE(SUM(g.result = 'win'), 0) AS wins,
-      COALESCE(ROUND(100.0 * SUM(g.result = 'win') / NULLIF(COUNT(g.id), 0), 1), 0) AS winRate
-    FROM decks d LEFT JOIN games g ON g.deck_id = d.id AND g.owner_id = d.owner_id
-    WHERE d.owner_id = ? AND d.active = 1 GROUP BY d.id ORDER BY games DESC, d.name
-  `).all(ownerId).map((row) => {
-        const value = row as Record<string, unknown>
-        return { ...value, colors: JSON.parse(String(value.colors)) } as unknown as DeckPerformance
-    })
-
-    const byMonth = sqlite.prepare(`
+    const byDeck = deckPerformance(ownerId)
+    const year = now.getUTCFullYear()
+    const months = Array.from(
+        { length: 7 },
+        (_, index) =>
+            new Date(Date.UTC(year, now.getUTCMonth() - 6 + index, 1)).toISOString().slice(0, 7),
+    )
+    const rows = sqlite.prepare(`
     SELECT substr(played_at, 1, 7) AS month, COUNT(*) AS games,
       SUM(result = 'win') AS wins,
       ROUND(100.0 * SUM(result = 'win') / COUNT(*), 1) AS winRate
-    FROM games WHERE owner_id = ? GROUP BY month ORDER BY month DESC LIMIT 7
-  `).all(ownerId).reverse() as unknown as MonthlyPerformance[]
+    FROM games WHERE owner_id = ? AND played_at >= ? AND played_at < ? GROUP BY month
+  `).all(
+            ownerId,
+            `${months[0]}-01`,
+            new Date(Date.UTC(year, now.getUTCMonth() + 1, 1)).toISOString().slice(0, 10),
+        ) as unknown as MonthlyPerformance[]
+    const byMonth = months.map((month) =>
+        rows.find((row) => row.month === month) ?? { month, games: 0, wins: 0, winRate: 0 }
+    )
+    const seasonTotals = sqlite.prepare(
+        `SELECT COUNT(*) AS games, COALESCE(SUM(result = 'win'), 0) AS wins,
+        COALESCE(ROUND(100.0 * SUM(result = 'win') / NULLIF(COUNT(*), 0), 1), 0) AS winRate
+        FROM games WHERE owner_id = ? AND played_at >= ? AND played_at < ?`,
+    ).get(ownerId, `${year}-01-01`, `${year + 1}-01-01`) as unknown as Pick<
+        Dashboard['season'],
+        'games' | 'wins' | 'winRate'
+    >
 
-    return { totals, byDeck, byMonth, recentGames: listGames(ownerId, { limit: 6 }) }
+    return {
+        totals,
+        byDeck,
+        byMonth,
+        season: { year, ...seasonTotals },
+        recentGames: listGames(ownerId, { limit: 6 }),
+    }
 }

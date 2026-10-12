@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import type { CreateGameInput, Deck, GameResult } from '@commander-journal/shared'
+import type { CreateGameInput, Deck, Game, GameResult } from '@commander-journal/shared'
 import { computed, ref, watch } from 'vue'
 import { CheckIcon, PlusIcon, SearchIcon } from '@lucide/vue'
-import { api } from '@/lib/api'
+import { api, ApiRequestError } from '@/lib/api'
+import FormField from '@/components/FormField.vue'
+import FormInput from '@/components/FormInput.vue'
 import { Button } from '@/components/ui/button'
 import {
     Dialog,
@@ -17,12 +19,13 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 
-const props = defineProps<{ decks: Deck[] }>()
+const props = defineProps<{ decks: Deck[]; game?: Game }>()
 const emit = defineEmits<{ created: [] }>()
 
 const open = ref(false)
 const saving = ref(false)
 const error = ref<string | null>(null)
+const issues = ref<Record<string, string>>({})
 const deckSearch = ref('')
 const deckMenuOpen = ref(false)
 const highlightedDeckIndex = ref(0)
@@ -36,6 +39,25 @@ const form = ref({
     wentFirst: false,
     commanderCasts: 1 as number | string,
     notes: '',
+})
+
+watch(open, (isOpen) => {
+    if (!isOpen) return
+    error.value = null
+    issues.value = {}
+    if (props.game) {
+        form.value = {
+            playedAt: props.game.playedAt,
+            playerCount: props.game.playerCount,
+            deckId: props.game.deck.id,
+            result: props.game.result,
+            wentFirst: props.game.wentFirst,
+            commanderCasts: props.game.commanderCasts ?? '',
+            notes: props.game.notes ?? '',
+        }
+        const selected = props.decks.find((deck) => deck.id === props.game!.deck.id)
+        deckSearch.value = selected ? deckLabel(selected) : props.game.deck.name
+    }
 })
 
 const filteredDecks = computed(() => {
@@ -113,6 +135,7 @@ watch(
 async function submit() {
     saving.value = true
     error.value = null
+    issues.value = {}
     try {
         const input: CreateGameInput = {
             ...form.value,
@@ -121,12 +144,14 @@ async function submit() {
                 form.value.commanderCasts === '' ? null : Number(form.value.commanderCasts),
             notes: form.value.notes.trim() || null,
         }
-        await api.createGame(input)
+        if (props.game) await api.updateGame(props.game.id, input)
+        else await api.createGame(input)
         open.value = false
         form.value.notes = ''
         emit('created')
     } catch (caught) {
         error.value = caught instanceof Error ? caught.message : 'Could not save the game.'
+        if (caught instanceof ApiRequestError) issues.value = caught.issues
     } finally {
         saving.value = false
     }
@@ -140,40 +165,51 @@ async function submit() {
                 class="gap-2 rounded-xl bg-emerald-300 text-emerald-950 shadow-sm hover:bg-emerald-200"
             >
                 <PlusIcon :size="16" />
-                Log game
+                {{ game ? 'Edit' : 'Log game' }}
             </Button>
         </DialogTrigger>
         <DialogContent class="game-dialog bg-white sm:max-w-xl">
             <form class="grid gap-5" @submit.prevent="submit">
                 <DialogHeader>
-                    <DialogTitle>Log a Commander game</DialogTitle>
+                    <DialogTitle>{{
+                        game ? 'Edit a Commander game' : 'Log a Commander game'
+                    }}</DialogTitle>
                     <DialogDescription>
                         The same data as your spreadsheet, with fewer clicks.
                     </DialogDescription>
                 </DialogHeader>
 
                 <div class="grid gap-4 sm:grid-cols-2">
-                    <div class="grid gap-2">
-                        <Label for="played-at">Date</Label>
-                        <Input id="played-at" v-model="form.playedAt" type="date" required />
-                    </div>
-                    <div class="grid gap-2">
-                        <Label for="player-count">Players</Label>
-                        <Input
-                            id="player-count"
-                            v-model="form.playerCount"
-                            type="number"
-                            min="2"
-                            max="8"
-                            required
-                        />
-                    </div>
-                    <div class="grid gap-2 sm:col-span-2">
-                        <Label for="deck-search">Deck</Label>
+                    <FormInput
+                        id="played-at"
+                        label="Date"
+                        :error="issues.playedAt"
+                        v-model="form.playedAt"
+                        type="date"
+                        required
+                    />
+                    <FormInput
+                        id="player-count"
+                        label="Players"
+                        :error="issues.playerCount"
+                        v-model="form.playerCount"
+                        type="number"
+                        min="2"
+                        max="8"
+                        required
+                    />
+                    <FormField
+                        id="deck-search"
+                        label="Deck"
+                        class="sm:col-span-2"
+                        :error="issues.deckId"
+                        v-slot="{ attrs }"
+                    >
                         <div class="deck-combobox" @focusout="blurDeckSearch">
                             <SearchIcon class="deck-combobox-search" :size="15" />
                             <Input
                                 id="deck-search"
+                                v-bind="attrs"
                                 :model-value="deckSearch"
                                 class="deck-combobox-input"
                                 role="combobox"
@@ -235,7 +271,7 @@ async function submit() {
                                 </template>
                             </div>
                         </div>
-                    </div>
+                    </FormField>
                     <fieldset class="grid gap-2">
                         <Label as="legend">Result</Label>
                         <div class="segmented-control">
@@ -247,10 +283,14 @@ async function submit() {
                             </label>
                         </div>
                     </fieldset>
-                    <div class="grid gap-2">
-                        <Label for="casts">Commander casts</Label>
-                        <Input id="casts" v-model="form.commanderCasts" type="number" min="0" />
-                    </div>
+                    <FormInput
+                        id="casts"
+                        label="Commander casts"
+                        :error="issues.commanderCasts"
+                        v-model="form.commanderCasts"
+                        type="number"
+                        min="0"
+                    />
                     <label class="check-row sm:col-span-2">
                         <input v-model="form.wentFirst" type="checkbox" />
                         <span>
@@ -258,14 +298,20 @@ async function submit() {
                             <small>You took the first turn of the game.</small>
                         </span>
                     </label>
-                    <div class="grid gap-2 sm:col-span-2">
-                        <Label for="notes">Notes</Label>
+                    <FormField
+                        id="notes"
+                        label="Notes"
+                        class="sm:col-span-2"
+                        :error="issues.notes"
+                        v-slot="{ attrs }"
+                    >
                         <Textarea
                             id="notes"
+                            v-bind="attrs"
                             v-model="form.notes"
                             placeholder="Turn-one Sol Ring, memorable finish…"
                         />
-                    </div>
+                    </FormField>
                 </div>
 
                 <p v-if="error" class="form-error">{{ error }}</p>

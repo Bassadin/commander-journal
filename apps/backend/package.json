@@ -15,6 +15,7 @@
         "db:seed": "deno run --env-file=../../.env --allow-env --allow-read --allow-write src/db/seed.ts"
     },
     "dependencies": {
+        "@hono/zod-openapi": "1.6.3",
         "@commander-journal/shared": "workspace:*",
         "drizzle-orm": "1.0.0-rc.4",
         "hono": "4.13.13",
