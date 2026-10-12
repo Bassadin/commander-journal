@@ -23,6 +23,8 @@ it('renders totals, deck performance, monthly activity and recent games', async 
     expect(wrapper.text()).toContain('Windgrace')
     expect(wrapper.text()).toContain('3 games with this deck')
     expect(wrapper.text()).toContain('Aug')
+    expect(wrapper.text()).toContain('Going first')
+    expect(wrapper.text()).toContain('Win streaks')
     expect(wrapper.find('tbody').text()).toContain('win')
 })
 
@@ -51,6 +53,12 @@ it('handles an empty journal and fallback errors', async () => {
             favoriteDeckGames: 0,
         },
         byDeck: [],
+        turnOrder: {
+            wentFirst: { games: 0, wins: 0, winRate: null },
+            didNotGoFirst: { games: 0, wins: 0, winRate: null },
+            advantagePoints: null,
+        },
+        winStreaks: { current: 0, best: 0 },
         byMonth: [],
         recentGames: [],
     })

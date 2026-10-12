@@ -130,6 +130,8 @@ Deno.test('dashboard endpoint returns only the configured owner data', async () 
     const dashboard = await response.json()
     equal(dashboard.totals.games, 1)
     equal(dashboard.recentGames.length, 1)
+    deepStrictEqual(dashboard.winStreaks, { current: 1, best: 1 })
+    deepStrictEqual(dashboard.turnOrder.didNotGoFirst, { games: 1, wins: 1, winRate: 100 })
 })
 
 Deno.test('unexpected database failures are returned as a generic JSON error', async () => {

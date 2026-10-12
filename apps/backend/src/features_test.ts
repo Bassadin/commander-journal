@@ -45,6 +45,8 @@ Deno.test('pagination exposes every game beyond 1000 with stable ordering and ow
     equal(pageGames('alice', { result: 'loss' }).total, 0)
     equal(pageGames('bob').total, 1)
     equal(pageGames('alice', { offset: 2000 }).items.length, 0)
+    deepStrictEqual(getDashboard('alice').winStreaks, { current: 1050, best: 1050 })
+    equal(getDashboard('alice').turnOrder.didNotGoFirst.games, 1050)
 })
 
 Deno.test('editing and deletion enforce owners and update analytics', async () => {
@@ -241,6 +243,11 @@ Deno.test('OpenAPI exposes documented routes, schemas, query pagination and inte
     equal(response.status, 200)
     const document = await response.json()
     equal(document.openapi, '3.1.0')
+    equal(
+        document.components.schemas.Dashboard.properties.turnOrder.properties.wentFirst.$ref,
+        '#/components/schemas/WinSummary',
+    )
+    equal(document.components.schemas.Dashboard.properties.winStreaks.properties.best.minimum, 0)
     for (
         const path of [
             '/api/health',

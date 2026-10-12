@@ -24,6 +24,12 @@ export const game: Game = {
 }
 
 export const dashboard: Dashboard = {
+    turnOrder: {
+        wentFirst: { games: 1, wins: 1, winRate: 100 },
+        didNotGoFirst: { games: 2, wins: 0, winRate: 0 },
+        advantagePoints: 100,
+    },
+    winStreaks: { current: 1, best: 1 },
     season: { year: 2026, games: 3, wins: 1, winRate: 33.3 },
     totals: {
         games: 3,

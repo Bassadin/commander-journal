@@ -90,7 +90,26 @@ export interface MonthlyPerformance {
     winRate: number
 }
 
+export interface WinSummary {
+    games: number
+    wins: number
+    winRate: number | null
+}
+
+export interface TurnOrderPerformance {
+    wentFirst: WinSummary
+    didNotGoFirst: WinSummary
+    advantagePoints: number | null
+}
+
+export interface WinStreaks {
+    current: number
+    best: number
+}
+
 export interface Dashboard {
+    turnOrder: TurnOrderPerformance
+    winStreaks: WinStreaks
     season: Season
     totals: {
         games: number

@@ -27,7 +27,27 @@ const season = z.object({
     wins: z.number(),
     winRate: z.number(),
 }).openapi('Season')
+const winSummary = z.object({
+    games: z.number().int().nonnegative(),
+    wins: z.number().int().nonnegative(),
+    winRate: z.number().nullable().describe('Win percentage, or null when no games are recorded.'),
+}).openapi('WinSummary')
 const dashboard = z.object({
+    turnOrder: z.object({
+        wentFirst: winSummary,
+        didNotGoFirst: winSummary,
+        advantagePoints: z.number().nullable().describe(
+            'Went-first win rate minus did-not-go-first win rate, in percentage points. Null unless both groups have games.',
+        ),
+    }),
+    winStreaks: z.object({
+        current: z.number().int().nonnegative().describe(
+            'Consecutive wins from the newest game, or zero when the newest game is a loss.',
+        ),
+        best: z.number().int().nonnegative().describe(
+            'Longest lifetime run of consecutive wins. Order: playedAt, createdAt, id descending, as in game history.',
+        ),
+    }),
     totals: z.object({
         games: z.number(),
         wins: z.number(),

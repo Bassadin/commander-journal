@@ -8,6 +8,9 @@ import type {
     GamePage,
     MonthlyPerformance,
     SaveDeckInput,
+    TurnOrderPerformance,
+    WinStreaks,
+    WinSummary,
 } from '@commander-journal/shared'
 import { and, asc, count, desc, eq, gte, lte } from 'drizzle-orm'
 import { HTTPException } from 'hono/http-exception'
@@ -201,6 +204,53 @@ interface TotalsRow {
     favoriteDeckGames: number
 }
 
+function turnOrderPerformance(ownerId: string): TurnOrderPerformance {
+    const rows = sqlite.prepare(`
+        SELECT went_first AS wentFirst, COUNT(*) AS games,
+            SUM(result = 'win') AS wins,
+            ROUND(100.0 * SUM(result = 'win') / COUNT(*), 1) AS winRate
+        FROM games WHERE owner_id = ? GROUP BY went_first
+    `).all(ownerId) as unknown as (WinSummary & { wentFirst: number })[]
+    const summary = (first: number): WinSummary => {
+        const row = rows.find((row) => row.wentFirst === first)
+        return row
+            ? { games: row.games, wins: row.wins, winRate: row.winRate }
+            : { games: 0, wins: 0, winRate: null }
+    }
+    const wentFirst = summary(1), didNotGoFirst = summary(0)
+    return {
+        wentFirst,
+        didNotGoFirst,
+        advantagePoints: wentFirst.winRate === null || didNotGoFirst.winRate === null
+            ? null
+            : Math.round(
+                1000 *
+                    (wentFirst.wins / wentFirst.games - didNotGoFirst.wins / didNotGoFirst.games),
+            ) / 10,
+    }
+}
+
+function winStreaks(ownerId: string): WinStreaks {
+    // Each loss starts a new group when reading newest first. Group zero is
+    // the current winning run; all other groups are historical winning runs.
+    // Use the same ordering as history and no pagination limit.
+    const row = sqlite.prepare(`
+        WITH ordered AS (
+            SELECT result, SUM(result = 'loss') OVER (
+                ORDER BY played_at DESC, created_at DESC, id DESC
+                ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+            ) AS loss_group
+            FROM games WHERE owner_id = ?
+        ), runs AS (
+            SELECT loss_group, COUNT(*) AS wins FROM ordered
+            WHERE result = 'win' GROUP BY loss_group
+        )
+        SELECT COALESCE((SELECT wins FROM runs WHERE loss_group = 0), 0) AS current,
+            COALESCE((SELECT MAX(wins) FROM runs), 0) AS best
+    `).get(ownerId) as unknown as WinStreaks
+    return { current: row.current, best: row.best }
+}
+
 export function getDashboard(ownerId: string, now = new Date()): Dashboard {
     const totals = sqlite.prepare(`
     SELECT
@@ -247,6 +297,8 @@ export function getDashboard(ownerId: string, now = new Date()): Dashboard {
     >
 
     return {
+        turnOrder: turnOrderPerformance(ownerId),
+        winStreaks: winStreaks(ownerId),
         totals,
         byDeck,
         byMonth,

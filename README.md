@@ -148,6 +148,10 @@ The most-played deck summary includes its lifetime game count (`totals.favoriteD
 
 Game history has quick date filters for the last 7 days, last 30 days, this year, and all time. Rolling ranges include today and use local browser dates; selecting one preserves the deck/result filters and resets pagination. The From/To inputs still support custom inclusive ranges.
 
+Analytics also compares lifetime win rates when going first and when not going first, with games/wins for both groups and their difference in percentage points (`turnOrder`). A group without games has a null win rate; the comparison is null until both groups have games. This is an observed comparison that does not adjust for deck choice or pod size.
+
+Current and longest lifetime win streaks (`winStreaks`) count consecutive wins across active and archived decks. A loss ends a run; the current streak is zero if the latest game is a loss or the journal is empty. Streaks follow game history order: played date descending, then creation timestamp descending, then ID descending for ties. Backdated games, edits, deletes, and imports recalculate these statistics. They use all owned games without the history pagination limit.
+
 ## Repository layout
 
 ```text
