@@ -18,6 +18,8 @@ docker compose up --build
 
 Open <http://localhost:5173>. The API is available at <http://localhost:8000/api/health>.
 
+Use `docker compose up --build --wait` to wait until both services pass their HTTP health checks before making requests.
+
 SQLite data lives in the `commander_data` Docker volume. To stop the app without deleting data:
 
 ```fish
