@@ -98,6 +98,7 @@ export interface Dashboard {
         winRate: number
         averagePlayerCount: number
         favoriteDeck: string | null
+        favoriteDeckGames: number
     }
     byDeck: DeckPerformance[]
     byMonth: MonthlyPerformance[]

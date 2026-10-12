@@ -144,6 +144,10 @@ Export and import controls are available on the game history and deck pages. Imp
 
 The season card reports current-year games, wins, and win rate using UTC year boundaries. Calendar activity includes zero-game months and excludes months outside its seven-month window. Lifetime totals and deck reports continue to include older games.
 
+The most-played deck summary includes its lifetime game count (`totals.favoriteDeckGames`), including archived decks. Monthly chart bars show games, wins, and win rate on hover, keyboard focus, or tap, with an integer game-count axis. The Analytics navigation link scrolls to this report, including when opening a direct `/#analytics` link.
+
+Game history has quick date filters for the last 7 days, last 30 days, this year, and all time. Rolling ranges include today and use local browser dates; selecting one preserves the deck/result filters and resets pagination. The From/To inputs still support custom inclusive ranges.
+
 ## Repository layout
 
 ```text

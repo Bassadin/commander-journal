@@ -7,7 +7,7 @@ import {
     ChartNoAxesCombinedIcon,
     ChevronRightIcon,
     CircleHelpIcon,
-    DicesIcon,
+    CrownIcon,
     LayoutDashboardIcon,
     MenuIcon,
     SwordsIcon,
@@ -63,15 +63,20 @@ watch(() => route.path, loadSeason)
 <template>
     <div class="app-shell">
         <aside class="sidebar" :class="{ open: mobileNavOpen }">
-            <div class="brand">
-                <span class="brand-mark"><DicesIcon :size="20" /></span>
+            <RouterLink
+                to="/"
+                class="brand"
+                aria-label="Commander Journal overview"
+                @click="closeNavigation"
+            >
+                <span class="brand-mark"><CrownIcon :size="20" /></span>
                 <span>Commander<br /><strong>Journal</strong></span>
-            </div>
+            </RouterLink>
 
             <nav class="primary-nav" aria-label="Main navigation">
                 <RouterLink
                     to="/"
-                    :class="{ active: route.name === 'overview' }"
+                    :class="{ active: route.name === 'overview' && !route.hash }"
                     @click="closeNavigation"
                 >
                     <LayoutDashboardIcon /> Overview
@@ -90,7 +95,11 @@ watch(() => route.path, loadSeason)
                 >
                     <SwordsIcon /> Decks
                 </RouterLink>
-                <RouterLink :to="{ path: '/', hash: '#analytics' }" @click="closeNavigation">
+                <RouterLink
+                    :to="{ path: '/', hash: '#analytics' }"
+                    :class="{ active: route.name === 'overview' && route.hash === '#analytics' }"
+                    @click="closeNavigation"
+                >
                     <ChartNoAxesCombinedIcon /> Analytics
                 </RouterLink>
             </nav>

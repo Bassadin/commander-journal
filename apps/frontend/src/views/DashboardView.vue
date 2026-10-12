@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Dashboard } from '@commander-journal/shared'
-import { computed, onMounted, ref, watch } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
     BookOpenIcon,
@@ -15,6 +15,7 @@ import ManaPips from '@/components/ManaPips.vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import MonthlyActivityChart from '@/components/MonthlyActivityChart.vue'
 import DeckPerformanceReport from '@/components/DeckPerformanceReport.vue'
 import { Separator } from '@/components/ui/separator'
 import { api } from '@/lib/api'
@@ -23,10 +24,6 @@ const props = defineProps<{ refreshKey?: number }>()
 const dashboard = ref<Dashboard | null>(null)
 const loading = ref(true)
 const error = ref<string | null>(null)
-const maxMonthlyGames = computed(() =>
-    Math.max(...(dashboard.value?.byMonth.map((month) => month.games) ?? [1]), 1),
-)
-
 async function load() {
     loading.value = true
     error.value = null
@@ -37,10 +34,6 @@ async function load() {
     } finally {
         loading.value = false
     }
-}
-
-function formatMonth(month: string) {
-    return new Intl.DateTimeFormat('en', { month: 'short' }).format(new Date(`${month}-02`))
 }
 
 function formatDate(date: string) {
@@ -109,7 +102,11 @@ onMounted(load)
                         ><strong class="metric-name">{{
                             dashboard.totals.favoriteDeck ?? '—'
                         }}</strong
-                        ><small>favorite deck</small></CardContent
+                        ><small
+                            >{{ dashboard.totals.favoriteDeckGames }}
+                            {{ dashboard.totals.favoriteDeckGames === 1 ? 'game' : 'games' }} with
+                            this deck</small
+                        ></CardContent
                     >
                 </Card>
                 <Card>
@@ -125,45 +122,7 @@ onMounted(load)
             </section>
 
             <section id="analytics" class="analytics-grid">
-                <Card class="chart-card">
-                    <CardHeader>
-                        <div>
-                            <p class="eyebrow">Momentum</p>
-                            <CardTitle>Games & win rate</CardTitle>
-                        </div>
-                        <Badge variant="outline">Last 7 months</Badge>
-                    </CardHeader>
-                    <CardContent>
-                        <div class="chart-legend">
-                            <span><i class="games-dot" /> Games</span
-                            ><span><i class="wins-dot" /> Wins</span>
-                        </div>
-                        <div class="bar-chart">
-                            <div
-                                v-for="month in dashboard.byMonth"
-                                :key="month.month"
-                                class="bar-group"
-                            >
-                                <div class="bar-track">
-                                    <div
-                                        class="bar-games"
-                                        :style="{
-                                            height: `${(month.games / maxMonthlyGames) * 100}%`,
-                                        }"
-                                    />
-                                    <div
-                                        class="bar-wins"
-                                        :style="{
-                                            height: `${(month.wins / maxMonthlyGames) * 100}%`,
-                                        }"
-                                    />
-                                </div>
-                                <strong>{{ month.winRate }}%</strong
-                                ><span>{{ formatMonth(month.month) }}</span>
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
+                <MonthlyActivityChart :months="dashboard.byMonth" />
 
                 <DeckPerformanceReport :decks="dashboard.byDeck" />
             </section>

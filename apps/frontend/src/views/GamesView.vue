@@ -10,6 +10,7 @@ import { api } from '@/lib/api'
 import LogGameDialog from '@/components/LogGameDialog.vue'
 import DeleteGameDialog from '@/components/DeleteGameDialog.vue'
 import PaginationControls from '@/components/PaginationControls.vue'
+import DateRangePresets from '@/components/DateRangePresets.vue'
 import CsvTransfer from '@/components/CsvTransfer.vue'
 
 const props = defineProps<{ refreshKey?: number }>()
@@ -129,6 +130,11 @@ function changePage(next: number) {
                 </button>
             </CardHeader>
             <CardContent class="filter-grid">
+                <DateRangePresets
+                    :from="filters.from"
+                    :to="filters.to"
+                    @change="filters = { ...filters, ...$event }"
+                />
                 <div class="grid gap-2">
                     <Label for="history-deck">Deck</Label
                     ><select id="history-deck" v-model="filters.deckId" class="form-select">

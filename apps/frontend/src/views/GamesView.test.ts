@@ -3,6 +3,7 @@ import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import GamesView from './GamesView.vue'
 import { api } from '@/lib/api'
 import { deck, game } from '../test-fixtures'
+import { dateRange } from '@/lib/date-ranges'
 
 vi.mock('@/lib/api', async (importOriginal) => {
     const actual = await importOriginal<typeof import('@/lib/api')>()
@@ -51,6 +52,33 @@ enableAutoUnmount(afterEach)
 beforeEach(() => {
     vi.mocked(api.decks).mockResolvedValue([deck])
     vi.mocked(api.gamePage).mockResolvedValue({ items: [game], total: 1, limit: 25, offset: 0 })
+})
+
+it('applies quick date ranges while preserving other filters and supports custom dates', async () => {
+    const wrapper = mount(GamesView)
+    await flushPromises()
+    await wrapper.get('#history-result').setValue('win')
+    const buttons = wrapper.findAll('.date-presets button')
+    for (const [index, preset] of ['all', 'week', 'month', 'year'].entries()) {
+        await buttons[index]!.trigger('click')
+        await flushPromises()
+        expect(api.gamePage).toHaveBeenLastCalledWith(
+            expect.objectContaining({
+                ...dateRange(preset as import('@/lib/date-ranges').DatePreset),
+                result: 'win',
+                offset: 0,
+            }),
+        )
+        expect(buttons[index]!.attributes('aria-pressed')).toBe('true')
+    }
+    await wrapper.get('#history-from').setValue('2020-01-01')
+    await flushPromises()
+    expect(buttons.every((button) => button.attributes('aria-pressed') === 'false')).toBe(true)
+    await buttons[0]!.trigger('click')
+    await flushPromises()
+    expect(api.gamePage).toHaveBeenLastCalledWith(
+        expect.objectContaining({ from: '', to: '', result: 'win' }),
+    )
 })
 
 it('loads archived deck choices and displays game history', async () => {

@@ -21,6 +21,7 @@ it('renders totals, deck performance, monthly activity and recent games', async 
     await flushPromises()
     expect(wrapper.text()).toContain('33.3%')
     expect(wrapper.text()).toContain('Windgrace')
+    expect(wrapper.text()).toContain('3 games with this deck')
     expect(wrapper.text()).toContain('Aug')
     expect(wrapper.find('tbody').text()).toContain('win')
 })
@@ -41,7 +42,14 @@ it('retries API failures and refreshes when a game is logged', async () => {
 it('handles an empty journal and fallback errors', async () => {
     vi.mocked(api.dashboard).mockResolvedValueOnce({
         ...dashboard,
-        totals: { games: 0, wins: 0, winRate: 0, averagePlayerCount: 0, favoriteDeck: null },
+        totals: {
+            games: 0,
+            wins: 0,
+            winRate: 0,
+            averagePlayerCount: 0,
+            favoriteDeck: null,
+            favoriteDeckGames: 0,
+        },
         byDeck: [],
         byMonth: [],
         recentGames: [],
