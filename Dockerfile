@@ -16,7 +16,18 @@ COPY . .
 EXPOSE 5173
 CMD ["pnpm", "--filter", "@commander-journal/frontend", "dev", "--host", "0.0.0.0"]
 
-FROM denoland/deno:2.9.7 AS backend-dev
+FROM dependencies AS frontend-build
+COPY . .
+ARG VITE_SITE_URL=
+ENV VITE_SITE_URL=$VITE_SITE_URL
+RUN pnpm --filter @commander-journal/frontend build
+
+FROM caddy:2.10.2-alpine AS frontend-prod
+COPY deploy/Caddyfile /etc/caddy/Caddyfile
+COPY --from=frontend-build /app/apps/frontend/dist /srv
+EXPOSE 80
+
+FROM denoland/deno:2.9.7 AS backend-base
 USER root
 WORKDIR /app
 COPY --from=dependencies /app/node_modules ./node_modules
@@ -27,4 +38,9 @@ RUN mkdir -p /data && chown -R deno:deno /app /data
 USER deno
 WORKDIR /app/apps/backend
 EXPOSE 8000
+
+FROM backend-base AS backend-dev
 CMD ["deno", "run", "--watch=src,../../packages/shared/src", "--allow-net", "--allow-env", "--allow-read", "--allow-write", "src/main.ts"]
+
+FROM backend-base AS backend-prod
+CMD ["deno", "run", "--allow-net", "--allow-env", "--allow-read", "--allow-write", "src/main.ts"]

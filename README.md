@@ -22,6 +22,8 @@ Open <http://localhost:5173>. The API is available at <http://localhost:8000/api
 
 Use `docker compose up --build --wait` to wait until both services pass their HTTP health checks before making requests.
 
+For a production-style Docker build and separate staging/production projects on a Synology NAS, see the [NAS hosting guide](docs/nas-hosting.md). The Compose file above runs development servers with source-code mounts.
+
 SQLite data lives in the `commander_data` Docker volume. To stop the app without deleting data:
 
 ```fish

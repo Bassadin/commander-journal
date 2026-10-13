@@ -1,0 +1,48 @@
+services:
+    frontend:
+        build:
+            context: .
+            target: frontend-prod
+            args:
+                VITE_SITE_URL: ${JOURNAL_ORIGIN:-}
+        restart: unless-stopped
+        ports:
+            - '${JOURNAL_BIND_ADDRESS:-127.0.0.1}:${JOURNAL_PORT:-18080}:80'
+        depends_on:
+            backend:
+                condition: service_healthy
+        healthcheck:
+            test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1/']
+            interval: 10s
+            timeout: 3s
+            retries: 12
+            start_period: 10s
+
+    backend:
+        build:
+            context: .
+            target: backend-prod
+        restart: unless-stopped
+        environment:
+            DATABASE_URL: /data/commander-journal.sqlite
+            PORT: '8000'
+            CORS_ORIGIN: ${JOURNAL_ORIGIN:-http://localhost:18080}
+            SEED_SAMPLE_DATA: ${JOURNAL_SEED_SAMPLE_DATA:-false}
+            LOCAL_USER_ID: ${LOCAL_USER_ID:-local-user}
+        volumes:
+            - commander_data:/data
+        healthcheck:
+            test:
+                [
+                    'CMD',
+                    'deno',
+                    'eval',
+                    "const r = await fetch('http://localhost:8000/api/health'); if (!r.ok) Deno.exit(1)",
+                ]
+            interval: 10s
+            timeout: 3s
+            retries: 12
+            start_period: 10s
+
+volumes:
+    commander_data:

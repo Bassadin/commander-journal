@@ -1,0 +1,47 @@
+# Hosting on a Synology NAS
+
+This setup packages the Vue build and Deno API in production containers. It requires a Synology model and DSM version that support **Container Manager**. The existing `docker-compose.yml` is for hot-reloading development; use [`compose.production.yml`](../compose.production.yml) on the NAS.
+
+The frontend container serves static files and proxies `/api` to the backend on the private Compose network. Only the frontend has a host port. SQLite and the Scryfall card-name cache live in the backend's named volume. The default frontend binding is `127.0.0.1:18080`, suitable for DSM's reverse proxy on the same NAS. No application login exists yet, so keep the site on a trusted LAN or VPN until authentication is implemented.
+
+## Run a local production smoke test
+
+From the repository root:
+
+```fish
+docker compose -f compose.production.yml -p commander-journal-smoke up --build --wait --wait-timeout 180 -d
+```
+
+Open <http://localhost:18080>. Check <http://localhost:18080/api/health> and refresh `/games` directly to verify both the API proxy and SPA routing. Stop the test with `docker compose -f compose.production.yml -p commander-journal-smoke down`. The named volume persists until deliberately removed.
+
+## Create staging and production
+
+In Container Manager, create two **Projects** from separate copies of the repository and `compose.production.yml`, with distinct project names such as `commander-journal-staging` and `commander-journal-production`. Give each project its own `.env` file. For example:
+
+| Setting                    | Staging                               | Production                    |
+| -------------------------- | ------------------------------------- | ----------------------------- |
+| `JOURNAL_PORT`             | `18080`                               | `18081`                       |
+| `JOURNAL_BIND_ADDRESS`     | `127.0.0.1`                           | `127.0.0.1`                   |
+| `JOURNAL_ORIGIN`           | `https://staging.journal.example.com` | `https://journal.example.com` |
+| `JOURNAL_SEED_SAMPLE_DATA` | `false`                               | `false`                       |
+
+The project name keeps the SQLite volumes and networks separate. `JOURNAL_ORIGIN` is embedded in the frontend build for canonical URLs and Open Graph metadata; rebuild the frontend after changing it. Without a public origin, leave it unset. The production Compose file disables sample import by default, even if the development `.env` sets `SEED_SAMPLE_DATA=true`.
+
+Point DSM reverse-proxy rules for each HTTPS hostname to its respective `127.0.0.1` frontend port, and assign a valid certificate. Keep port 8000 and the backend container off the public network. If you only need LAN access without a DSM proxy, set `JOURNAL_BIND_ADDRESS` to the NAS's LAN address and open the chosen port from the LAN; leave public router forwarding disabled.
+
+Synology's **Stop** and **Start** actions keep project data. Treat **Clean** and **Delete** as destructive: Container Manager documents that these can remove project volumes and data. Keep each project's database volume when updating images.
+
+## Back up the journal
+
+Back up the SQLite database with a consistent SQLite copy, then copy that file to a NAS shared folder and include the folder in an off-NAS backup. A live copy of the database file alone can miss uncheckpointed WAL data. For a Compose project named `commander-journal-production`, run this from its repository directory, using a new filename for each backup:
+
+```fish
+docker compose -f compose.production.yml -p commander-journal-production exec backend deno eval 'import { DatabaseSync } from "node:sqlite"; const db = new DatabaseSync("/data/commander-journal.sqlite"); db.prepare("VACUUM INTO ?").run("/data/journal-backup-2026-10-13.sqlite"); db.close()'
+docker compose -f compose.production.yml -p commander-journal-production cp backend:/data/journal-backup-2026-10-13.sqlite ./journal-backup-2026-10-13.sqlite
+```
+
+Move the backup outside the repository, verify that it opens, and test restoring it into a separate project. Do not use `down --volumes` on a project holding real journal data. A NAS remains a single host, so an off-NAS copy matters even when its disks have redundancy.
+
+## Before public access
+
+The API currently assigns every request the same configured `LOCAL_USER_ID`; CORS is not authentication. Add the [planned login and owner verification](multi-user-plan.md) before opening the site to the public. Use separate login-provider credentials and callback URLs for staging and production. Once accounts exist, keep the frontend and `/api` on the same hostname so browser sessions can use first-party cookies.

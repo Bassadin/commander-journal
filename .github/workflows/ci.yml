@@ -94,3 +94,18 @@ jobs:
               if: failure()
             - run: docker compose down --volumes
               if: always()
+
+    production-docker:
+        name: Production containers and API proxy
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v7
+            - run: docker compose -f compose.production.yml -p journal-ci up --build --wait --wait-timeout 180 -d
+            - run: curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 2 --max-time 10 http://localhost:18080/api/health
+            - run: curl --fail --silent --show-error --output /dev/null http://localhost:18080/games
+            - run: curl --fail --silent --show-error --output /dev/null http://localhost:18080/api/openapi.json
+            - run: docker compose -f compose.production.yml -p journal-ci logs --no-color
+              if: failure()
+            - run: docker compose -f compose.production.yml -p journal-ci down --volumes
+              if: always()
