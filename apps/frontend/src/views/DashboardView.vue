@@ -55,7 +55,7 @@ onMounted(load)
         <section class="page-heading">
             <div>
                 <p class="eyebrow">Your command zone</p>
-                <h1>Good evening, Basti.</h1>
+                <h1>Your game overview</h1>
                 <p>Here’s how your decks have been performing at the table.</p>
             </div>
             <div class="heading-date">
