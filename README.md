@@ -2,6 +2,8 @@
 
 A local-first Commander game tracker and analytics dashboard. It replaces the data-entry and reporting workflow of two Google Sheets without trying to become a deckbuilding platform.
 
+For a tour of every current screen and feature, see the [feature guide](docs/feature-guide.md). The sections below cover setup, data formats, API behavior, and implementation details.
+
 The draft starts with snapshots of:
 
 - 642 historical games from the `Daten` tab of the game log
@@ -131,6 +133,7 @@ Additional endpoints:
 | Method | Path                                     | Behavior                                                                                |
 | ------ | ---------------------------------------- | --------------------------------------------------------------------------------------- |
 | GET    | `/api/games/page`                        | `{ items, total, limit, offset }` with the same filters as game history.                |
+| GET    | `/api/cards/names?q=...`                 | Up to 20 matching Scryfall card names; queries require 2–100 characters.                |
 | PATCH  | `/api/games/:id`                         | Edit a game using the full `CreateGameInput`; deck references must belong to the owner. |
 | DELETE | `/api/games/:id`                         | Delete a game; returns 204.                                                             |
 | GET    | `/api/decks/performance`                 | Lifetime statistics for all active and archived decks.                                  |
