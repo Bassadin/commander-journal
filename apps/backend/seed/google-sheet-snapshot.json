@@ -1,7 +1,7 @@
 {
     "source": "https://docs.google.com/spreadsheets/d/14LAHmU9E29rYyMs63WFpIGk6n9RfIBzaiKEe5tqrDK0/edit?usp=sharing",
     "sheet": "Daten",
-    "exportedAt": "2026-08-05T14:11:41+00:00",
+    "exportedAt": "2026-11-03T21:16:57+00:00",
     "records": [
         {
             "playedAt": "2020-12-05",
@@ -276,7 +276,7 @@
         {
             "playedAt": "2021-03-12",
             "playerCount": 4,
-            "deck": "None",
+            "deck": "Unknown deck",
             "result": "win",
             "wentFirst": false,
             "commanderCasts": null,
@@ -447,7 +447,7 @@
         {
             "playedAt": "2021-04-29",
             "playerCount": 3,
-            "deck": "None",
+            "deck": "Unknown deck",
             "result": "loss",
             "wentFirst": true,
             "commanderCasts": null,
@@ -1293,7 +1293,7 @@
         {
             "playedAt": "2021-11-04",
             "playerCount": 5,
-            "deck": "None",
+            "deck": "Unknown deck",
             "result": "win",
             "wentFirst": false,
             "commanderCasts": null,
@@ -1410,7 +1410,7 @@
         {
             "playedAt": "2021-12-02",
             "playerCount": 3,
-            "deck": "None",
+            "deck": "Unknown deck",
             "result": "loss",
             "wentFirst": true,
             "commanderCasts": 2,
@@ -2211,7 +2211,7 @@
         {
             "playedAt": "2022-11-01",
             "playerCount": 4,
-            "deck": "None",
+            "deck": "Unknown deck",
             "result": "loss",
             "wentFirst": false,
             "commanderCasts": 0,
@@ -2733,7 +2733,7 @@
         {
             "playedAt": "2023-06-17",
             "playerCount": 3,
-            "deck": "None",
+            "deck": "Unknown deck",
             "result": "win",
             "wentFirst": false,
             "commanderCasts": 1,
@@ -5779,6 +5779,168 @@
             "result": "loss",
             "wentFirst": false,
             "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-08-18",
+            "playerCount": 3,
+            "deck": "Queen Marchesa",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-08-18",
+            "playerCount": 3,
+            "deck": "Esika",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-08-21",
+            "playerCount": 6,
+            "deck": "Yarok",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-08-21",
+            "playerCount": 6,
+            "deck": "Naya Equipments",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-08-22",
+            "playerCount": 6,
+            "deck": "Esika",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 0,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-08-22",
+            "playerCount": 6,
+            "deck": "Muzzio",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-08-22",
+            "playerCount": 6,
+            "deck": "Windgrace",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-08-23",
+            "playerCount": 6,
+            "deck": "Yarok",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-08-23",
+            "playerCount": 6,
+            "deck": "Muzzio",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-09-06",
+            "playerCount": 5,
+            "deck": "Hapatra",
+            "result": "win",
+            "wentFirst": true,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-09-06",
+            "playerCount": 5,
+            "deck": "Pantlaza",
+            "result": "loss",
+            "wentFirst": true,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-09-11",
+            "playerCount": 5,
+            "deck": "Eldrazi",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-09-12",
+            "playerCount": 3,
+            "deck": "Green Stompy",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-09-20",
+            "playerCount": 4,
+            "deck": "Kumena",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-10-01",
+            "playerCount": 4,
+            "deck": "Counters",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": "erstes Mal im Büro :D"
+        },
+        {
+            "playedAt": "2026-10-02",
+            "playerCount": 4,
+            "deck": "Toughness Matters",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 2,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-10-14",
+            "playerCount": 5,
+            "deck": "Rosheen",
+            "result": "loss",
+            "wentFirst": false,
+            "commanderCasts": 1,
+            "notes": null
+        },
+        {
+            "playedAt": "2026-10-14",
+            "playerCount": 5,
+            "deck": "Estrid",
+            "result": "win",
+            "wentFirst": false,
+            "commanderCasts": 1,
             "notes": null
         }
     ]
