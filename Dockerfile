@@ -1,8 +1,8 @@
-FROM node:24-alpine AS dependencies
+FROM node:26-alpine AS dependencies
 
 ENV PNPM_HOME=/pnpm
 ENV PATH=$PNPM_HOME:$PATH
-RUN corepack enable && corepack prepare pnpm@10.34.6 --activate
+RUN npm install --global pnpm@10.34.6
 WORKDIR /app
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
