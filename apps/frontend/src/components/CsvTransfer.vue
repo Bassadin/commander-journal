@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
-import { ApiRequestError, api } from '@/lib/api'
+import { api, errorIssues, errorMessage } from '@/lib/api'
 import { Button } from '@/components/ui/button'
 import {
     Dialog,
@@ -41,8 +41,8 @@ async function importFile() {
         open.value = false
         emit('imported')
     } catch (caught) {
-        error.value = caught instanceof Error ? caught.message : 'Could not import CSV.'
-        if (caught instanceof ApiRequestError) issues.value = caught.issues
+        error.value = errorMessage(caught, 'Could not import CSV.')
+        issues.value = errorIssues(caught)
     } finally {
         saving.value = false
     }

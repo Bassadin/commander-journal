@@ -6,7 +6,7 @@ For a tour of every current screen and feature, see the [feature guide](docs/fea
 
 The draft starts with snapshots of:
 
-- 642 historical games from the `Daten` tab of the game log
+- 660 historical games from the `Daten` tab of the game log
 - 28 current decks from the `Decks` tab of the deck roster
 - historical decks retained as archived records so old games keep valid references
 
@@ -139,6 +139,7 @@ Additional endpoints:
 | PATCH  | `/api/games/:id`                         | Edit a game using the full `CreateGameInput`; deck references must belong to the owner. |
 | DELETE | `/api/games/:id`                         | Delete a game; returns 204.                                                             |
 | GET    | `/api/decks/performance`                 | Lifetime statistics for all active and archived decks.                                  |
+| GET    | `/api/season`                            | Current UTC year's games, wins, and win rate.                                           |
 | GET    | `/api/games/export`, `/api/decks/export` | Complete owner-scoped UTF-8 CSV downloads, without a page-size cap.                     |
 | POST   | `/api/games/import`, `/api/decks/import` | CSV in the request body with `Content-Type: text/csv`; returns `{ created, updated }`.  |
 

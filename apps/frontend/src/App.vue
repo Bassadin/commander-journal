@@ -35,7 +35,7 @@ async function loadDecks() {
 }
 async function loadSeason() {
     try {
-        season.value = (await api.dashboard()).season
+        season.value = await api.season()
     } catch {
         season.value = null
     }

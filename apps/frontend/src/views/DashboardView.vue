@@ -11,8 +11,8 @@ import {
     TrophyIcon,
     UsersIcon,
 } from '@lucide/vue'
-import ManaPips from '@/components/ManaPips.vue'
-import { Badge } from '@/components/ui/badge'
+import GameDeckCell from '@/components/GameDeckCell.vue'
+import GameResultBadge from '@/components/GameResultBadge.vue'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import MonthlyActivityChart from '@/components/MonthlyActivityChart.vue'
@@ -20,7 +20,8 @@ import GameInsights from '@/components/GameInsights.vue'
 import PodSizeReport from '@/components/PodSizeReport.vue'
 import DeckPerformanceReport from '@/components/DeckPerformanceReport.vue'
 import { Separator } from '@/components/ui/separator'
-import { api } from '@/lib/api'
+import { api, errorMessage } from '@/lib/api'
+import { formatGameDate } from '@/lib/dates'
 
 const props = defineProps<{ refreshKey?: number }>()
 const dashboard = ref<Dashboard | null>(null)
@@ -32,18 +33,10 @@ async function load() {
     try {
         dashboard.value = await api.dashboard()
     } catch (caught) {
-        error.value = caught instanceof Error ? caught.message : 'Could not load the dashboard.'
+        error.value = errorMessage(caught, 'Could not load the dashboard.')
     } finally {
         loading.value = false
     }
-}
-
-function formatDate(date: string) {
-    return new Intl.DateTimeFormat('en', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-    }).format(new Date(`${date}T12:00:00`))
 }
 
 watch(() => props.refreshKey, load)
@@ -155,24 +148,13 @@ onMounted(load)
                             </thead>
                             <tbody>
                                 <tr v-for="game in dashboard.recentGames" :key="game.id">
-                                    <td>{{ formatDate(game.playedAt) }}</td>
+                                    <td>{{ formatGameDate(game.playedAt) }}</td>
                                     <td>
-                                        <div class="table-deck">
-                                            <span>{{ game.deck.name.slice(0, 1) }}</span>
-                                            <div>
-                                                <strong>{{ game.deck.name }}</strong
-                                                ><ManaPips :colors="game.deck.colors" />
-                                            </div>
-                                        </div>
+                                        <GameDeckCell :deck="game.deck" />
                                     </td>
                                     <td><UsersIcon :size="15" /> {{ game.playerCount }}</td>
                                     <td>
-                                        <Badge
-                                            :class="
-                                                game.result === 'win' ? 'result-win' : 'result-loss'
-                                            "
-                                            >{{ game.result }}</Badge
-                                        >
+                                        <GameResultBadge :result="game.result" />
                                     </td>
                                     <td class="notes-cell">{{ game.notes || '—' }}</td>
                                 </tr>

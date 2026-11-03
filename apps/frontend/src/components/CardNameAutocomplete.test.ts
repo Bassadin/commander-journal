@@ -65,3 +65,17 @@ it('allows manual names when suggestions fail and resolves canonical names by cl
     await wrapper.findAll('[role="option"]')[0]!.trigger('click')
     expect(wrapper.emitted('resolved')?.at(-1)).toEqual(['Lord Windgrace'])
 })
+
+it('reopens with the arrow keys, ignores Enter while closed and closes on focus loss', async () => {
+    const wrapper = mount(CardNameAutocomplete, { props: { ...props, modelValue: 'wind' } })
+    const input = wrapper.get('input')
+    await input.trigger('keydown', { key: 'Enter' })
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    await input.trigger('keydown', { key: 'ArrowDown' })
+    expect(input.attributes('aria-expanded')).toBe('true')
+    await vi.advanceTimersByTimeAsync(300)
+    await flushPromises()
+    expect(wrapper.findAll('[role="option"]')).toHaveLength(2)
+    await input.trigger('focusout')
+    expect(input.attributes('aria-expanded')).toBe('false')
+})

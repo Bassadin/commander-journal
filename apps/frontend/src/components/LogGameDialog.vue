@@ -2,7 +2,8 @@
 import type { CreateGameInput, Deck, Game, GameResult } from '@commander-journal/shared'
 import { computed, ref, watch } from 'vue'
 import { CheckIcon, PlusIcon, SearchIcon } from '@lucide/vue'
-import { api, ApiRequestError } from '@/lib/api'
+import { api, errorIssues, errorMessage } from '@/lib/api'
+import { localIsoDate } from '@/lib/dates'
 import FormField from '@/components/FormField.vue'
 import FormInput from '@/components/FormInput.vue'
 import { Button } from '@/components/ui/button'
@@ -29,10 +30,9 @@ const issues = ref<Record<string, string>>({})
 const deckSearch = ref('')
 const deckMenuOpen = ref(false)
 const highlightedDeckIndex = ref(0)
-const now = new Date()
-const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
+let defaultDate = localIsoDate(new Date())
 const form = ref({
-    playedAt: today,
+    playedAt: defaultDate,
     playerCount: 4,
     deckId: '',
     result: 'loss' as GameResult,
@@ -57,12 +57,18 @@ watch(open, (isOpen) => {
         }
         const selected = props.decks.find((deck) => deck.id === props.game!.deck.id)
         deckSearch.value = selected ? deckLabel(selected) : props.game.deck.name
+    } else if (form.value.playedAt === defaultDate) {
+        // Keep a chosen backdate, but don't let a tab left open default to yesterday.
+        defaultDate = localIsoDate(new Date())
+        form.value.playedAt = defaultDate
     }
 })
 
 const filteredDecks = computed(() => {
     const query = deckSearch.value.trim().toLocaleLowerCase()
-    if (!query) return props.decks
+    const selected = props.decks.find((deck) => deck.id === form.value.deckId)
+    // The input shows the selected deck's label until the user starts a new search.
+    if (!query || (selected && deckSearch.value === deckLabel(selected))) return props.decks
 
     return props.decks.filter((deck) =>
         `${deck.name} ${deck.commander ?? ''}`.toLocaleLowerCase().includes(query),
@@ -88,6 +94,10 @@ function searchDecks(value: string | number) {
 
 function focusDeckSearch(event: FocusEvent) {
     deckMenuOpen.value = true
+    highlightedDeckIndex.value = Math.max(
+        0,
+        filteredDecks.value.findIndex((deck) => deck.id === form.value.deckId),
+    )
     const input = event.target as HTMLInputElement
     input.select()
 }
@@ -150,8 +160,8 @@ async function submit() {
         form.value.notes = ''
         emit('created')
     } catch (caught) {
-        error.value = caught instanceof Error ? caught.message : 'Could not save the game.'
-        if (caught instanceof ApiRequestError) issues.value = caught.issues
+        error.value = errorMessage(caught, 'Could not save the game.')
+        issues.value = errorIssues(caught)
     } finally {
         saving.value = false
     }

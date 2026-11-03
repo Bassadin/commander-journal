@@ -105,6 +105,34 @@ it('searches commanders and selects decks with the keyboard', async () => {
     expect(wrapper.emitted('created')).toHaveLength(1)
 })
 
+it('lists every deck when focusing the picker with a deck already selected', async () => {
+    await openDialog([deck, { ...deck, id: 'deck-2', name: 'Blue deck', commander: 'Talrand' }])
+    const search = document.querySelector<HTMLInputElement>('#deck-search')!
+    search.dispatchEvent(new FocusEvent('focus'))
+    await flushPromises()
+    expect(document.querySelectorAll('[role=option]')).toHaveLength(2)
+    expect(document.body.textContent).not.toContain('No deck or commander matches')
+})
+
+it('refreshes the default date when reopened but keeps a chosen backdate', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(2026, 0, 3, 23))
+    const wrapper = mount(LogGameDialog, { props: { decks: [deck] }, attachTo: document.body })
+    vi.setSystemTime(new Date(2026, 0, 4, 1))
+    await wrapper.get('button').trigger('click')
+    await flushPromises()
+    const date = () => document.querySelector<HTMLInputElement>('#played-at')!.value
+    expect(date()).toBe('2026-01-04')
+    input('played-at', '2025-12-31')
+    await flushPromises()
+    wrapper.findComponent({ name: 'Dialog' }).vm.$emit('update:open', false)
+    await flushPromises()
+    await wrapper.get('button').trigger('click')
+    await flushPromises()
+    expect(date()).toBe('2025-12-31')
+    vi.useRealTimers()
+})
+
 it('allows clicking a deck option and handles unmatched search text', async () => {
     await openDialog()
     input('deck-search', 'unknown commander')

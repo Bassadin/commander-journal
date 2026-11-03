@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Game } from '@commander-journal/shared'
 import { ref } from 'vue'
-import { api } from '@/lib/api'
+import { api, errorMessage } from '@/lib/api'
 import { Button } from '@/components/ui/button'
 import {
     Dialog,
@@ -24,7 +24,7 @@ async function remove() {
         open.value = false
         emit('deleted')
     } catch (caught) {
-        error.value = caught instanceof Error ? caught.message : 'Could not delete the game.'
+        error.value = errorMessage(caught, 'Could not delete the game.')
     } finally {
         saving.value = false
     }

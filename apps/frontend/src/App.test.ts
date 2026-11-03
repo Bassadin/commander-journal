@@ -22,6 +22,7 @@ beforeEach(() => {
     vi.mocked(api.decks).mockResolvedValue([deck])
     vi.mocked(api.gamePage).mockResolvedValue({ items: [game], total: 1, limit: 25, offset: 0 })
     vi.mocked(api.dashboard).mockResolvedValue(dashboard)
+    vi.mocked(api.season).mockResolvedValue(dashboard.season)
 })
 
 async function render() {

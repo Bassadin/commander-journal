@@ -1,6 +1,6 @@
 import type { ApiError } from '@commander-journal/shared'
 import type { Context } from 'hono'
-import { OpenAPIHono } from '@hono/zod-openapi'
+import { OpenAPIHono, type z } from '@hono/zod-openapi'
 import { bodyLimit } from 'hono/body-limit'
 import { cors } from 'hono/cors'
 import { HTTPException } from 'hono/http-exception'
@@ -10,6 +10,7 @@ import {
     deckPerformance,
     deleteGame,
     getDashboard,
+    getSeason,
     listDecks,
     listGames,
     pageGames,
@@ -32,6 +33,15 @@ async function readJson(context: Context): Promise<unknown> {
     } catch {
         throw new HTTPException(400, { message: 'Request body must be valid JSON.' })
     }
+}
+
+function invalidFields(context: Context, error: z.ZodError) {
+    return context.json<ApiError>({
+        error: 'Please check the highlighted fields.',
+        issues: Object.fromEntries(
+            error.issues.map((issue) => [issue.path.join('.'), issue.message]),
+        ),
+    }, 422)
 }
 
 export function createApp(
@@ -71,27 +81,25 @@ export function createApp(
                 listDecks(context.get('ownerId'), context.req.query('includeInactive') !== 'true'),
             ),
     )
-    app.get('/api/games', (context) => {
-        const parsed = gameFiltersSchema.safeParse(context.req.query())
-        if (!parsed.success) {
-            return context.json<ApiError>({
-                error: parsed.error.issues[0]?.message ?? 'Invalid filters',
-            }, 422)
-        }
-        return context.json(listGames(context.get('ownerId'), parsed.data))
-    })
-    app.get('/api/games/page', (context) => {
-        const parsed = gameFiltersSchema.safeParse(context.req.query())
-        if (!parsed.success) {
-            return context.json<ApiError>({ error: parsed.error.issues[0].message }, 422)
-        }
-        return context.json(pageGames(context.get('ownerId'), parsed.data))
-    })
+    for (
+        const [path, load] of [['/api/games', listGames], ['/api/games/page', pageGames]] as const
+    ) {
+        app.get(path, (context) => {
+            const parsed = gameFiltersSchema.safeParse(context.req.query())
+            if (!parsed.success) {
+                return context.json<ApiError>({
+                    error: parsed.error.issues[0]?.message ?? 'Invalid filters',
+                }, 422)
+            }
+            return context.json(load(context.get('ownerId'), parsed.data))
+        })
+    }
     app.get(
         '/api/decks/performance',
         (context) => context.json(deckPerformance(context.get('ownerId'))),
     )
     app.get('/api/dashboard', (context) => context.json(getDashboard(context.get('ownerId'))))
+    app.get('/api/season', (context) => context.json(getSeason(context.get('ownerId'))))
 
     for (const resource of ['games', 'decks'] as const) {
         app.get(`/api/${resource}/export`, (context) => {
@@ -118,28 +126,13 @@ export function createApp(
 
     app.post('/api/games', async (context) => {
         const parsed = createGameSchema.safeParse(await readJson(context))
-        if (!parsed.success) {
-            const issues = Object.fromEntries(
-                parsed.error.issues.map((issue) => [issue.path.join('.'), issue.message]),
-            )
-            return context.json<ApiError>(
-                { error: 'Please check the highlighted fields.', issues },
-                422,
-            )
-        }
+        if (!parsed.success) return invalidFields(context, parsed.error)
         return context.json(createGame(context.get('ownerId'), parsed.data), 201)
     })
 
     app.patch('/api/games/:id', async (context) => {
         const parsed = createGameSchema.safeParse(await readJson(context))
-        if (!parsed.success) {
-            return context.json<ApiError>({
-                error: 'Please check the highlighted fields.',
-                issues: Object.fromEntries(
-                    parsed.error.issues.map((issue) => [issue.path.join('.'), issue.message]),
-                ),
-            }, 422)
-        }
+        if (!parsed.success) return invalidFields(context, parsed.error)
         const game = updateGame(context.get('ownerId'), context.req.param('id'), parsed.data)
         return game ? context.json(game) : context.json<ApiError>({ error: 'Game not found' }, 404)
     })
@@ -153,33 +146,13 @@ export function createApp(
 
     app.post('/api/decks', async (context) => {
         const parsed = saveDeckSchema.safeParse(await readJson(context))
-        if (!parsed.success) {
-            return context.json<ApiError>(
-                {
-                    error: 'Please check the highlighted fields.',
-                    issues: Object.fromEntries(
-                        parsed.error.issues.map((issue) => [issue.path.join('.'), issue.message]),
-                    ),
-                },
-                422,
-            )
-        }
+        if (!parsed.success) return invalidFields(context, parsed.error)
         return context.json(createDeck(context.get('ownerId'), parsed.data), 201)
     })
 
     app.patch('/api/decks/:id', async (context) => {
         const parsed = saveDeckSchema.safeParse(await readJson(context))
-        if (!parsed.success) {
-            return context.json<ApiError>(
-                {
-                    error: 'Please check the highlighted fields.',
-                    issues: Object.fromEntries(
-                        parsed.error.issues.map((issue) => [issue.path.join('.'), issue.message]),
-                    ),
-                },
-                422,
-            )
-        }
+        if (!parsed.success) return invalidFields(context, parsed.error)
         const updated = updateDeck(context.get('ownerId'), context.req.param('id'), parsed.data)
         return updated
             ? context.json(updated)

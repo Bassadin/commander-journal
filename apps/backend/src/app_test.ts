@@ -121,6 +121,20 @@ Deno.test('all write routes reject malformed JSON with HTTP 400', async () => {
     }
 })
 
+Deno.test('season endpoint reports the current UTC year for the configured owner', async () => {
+    resetDatabase()
+    const today = new Date().toISOString().slice(0, 10)
+    const deck = createDeck('alice', deckInput)
+    createGame('alice', { ...gameInput(deck.id), playedAt: today })
+    createGame('alice', { ...gameInput(deck.id), playedAt: '2000-01-01' })
+    createGame('bob', { ...gameInput(createDeck('bob', deckInput).id), playedAt: today })
+    const response = await app.request('/api/season')
+    equal(response.status, 200)
+    const season = await response.json()
+    equal(season.year, new Date().getUTCFullYear())
+    equal(season.games, 1)
+})
+
 Deno.test('dashboard endpoint returns only the configured owner data', async () => {
     resetDatabase()
     createGame('alice', gameInput(createDeck('alice', deckInput).id))

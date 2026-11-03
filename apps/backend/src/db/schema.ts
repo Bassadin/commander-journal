@@ -41,7 +41,7 @@ export const games = sqliteTable(
         createdAt: text('created_at').notNull().default(sql`CURRENT_TIMESTAMP`),
     },
     (table) => [
-        index('games_played_at_idx').on(table.playedAt),
+        index('games_owner_played_at_idx').on(table.ownerId, table.playedAt),
         index('games_deck_id_idx').on(table.deckId),
         check('games_player_count_check', sql`${table.playerCount} BETWEEN 2 AND 8`),
         check(
