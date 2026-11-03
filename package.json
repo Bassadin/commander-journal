@@ -29,6 +29,7 @@
         "check": "pnpm --recursive --if-present check",
         "test": "pnpm --recursive --if-present test",
         "test:coverage": "pnpm --recursive --if-present test:coverage",
+        "test:e2e": "pnpm --filter @commander-journal/frontend test:e2e",
         "lint": "deno lint",
         "format": "deno fmt apps/backend packages/shared && prettier --write apps/frontend .github docs '*.{json,yaml,yml,md}'",
         "format:check": "deno fmt --check apps/backend packages/shared && prettier --check apps/frontend .github docs '*.{json,yaml,yml,md}'",

@@ -48,6 +48,7 @@ pnpm lint
 pnpm check
 pnpm test
 pnpm test:coverage
+pnpm test:e2e
 pnpm build
 pnpm audit --audit-level=moderate
 ```
@@ -84,12 +85,14 @@ Backend tests use Deno with isolated in-memory SQLite databases and a temporary 
 
 Frontend tests use Vitest, Vue Test Utils, and jsdom. They exercise API errors, navigation, game entry, filtering and refresh, response ordering, deck editing, and dashboard states. Coverage includes app-owned views, the application shell, API/helpers, game entry, and mana pips, including files with no tests. Generated `components/ui` wrappers and the Vite bootstrap/router configuration are outside the coverage gate. Thresholds are 80% for lines/statements/functions and 75% for branches. These are component tests, not browser end-to-end tests.
 
+Playwright tests in [`apps/frontend/e2e`](apps/frontend/e2e) drive the real frontend and API in a browser: game entry through the deck picker, editing and deleting, history filters and pagination, partner decks and archiving, CSV import and export, and analytics deep links. `pnpm test:e2e` starts both servers on spare ports against an empty temporary journal, so it never opens your database, and card-name requests are stubbed instead of calling Scryfall. Locally it uses your installed Chrome; CI installs Playwright's Chromium. Failed CI runs keep the HTML report as an artifact for seven days.
+
 `pnpm test:coverage` generates HTML and LCOV reports:
 
 - Backend: `apps/backend/coverage/html/index.html` and `apps/backend/coverage/lcov.info`
 - Frontend: `apps/frontend/coverage/index.html` and `apps/frontend/coverage/lcov.info`
 
-[GitHub Actions](.github/workflows/ci.yml) runs on pull requests, pushes to `main`, and manual dispatch. Separate jobs check formatting/lint, types/build, backend coverage, frontend coverage, dependency vulnerabilities, and Docker Compose startup with the frontend API proxy. Coverage reports and the frontend build are retained as artifacts for seven days.
+[GitHub Actions](.github/workflows/ci.yml) runs on pull requests, pushes to `main`, and manual dispatch. Separate jobs check formatting/lint, types/build, backend coverage, frontend coverage, browser end-to-end tests, dependency vulnerabilities, and Docker Compose startup with the frontend API proxy. Coverage reports and the frontend build are retained as artifacts for seven days.
 
 ## Database maintenance
 
