@@ -2,11 +2,12 @@
 import type { Deck, Game, GameResult } from '@commander-journal/shared'
 import { computed, onMounted, ref, watch } from 'vue'
 import { RefreshCwIcon, SlidersHorizontalIcon, UsersIcon } from '@lucide/vue'
-import ManaPips from '@/components/ManaPips.vue'
-import { Badge } from '@/components/ui/badge'
+import GameDeckCell from '@/components/GameDeckCell.vue'
+import GameResultBadge from '@/components/GameResultBadge.vue'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
-import { api } from '@/lib/api'
+import { api, errorMessage } from '@/lib/api'
+import { formatGameDate } from '@/lib/dates'
 import LogGameDialog from '@/components/LogGameDialog.vue'
 import DeleteGameDialog from '@/components/DeleteGameDialog.vue'
 import PaginationControls from '@/components/PaginationControls.vue'
@@ -31,14 +32,6 @@ const filters = ref<{ deckId: string; result: '' | GameResult; from: string; to:
 const activeFilters = computed(() => Object.values(filters.value).filter(Boolean).length)
 let latestRequest = 0
 
-function formatDate(date: string) {
-    return new Intl.DateTimeFormat('en', {
-        day: '2-digit',
-        month: 'short',
-        year: 'numeric',
-    }).format(new Date(`${date}T12:00:00`))
-}
-
 async function load() {
     const requestId = ++latestRequest
     loading.value = true
@@ -61,8 +54,7 @@ async function load() {
         }
     } catch (caught) {
         if (requestId === latestRequest) {
-            error.value =
-                caught instanceof Error ? caught.message : 'Could not load the game history.'
+            error.value = errorMessage(caught, 'Could not load the game history.')
         }
     } finally {
         if (requestId === latestRequest) loading.value = false
@@ -196,26 +188,15 @@ function changePage(next: number) {
                         </thead>
                         <tbody>
                             <tr v-for="game in games" :key="game.id">
-                                <td>{{ formatDate(game.playedAt) }}</td>
+                                <td>{{ formatGameDate(game.playedAt) }}</td>
                                 <td>
-                                    <div class="table-deck">
-                                        <span>{{ game.deck.name.slice(0, 1) }}</span>
-                                        <div>
-                                            <strong>{{ game.deck.name }}</strong
-                                            ><ManaPips :colors="game.deck.colors" />
-                                        </div>
-                                    </div>
+                                    <GameDeckCell :deck="game.deck" />
                                 </td>
                                 <td><UsersIcon :size="15" /> {{ game.playerCount }}</td>
                                 <td>{{ game.wentFirst ? 'Yes' : 'No' }}</td>
                                 <td>{{ game.commanderCasts ?? '—' }}</td>
                                 <td>
-                                    <Badge
-                                        :class="
-                                            game.result === 'win' ? 'result-win' : 'result-loss'
-                                        "
-                                        >{{ game.result }}</Badge
-                                    >
+                                    <GameResultBadge :result="game.result" />
                                 </td>
                                 <td class="notes-cell">{{ game.notes || '—' }}</td>
                                 <td>

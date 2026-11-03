@@ -115,6 +115,7 @@ export function registerApiDocumentation(app: OpenAPIHono<AppEnv>) {
     read('/api/health', z.object({ status: z.literal('ok') }))
     read('/api/cards/names', z.array(z.string()), cardSearchSchema)
     read('/api/dashboard', dashboard)
+    read('/api/season', season)
     read(
         '/api/decks',
         z.array(deck),

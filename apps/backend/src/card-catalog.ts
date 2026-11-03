@@ -25,6 +25,16 @@ export function createCardCatalog(options: {
     let loaded = false
     let pending: Promise<Snapshot> | null = null
     let retryAt = 0
+    const searchIndex = new WeakMap<Snapshot, { name: string; lower: string }[]>()
+
+    function indexed(current: Snapshot) {
+        let entries = searchIndex.get(current)
+        if (!entries) {
+            entries = current.names.map((name) => ({ name, lower: name.toLocaleLowerCase() }))
+            searchIndex.set(current, entries)
+        }
+        return entries
+    }
 
     async function refresh(): Promise<Snapshot> {
         const controller = new AbortController()
@@ -112,14 +122,15 @@ export function createCardCatalog(options: {
     }
 
     return async (query: string): Promise<string[]> => {
-        const { names } = await catalog()
+        const entries = indexed(await catalog())
         const search = query.trim().toLocaleLowerCase()
-        return names.filter((name) => name.toLocaleLowerCase().includes(search))
+        return entries.filter(({ lower }) => lower.includes(search))
             .sort((a, b) =>
-                Number(b.toLocaleLowerCase().startsWith(search)) -
-                    Number(a.toLocaleLowerCase().startsWith(search)) || a.localeCompare(b)
+                Number(b.lower.startsWith(search)) - Number(a.lower.startsWith(search)) ||
+                a.name.localeCompare(b.name)
             )
             .slice(0, 20)
+            .map(({ name }) => name)
     }
 }
 

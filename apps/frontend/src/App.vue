@@ -35,7 +35,7 @@ async function loadDecks() {
 }
 async function loadSeason() {
     try {
-        season.value = (await api.dashboard()).season
+        season.value = await api.season()
     } catch {
         season.value = null
     }
@@ -155,6 +155,7 @@ watch(() => route.path, loadSeason)
                     @games-changed="gamesChanged"
                 />
             </RouterView>
+            <LogGameDialog floating :decks="decks" @created="onGameCreated" />
         </div>
     </div>
 </template>

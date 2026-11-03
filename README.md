@@ -6,7 +6,7 @@ For a tour of every current screen and feature, see the [feature guide](docs/fea
 
 The draft starts with snapshots of:
 
-- 642 historical games from the `Daten` tab of the game log
+- 660 historical games from the `Daten` tab of the game log
 - 28 current decks from the `Decks` tab of the deck roster
 - historical decks retained as archived records so old games keep valid references
 
@@ -30,7 +30,7 @@ SQLite data lives in the `commander_data` Docker volume. To stop the app without
 docker compose down
 ```
 
-For native development, use Node 24.15+ (the Node 24 line), Deno 2.9.7, and pnpm 10.34.6. The tested versions are pinned in [`.nvmrc`](.nvmrc), [`.dvmrc`](.dvmrc), and `package.json`. From the repository root:
+For native development, use Node 26.1+ (the Node 26 line), Deno 2.9.7, and pnpm 10.34.6. The tested versions are pinned in [`.nvmrc`](.nvmrc), [`.dvmrc`](.dvmrc), and `package.json`. From the repository root:
 
 ```fish
 cp .env.example .env
@@ -48,6 +48,7 @@ pnpm lint
 pnpm check
 pnpm test
 pnpm test:coverage
+pnpm test:e2e
 pnpm build
 pnpm audit --audit-level=moderate
 ```
@@ -62,7 +63,7 @@ pnpm audit --audit-level=moderate
 
 Drizzle's native `node:sqlite` adapter is currently on its 1.0 release-candidate line, so it is pinned deliberately. Revisit that pin before a production release.
 
-Dependencies are pinned to exact versions and installed from `pnpm-lock.yaml`. Keep Node types on the Node 24 line, and update Drizzle ORM and Kit together. VueUse 14 and TypeScript 6 remain deliberate major-version choices. The `pnpm.overrides` entries select patched `nanoid` and `source-map-js` versions until upstream dependency ranges resolve them without overrides.
+Dependencies are pinned to exact versions and installed from `pnpm-lock.yaml`. Keep Node types on the Node 26 line, and update Drizzle ORM and Kit together. VueUse 14 and TypeScript 6 remain deliberate major-version choices. The `pnpm.overrides` entries select patched `glob` and `minimatch` versions for `js-beautify`, a `@vue/test-utils` dependency; remove them once its ranges allow those versions.
 
 ## Configuration
 
@@ -84,12 +85,14 @@ Backend tests use Deno with isolated in-memory SQLite databases and a temporary 
 
 Frontend tests use Vitest, Vue Test Utils, and jsdom. They exercise API errors, navigation, game entry, filtering and refresh, response ordering, deck editing, and dashboard states. Coverage includes app-owned views, the application shell, API/helpers, game entry, and mana pips, including files with no tests. Generated `components/ui` wrappers and the Vite bootstrap/router configuration are outside the coverage gate. Thresholds are 80% for lines/statements/functions and 75% for branches. These are component tests, not browser end-to-end tests.
 
+Playwright tests in [`apps/frontend/e2e`](apps/frontend/e2e) drive the real frontend and API in a browser: game entry through the deck picker, editing and deleting, history filters and pagination, partner decks and archiving, CSV import and export, and analytics deep links. `pnpm test:e2e` starts both servers on spare ports against an empty temporary journal, so it never opens your database, and card-name requests are stubbed instead of calling Scryfall. Locally it uses your installed Chrome; CI installs Playwright's Chromium. Failed CI runs keep the HTML report as an artifact for seven days.
+
 `pnpm test:coverage` generates HTML and LCOV reports:
 
 - Backend: `apps/backend/coverage/html/index.html` and `apps/backend/coverage/lcov.info`
 - Frontend: `apps/frontend/coverage/index.html` and `apps/frontend/coverage/lcov.info`
 
-[GitHub Actions](.github/workflows/ci.yml) runs on pull requests, pushes to `main`, and manual dispatch. Separate jobs check formatting/lint, types/build, backend coverage, frontend coverage, dependency vulnerabilities, and Docker Compose startup with the frontend API proxy. Coverage reports and the frontend build are retained as artifacts for seven days.
+[GitHub Actions](.github/workflows/ci.yml) runs on pull requests, pushes to `main`, and manual dispatch. Separate jobs check formatting/lint, types/build, backend coverage, frontend coverage, browser end-to-end tests, dependency vulnerabilities, and Docker Compose startup with the frontend API proxy. Coverage reports and the frontend build are retained as artifacts for seven days.
 
 ## Database maintenance
 
@@ -139,6 +142,7 @@ Additional endpoints:
 | PATCH  | `/api/games/:id`                         | Edit a game using the full `CreateGameInput`; deck references must belong to the owner. |
 | DELETE | `/api/games/:id`                         | Delete a game; returns 204.                                                             |
 | GET    | `/api/decks/performance`                 | Lifetime statistics for all active and archived decks.                                  |
+| GET    | `/api/season`                            | Current UTC year's games, wins, and win rate.                                           |
 | GET    | `/api/games/export`, `/api/decks/export` | Complete owner-scoped UTF-8 CSV downloads, without a page-size cap.                     |
 | POST   | `/api/games/import`, `/api/decks/import` | CSV in the request body with `Content-Type: text/csv`; returns `{ created, updated }`.  |
 

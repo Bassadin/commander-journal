@@ -9,6 +9,7 @@ import type {
     ImportResult,
     DeckPerformance,
     SaveDeckInput,
+    Season,
 } from '@commander-journal/shared'
 
 export class ApiRequestError extends Error {
@@ -20,6 +21,14 @@ export class ApiRequestError extends Error {
         this.status = status
         this.issues = issues
     }
+}
+
+export function errorMessage(caught: unknown, fallback: string) {
+    return caught instanceof Error ? caught.message : fallback
+}
+
+export function errorIssues(caught: unknown) {
+    return caught instanceof ApiRequestError ? caught.issues : {}
 }
 
 function queryString(filters: GameFilters): string {
@@ -55,6 +64,7 @@ export const api = {
     cardNames: (query: string, signal?: AbortSignal) =>
         request<string[]>(`/api/cards/names?${new URLSearchParams({ q: query })}`, { signal }),
     dashboard: () => request<Dashboard>('/api/dashboard'),
+    season: () => request<Season>('/api/season'),
     decks: (includeInactive = false) =>
         request<Deck[]>(`/api/decks${includeInactive ? '?includeInactive=true' : ''}`),
     createDeck: (deck: SaveDeckInput) =>

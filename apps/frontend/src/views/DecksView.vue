@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
-import { api, ApiRequestError } from '@/lib/api'
+import { api, errorIssues, errorMessage } from '@/lib/api'
 import FormField from '@/components/FormField.vue'
 import FormInput from '@/components/FormInput.vue'
 import CsvTransfer from '@/components/CsvTransfer.vue'
@@ -48,16 +48,19 @@ const saving = ref(false)
 const error = ref<string | null>(null)
 const issues = ref<Record<string, string>>({})
 const saved = ref(false)
-const form = ref({
-    name: '',
-    commander: '',
-    theme: '',
-    commanderBracket: '' as CommanderBracket | '',
-    colors: [] as string[],
-    decklistUrl: '',
-    notes: '',
-    active: true,
-})
+function deckForm(deck?: Deck) {
+    return {
+        name: deck?.name ?? '',
+        commander: deck?.commander ?? '',
+        theme: deck?.theme ?? '',
+        commanderBracket: (deck?.commanderBracket ?? '') as CommanderBracket | '',
+        colors: [...(deck?.colors ?? [])],
+        decklistUrl: deck?.decklistUrl ?? '',
+        notes: deck?.notes ?? '',
+        active: deck?.active ?? true,
+    }
+}
+const form = ref(deckForm())
 const selectedDeck = computed(
     () => decks.value.find((deck) => deck.id === selectedId.value) ?? null,
 )
@@ -70,7 +73,7 @@ async function load() {
         decks.value = await api.decks(true)
         if (!selectedId.value && decks.value[0]) selectDeck(decks.value[0])
     } catch (caught) {
-        error.value = caught instanceof Error ? caught.message : 'Could not load decks.'
+        error.value = errorMessage(caught, 'Could not load decks.')
     } finally {
         loading.value = false
     }
@@ -79,32 +82,14 @@ async function load() {
 function selectDeck(deck: Deck) {
     issues.value = {}
     selectedId.value = deck.id
-    form.value = {
-        name: deck.name,
-        commander: deck.commander ?? '',
-        theme: deck.theme ?? '',
-        commanderBracket: deck.commanderBracket ?? '',
-        colors: [...deck.colors],
-        decklistUrl: deck.decklistUrl ?? '',
-        notes: deck.notes ?? '',
-        active: deck.active,
-    }
+    form.value = deckForm(deck)
     saved.value = false
 }
 
 function newDeck() {
     issues.value = {}
     selectedId.value = null
-    form.value = {
-        name: '',
-        commander: '',
-        theme: '',
-        commanderBracket: '',
-        colors: [],
-        decklistUrl: '',
-        notes: '',
-        active: true,
-    }
+    form.value = deckForm()
     saved.value = false
 }
 
@@ -138,8 +123,8 @@ async function save() {
         saved.value = true
         emit('decksChanged')
     } catch (caught) {
-        error.value = caught instanceof Error ? caught.message : 'Could not save this deck.'
-        if (caught instanceof ApiRequestError) issues.value = caught.issues
+        error.value = errorMessage(caught, 'Could not save this deck.')
+        issues.value = errorIssues(caught)
     } finally {
         saving.value = false
     }

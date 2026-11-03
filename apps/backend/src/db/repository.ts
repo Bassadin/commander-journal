@@ -8,13 +8,35 @@ import type {
     GamePage,
     MonthlyPerformance,
     SaveDeckInput,
+    Season,
     WinStreaks,
 } from '@commander-journal/shared'
 import { and, asc, count, desc, eq, gte, lte } from 'drizzle-orm'
 import { HTTPException } from 'hono/http-exception'
 import { db, sqlite } from './client.ts'
-import { decks, games } from './schema.ts'
+import { type DeckRow, decks, games } from './schema.ts'
 import { analyzePods, type PodRow } from './analytics.ts'
+
+function toDeck(deck: DeckRow): Deck {
+    return {
+        id: deck.id,
+        name: deck.name,
+        commander: deck.commander,
+        colors: deck.colors,
+        theme: deck.theme,
+        commanderBracket: deck.commanderBracket as Deck['commanderBracket'],
+        active: deck.active,
+        decklistUrl: deck.decklistUrl,
+        notes: deck.notes,
+    }
+}
+
+function getDeck(ownerId: string, id: string): Deck | null {
+    const deck = db.select().from(decks).where(
+        and(eq(decks.id, id), eq(decks.ownerId, ownerId)),
+    ).get()
+    return deck ? toDeck(deck) : null
+}
 
 export function listDecks(ownerId: string, activeOnly = true): Deck[] {
     const query = db.select().from(decks)
@@ -27,37 +49,24 @@ export function listDecks(ownerId: string, activeOnly = true): Deck[] {
             .where(eq(decks.ownerId, ownerId))
             .orderBy(desc(decks.active), asc(decks.name))
             .all()
-    return rows.map((deck) => ({
-        id: deck.id,
-        name: deck.name,
-        commander: deck.commander,
-        colors: deck.colors,
-        theme: deck.theme,
-        commanderBracket: deck.commanderBracket as Deck['commanderBracket'],
-        active: deck.active,
-        decklistUrl: deck.decklistUrl,
-        notes: deck.notes,
-    }))
+    return rows.map(toDeck)
 }
 
 export function createDeck(ownerId: string, input: SaveDeckInput): Deck {
     assertUniqueDeckName(ownerId, input.name)
     const id = crypto.randomUUID()
     db.insert(decks).values({ id, ownerId, ...input }).run()
-    return listDecks(ownerId, false).find((deck) => deck.id === id)!
+    return getDeck(ownerId, id)!
 }
 
 export function updateDeck(ownerId: string, id: string, input: SaveDeckInput): Deck | null {
-    const existing = db.select().from(decks).where(
-        and(eq(decks.id, id), eq(decks.ownerId, ownerId)),
-    ).get()
-    if (!existing) return null
+    if (!getDeck(ownerId, id)) return null
     assertUniqueDeckName(ownerId, input.name, id)
     const result = db.update(decks).set(input).where(
         and(eq(decks.id, id), eq(decks.ownerId, ownerId)),
     ).run()
     if (result.changes === 0) return null
-    return listDecks(ownerId, false).find((deck) => deck.id === id) ?? null
+    return getDeck(ownerId, id)
 }
 
 function assertUniqueDeckName(ownerId: string, name: string, exceptId?: string) {
@@ -233,6 +242,16 @@ function winStreaks(ownerId: string): WinStreaks {
     return { current: row.current, best: row.best }
 }
 
+export function getSeason(ownerId: string, now = new Date()): Season {
+    const year = now.getUTCFullYear()
+    const totals = sqlite.prepare(
+        `SELECT COUNT(*) AS games, COALESCE(SUM(result = 'win'), 0) AS wins,
+        COALESCE(ROUND(100.0 * SUM(result = 'win') / NULLIF(COUNT(*), 0), 1), 0) AS winRate
+        FROM games WHERE owner_id = ? AND played_at >= ? AND played_at < ?`,
+    ).get(ownerId, `${year}-01-01`, `${year + 1}-01-01`) as unknown as Omit<Season, 'year'>
+    return { year, ...totals }
+}
+
 export function getDashboard(ownerId: string, now = new Date()): Dashboard {
     const totals = sqlite.prepare(`
     SELECT
@@ -269,14 +288,6 @@ export function getDashboard(ownerId: string, now = new Date()): Dashboard {
     const byMonth = months.map((month) =>
         rows.find((row) => row.month === month) ?? { month, games: 0, wins: 0, winRate: 0 }
     )
-    const seasonTotals = sqlite.prepare(
-        `SELECT COUNT(*) AS games, COALESCE(SUM(result = 'win'), 0) AS wins,
-        COALESCE(ROUND(100.0 * SUM(result = 'win') / NULLIF(COUNT(*), 0), 1), 0) AS winRate
-        FROM games WHERE owner_id = ? AND played_at >= ? AND played_at < ?`,
-    ).get(ownerId, `${year}-01-01`, `${year + 1}-01-01`) as unknown as Pick<
-        Dashboard['season'],
-        'games' | 'wins' | 'winRate'
-    >
 
     return {
         ...podInsights(ownerId),
@@ -284,7 +295,7 @@ export function getDashboard(ownerId: string, now = new Date()): Dashboard {
         totals,
         byDeck,
         byMonth,
-        season: { year, ...seasonTotals },
+        season: getSeason(ownerId, now),
         recentGames: listGames(ownerId, { limit: 6 }),
     }
 }

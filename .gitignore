@@ -14,6 +14,8 @@ dist-ssr
 *.local
 apps/backend/data/
 coverage/
+test-results/
+playwright-report/
 .env
 .env.*
 !.env.example

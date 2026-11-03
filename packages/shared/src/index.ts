@@ -13,16 +13,7 @@ export interface Deck {
     notes: string | null
 }
 
-export interface SaveDeckInput {
-    name: string
-    commander: string | null
-    colors: string[]
-    theme: string | null
-    commanderBracket: CommanderBracket | null
-    active: boolean
-    decklistUrl: string | null
-    notes: string | null
-}
+export type SaveDeckInput = Omit<Deck, 'id'>
 
 export interface Game {
     id: string
@@ -35,15 +26,7 @@ export interface Game {
     deck: Pick<Deck, 'id' | 'name' | 'commander' | 'colors'>
 }
 
-export interface CreateGameInput {
-    playedAt: string
-    playerCount: number
-    deckId: string
-    result: GameResult
-    wentFirst: boolean
-    commanderCasts: number | null
-    notes: string | null
-}
+export type CreateGameInput = Omit<Game, 'id' | 'deck'> & { deckId: string }
 
 export interface GameFilters {
     deckId?: string

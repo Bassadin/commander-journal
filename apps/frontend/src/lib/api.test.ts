@@ -87,6 +87,13 @@ describe('API client', () => {
     })
 })
 
+it('loads only the season summary from its own endpoint', async () => {
+    const fetch = vi.fn().mockResolvedValueOnce(Response.json(dashboard.season))
+    vi.stubGlobal('fetch', fetch)
+    expect(await api.season()).toEqual(dashboard.season)
+    expect(fetch.mock.calls[0]?.[0]).toBe('/api/season')
+})
+
 it('supports pages, game updates/deletes, full performance and raw CSV imports', async () => {
     const fetch = vi
         .fn()
