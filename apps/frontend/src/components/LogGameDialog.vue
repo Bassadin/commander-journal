@@ -20,7 +20,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 
-const props = defineProps<{ decks: Deck[]; game?: Game }>()
+const props = defineProps<{ decks: Deck[]; game?: Game; floating?: boolean }>()
 const emit = defineEmits<{ created: [] }>()
 
 const open = ref(false)
@@ -172,6 +172,16 @@ async function submit() {
     <Dialog v-model:open="open">
         <DialogTrigger as-child>
             <Button
+                v-if="floating"
+                size="icon"
+                aria-label="New game"
+                title="New game"
+                class="fixed right-6 bottom-6 z-30 size-14 rounded-full bg-emerald-300 text-emerald-950 shadow-lg hover:bg-emerald-200"
+            >
+                <PlusIcon class="size-6" />
+            </Button>
+            <Button
+                v-else
                 class="gap-2 rounded-xl bg-emerald-300 text-emerald-950 shadow-sm hover:bg-emerald-200"
             >
                 <PlusIcon :size="16" />

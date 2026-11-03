@@ -75,6 +75,20 @@ test('logs a game with the deck picker, then edits and deletes it', async ({ pag
     await expect(edited).toHaveCount(0)
 })
 
+test('logs a game from the floating button on every page', async ({ page, request }) => {
+    const deck = await createDeck(request, 'Floating')
+    await page.goto('/decks')
+    await page.getByRole('button', { name: 'New game' }).click()
+    await page.locator('#deck-search').fill(deck.name)
+    await page.getByRole('option', { name: deck.name }).click()
+    await page.locator('#notes').fill('logged from the floating button')
+    await page.getByRole('button', { name: 'Save game' }).click()
+
+    await page.goto('/games')
+    await expect(page.locator('tbody tr').first()).toContainText('logged from the floating button')
+    await expect(page.getByRole('button', { name: 'New game' })).toBeInViewport()
+})
+
 test('filters game history and resets pagination', async ({ page, request }) => {
     const deck = await createDeck(request, 'Paged')
     for (let index = 0; index < 30; index++) {

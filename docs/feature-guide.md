@@ -4,7 +4,7 @@ Commander Journal is a local, single-user record of Commander games and decks. O
 
 ## Log and review games
 
-Use **Log game** in the top bar to record the date, player count, deck, result, whether you went first, commander casts, and optional notes. The deck picker searches active decks by deck or commander name. Create a deck on the Decks page first if it is missing.
+Use **Log game** in the top bar, or the round **+** button in the bottom-right corner of every page, to record the date, player count, deck, result, whether you went first, commander casts, and optional notes. The deck picker searches active decks by deck or commander name. Create a deck on the Decks page first if it is missing.
 
 **Game history** lists newest games first, 25 per page, including games with archived decks. Filter by deck or result, choose a quick range (last 7 days, last 30 days, this year, or all time), or enter custom From and To dates. Date bounds include both selected days. The quick ranges use your browser's local dates and keep any deck and result filters. Edit a game from its row; Delete asks for confirmation. Changes update the dashboard statistics.
 

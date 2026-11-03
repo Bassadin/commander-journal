@@ -155,6 +155,7 @@ watch(() => route.path, loadSeason)
                     @games-changed="gamesChanged"
                 />
             </RouterView>
+            <LogGameDialog floating :decks="decks" @created="onGameCreated" />
         </div>
     </div>
 </template>

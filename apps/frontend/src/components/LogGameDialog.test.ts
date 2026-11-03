@@ -105,6 +105,19 @@ it('searches commanders and selects decks with the keyboard', async () => {
     expect(wrapper.emitted('created')).toHaveLength(1)
 })
 
+it('opens the same form from the floating new game button', async () => {
+    const wrapper = mount(LogGameDialog, {
+        props: { decks: [deck], floating: true },
+        attachTo: document.body,
+    })
+    const button = wrapper.get('button')
+    expect(button.attributes('aria-label')).toBe('New game')
+    expect(button.text()).toBe('')
+    await button.trigger('click')
+    await flushPromises()
+    expect(document.body.textContent).toContain('Log a Commander game')
+})
+
 it('lists every deck when focusing the picker with a deck already selected', async () => {
     await openDialog([deck, { ...deck, id: 'deck-2', name: 'Blue deck', commander: 'Talrand' }])
     const search = document.querySelector<HTMLInputElement>('#deck-search')!
