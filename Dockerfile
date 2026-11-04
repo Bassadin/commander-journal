@@ -27,7 +27,7 @@ COPY deploy/Caddyfile /etc/caddy/Caddyfile
 COPY --from=frontend-build /app/apps/frontend/dist /srv
 EXPOSE 80
 
-FROM denoland/deno:2.9.7 AS backend-base
+FROM denoland/deno:2.9.8 AS backend-base
 USER root
 WORKDIR /app
 COPY --from=dependencies /app/node_modules ./node_modules
