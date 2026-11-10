@@ -30,7 +30,7 @@ SQLite data lives in the `commander_data` Docker volume. To stop the app without
 docker compose down
 ```
 
-For native development, use Node 26.1+ (the Node 26 line), Deno 2.9.7, and pnpm 10.34.6. The tested versions are pinned in [`.nvmrc`](.nvmrc), [`.dvmrc`](.dvmrc), and `package.json`. From the repository root:
+For native development, use the Node, Deno, and pnpm versions pinned in [`.nvmrc`](.nvmrc), [`.dvmrc`](.dvmrc), and the `packageManager` field of `package.json`. The Docker images use the same Node and Deno versions, and Renovate updates each pair together. From the repository root:
 
 ```fish
 cp .env.example .env
@@ -63,7 +63,7 @@ pnpm audit --audit-level=moderate
 
 Drizzle's native `node:sqlite` adapter is currently on its 1.0 release-candidate line, so it is pinned deliberately. Revisit that pin before a production release.
 
-Dependencies are pinned to exact versions and installed from `pnpm-lock.yaml`. Keep Node types on the Node 26 line, and update Drizzle ORM and Kit together. VueUse 14 and TypeScript 6 remain deliberate major-version choices. The `pnpm.overrides` entries select patched `glob` and `minimatch` versions for `js-beautify`, a `@vue/test-utils` dependency; remove them once its ranges allow those versions.
+Dependencies are pinned to exact versions and installed from `pnpm-lock.yaml`. Keep Node types on the Node 26 line, and update Drizzle ORM and Kit together; Renovate groups them and skips Drizzle's commit snapshot builds. VueUse stays on 14 because `reka-ui` still depends on it, and TypeScript stays on 6 until `vue-tsc` supports 7; Renovate holds both. The `overrides` in `pnpm-workspace.yaml` select patched `glob` and `minimatch` versions for `js-beautify`, a `@vue/test-utils` dependency; remove them once its ranges allow those versions.
 
 ## Configuration
 
