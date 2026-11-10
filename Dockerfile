@@ -22,7 +22,7 @@ ARG VITE_SITE_URL=
 ENV VITE_SITE_URL=$VITE_SITE_URL
 RUN pnpm --filter @commander-journal/frontend build
 
-FROM caddy:2.10.2-alpine AS frontend-prod
+FROM caddy:2.11.9-alpine AS frontend-prod
 COPY deploy/Caddyfile /etc/caddy/Caddyfile
 COPY --from=frontend-build /app/apps/frontend/dist /srv
 EXPOSE 80
