@@ -44,4 +44,4 @@ Move the backup outside the repository, verify that it opens, and test restoring
 
 ## Before public access
 
-The API currently assigns every request the same configured `LOCAL_USER_ID`; CORS is not authentication. Add the [planned login and owner verification](multi-user-plan.md) before opening the site to the public. Use separate login-provider credentials and callback URLs for staging and production. Once accounts exist, keep the frontend and `/api` on the same hostname so browser sessions can use first-party cookies.
+The API currently assigns every request the same configured `LOCAL_USER_ID`; CORS is not authentication. Add the [planned login and owner verification](https://github.com/Bassadin/commander-journal/issues/28) before opening the site to the public. Use separate login-provider credentials and callback URLs for staging and production. Once accounts exist, keep the frontend and `/api` on the same hostname so browser sessions can use first-party cookies.
