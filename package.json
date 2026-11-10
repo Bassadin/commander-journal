@@ -12,7 +12,7 @@
         "prettier": "3.9.10"
     },
     "scripts": {
-        "dev": "pnpm --parallel --filter './apps/*' dev",
+        "dev": "pnpm --parallel --filter \"./apps/*\" dev",
         "dev:frontend": "pnpm --filter @commander-journal/frontend dev",
         "dev:backend": "pnpm --filter @commander-journal/backend dev",
         "build": "pnpm --recursive --if-present build",
@@ -21,8 +21,8 @@
         "test:coverage": "pnpm --recursive --if-present test:coverage",
         "test:e2e": "pnpm --filter @commander-journal/frontend test:e2e",
         "lint": "deno lint",
-        "format": "deno fmt apps/backend packages/shared && prettier --write apps/frontend .github docs '*.{json,yaml,yml,md}'",
-        "format:check": "deno fmt --check apps/backend packages/shared && prettier --check apps/frontend .github docs '*.{json,yaml,yml,md}'",
+        "format": "deno fmt apps/backend packages/shared && prettier --write apps/frontend .github docs \"*.{json,yaml,yml,md}\"",
+        "format:check": "deno fmt --check apps/backend packages/shared && prettier --check apps/frontend .github docs \"*.{json,yaml,yml,md}\"",
         "db:generate": "pnpm --filter @commander-journal/backend db:generate",
         "db:migrate": "pnpm --filter @commander-journal/backend db:migrate",
         "db:seed": "pnpm --filter @commander-journal/backend db:seed"
