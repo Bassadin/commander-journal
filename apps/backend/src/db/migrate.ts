@@ -1,6 +1,5 @@
 import { runMigrations } from './client.ts'
-
-const migrationsFolder = new URL('../../drizzle', import.meta.url).pathname
+import { migrationsFolder } from './paths.ts'
 
 runMigrations(migrationsFolder)
 console.log(`Applied database migrations from ${migrationsFolder}`)

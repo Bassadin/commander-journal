@@ -1,5 +1,6 @@
 import { deepStrictEqual, equal } from 'node:assert/strict'
 import { deckInput, resetDatabase, runMigrations, sqlite } from '../test_support.ts'
+import { migrationsFolder } from './paths.ts'
 import snapshot from '../../seed/google-sheet-snapshot.json' with { type: 'json' }
 import currentDecks from '../../seed/current-decks-snapshot.json' with { type: 'json' }
 
@@ -9,8 +10,8 @@ const { createDeck, createGame, getDashboard, listDecks, listGames } = await imp
 )
 
 Deno.test('migrations apply idempotently and restore foreign-key enforcement', () => {
-    runMigrations(new URL('../../drizzle', import.meta.url).pathname)
-    runMigrations(new URL('../../drizzle', import.meta.url).pathname)
+    runMigrations(migrationsFolder)
+    runMigrations(migrationsFolder)
     equal(sqlite.prepare('PRAGMA foreign_keys').get()?.foreign_keys, 1)
     deepStrictEqual(sqlite.prepare('PRAGMA foreign_key_check').all(), [])
 })

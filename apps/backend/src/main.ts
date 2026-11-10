@@ -1,8 +1,8 @@
 import { createApp } from './app.ts'
 import { runMigrations } from './db/client.ts'
+import { migrationsFolder } from './db/paths.ts'
 import { seedSheetSnapshot } from './db/seed.ts'
 
-const migrationsFolder = new URL('../drizzle', import.meta.url).pathname
 runMigrations(migrationsFolder)
 
 if ((Deno.env.get('SEED_SAMPLE_DATA') ?? 'true') === 'true') {

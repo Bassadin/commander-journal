@@ -1,6 +1,7 @@
 import { deepStrictEqual, equal, throws } from 'node:assert/strict'
 import { cpSync } from 'node:fs'
 import { getTableConfig } from 'drizzle-orm/sqlite-core'
+import { migrationsFolder } from './paths.ts'
 import { decks, games } from './schema.ts'
 
 const directory = Deno.makeTempDirSync({ prefix: 'commander-journal-test-' })
@@ -9,7 +10,7 @@ const { sqlite, runMigrations } = await import('./client.ts')
 
 Deno.test('file-backed databases create their directory and keep migrations safe', () => {
     try {
-        const folder = new URL('../../drizzle', import.meta.url).pathname
+        const folder = migrationsFolder
         const legacyFolder = `${directory}/legacy-migrations`
         Deno.mkdirSync(legacyFolder)
         for (const entry of Deno.readDirSync(folder)) {

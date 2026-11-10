@@ -1,10 +1,11 @@
 // deno-coverage-ignore-file
 import type { CreateGameInput, SaveDeckInput } from '@commander-journal/shared'
+import { migrationsFolder } from './db/paths.ts'
 
 // Set the path before importing the database so tests never open a user's journal.
 Deno.env.set('DATABASE_URL', ':memory:')
 export const { db, sqlite, runMigrations } = await import('./db/client.ts')
-runMigrations(new URL('../drizzle', import.meta.url).pathname)
+runMigrations(migrationsFolder)
 
 export function resetDatabase() {
     sqlite.exec('DELETE FROM games; DELETE FROM decks; DELETE FROM sample_imports;')
