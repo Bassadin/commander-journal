@@ -63,7 +63,7 @@ pnpm audit --audit-level=moderate
 
 Drizzle's native `node:sqlite` adapter is currently on its 1.0 release-candidate line, so it is pinned deliberately. Revisit that pin before a production release.
 
-Dependencies are pinned to exact versions and installed from `pnpm-lock.yaml`. Keep Node types on the Node 26 line, and update Drizzle ORM and Kit together. VueUse 14 and TypeScript 6 remain deliberate major-version choices. The `pnpm.overrides` entries select patched `glob` and `minimatch` versions for `js-beautify`, a `@vue/test-utils` dependency; remove them once its ranges allow those versions.
+Dependencies are pinned to exact versions and installed from `pnpm-lock.yaml`. Keep Node types on the Node 26 line, and update Drizzle ORM and Kit together; Renovate groups them and skips Drizzle's commit snapshot builds. VueUse stays on 14 because `reka-ui` still depends on it, and TypeScript stays on 6 until `vue-tsc` supports 7; Renovate holds both. The `overrides` in `pnpm-workspace.yaml` select patched `glob` and `minimatch` versions for `js-beautify`, a `@vue/test-utils` dependency; remove them once its ranges allow those versions.
 
 ## Configuration
 
