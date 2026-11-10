@@ -2,6 +2,16 @@
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "extends": ["config:recommended"],
     "minimumReleaseAge": "3 days",
+    "customManagers": [
+        {
+            "customType": "regex",
+            "description": "Keep .dvmrc on the same Deno version as the Docker image",
+            "managerFilePatterns": ["/(^|/)\\.dvmrc$/"],
+            "matchStrings": ["(?<currentValue>\\d+\\.\\d+\\.\\d+)"],
+            "depNameTemplate": "denoland/deno",
+            "datasourceTemplate": "docker"
+        }
+    ],
     "packageRules": [
         {
             "matchManagers": ["npm"],
@@ -17,6 +27,32 @@
         {
             "matchPackageNames": ["tailwindcss", "@tailwindcss/vite", "drizzle-orm", "drizzle-kit"],
             "automerge": false
+        },
+        {
+            "description": "Update .nvmrc and the Node Docker image together",
+            "matchDepNames": ["node"],
+            "groupName": "Node.js"
+        },
+        {
+            "description": "Update .dvmrc and the Deno Docker image together",
+            "matchDepNames": ["denoland/deno"],
+            "groupName": "Deno"
+        },
+        {
+            "description": "Update Drizzle ORM and Kit together, skipping commit snapshot builds such as 1.0.0-rc.5-ab785fc",
+            "matchPackageNames": ["drizzle-orm", "drizzle-kit"],
+            "groupName": "Drizzle",
+            "allowedVersions": "/^\\d+\\.\\d+\\.\\d+(-(beta|rc)\\.\\d+)?$/"
+        },
+        {
+            "description": "reka-ui still depends on VueUse 14; a newer major would bundle two copies",
+            "matchPackageNames": ["@vueuse/core"],
+            "allowedVersions": "<15"
+        },
+        {
+            "description": "vue-tsc does not support TypeScript 7 yet",
+            "matchPackageNames": ["typescript"],
+            "allowedVersions": "<7"
         }
     ]
 }

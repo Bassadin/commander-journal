@@ -30,7 +30,7 @@ SQLite data lives in the `commander_data` Docker volume. To stop the app without
 docker compose down
 ```
 
-For native development, use Node 26.1+ (the Node 26 line), Deno 2.9.7, and pnpm 10.34.6. The tested versions are pinned in [`.nvmrc`](.nvmrc), [`.dvmrc`](.dvmrc), and `package.json`. From the repository root:
+For native development, use the Node, Deno, and pnpm versions pinned in [`.nvmrc`](.nvmrc), [`.dvmrc`](.dvmrc), and the `packageManager` field of `package.json`. The Docker images use the same Node and Deno versions, and Renovate updates each pair together. From the repository root:
 
 ```fish
 cp .env.example .env
