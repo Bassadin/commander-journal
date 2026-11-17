@@ -294,8 +294,7 @@ async function imported() {
                                     :aria-pressed="form.colors.includes(color.value)"
                                     @click="toggleColor(color.value)"
                                 >
-                                    <strong>{{ color.value }}</strong
-                                    ><span>{{ color.label }}</span>
+                                    <strong>{{ color.value }}</strong><span>{{ color.label }}</span>
                                 </button>
                             </div>
                         </fieldset>

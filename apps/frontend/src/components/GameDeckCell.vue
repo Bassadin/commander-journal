@@ -7,8 +7,7 @@ defineProps<{ deck: Game['deck'] }>()
     <div class="table-deck">
         <span>{{ deck.name.slice(0, 1) }}</span>
         <div>
-            <strong>{{ deck.name }}</strong
-            ><ManaPips :colors="deck.colors" />
+            <strong>{{ deck.name }}</strong><ManaPips :colors="deck.colors" />
         </div>
     </div>
 </template>

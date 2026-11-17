@@ -74,8 +74,7 @@ const comparison = computed(() => {
                         ]"
                         :key="streak.label"
                     >
-                        <span>{{ streak.label }}</span
-                        ><strong>{{ streak.count }}</strong>
+                        <span>{{ streak.label }}</span><strong>{{ streak.count }}</strong>
                         <small>{{ streak.count === 1 ? 'win' : 'wins' }} in a row</small>
                     </div>
                 </div>

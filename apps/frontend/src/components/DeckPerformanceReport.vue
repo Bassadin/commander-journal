@@ -62,8 +62,7 @@ const visible = computed(() =>
                 <div class="deck-avatar">{{ deck.name.slice(0, 1) }}</div>
                 <div class="deck-info">
                     <div>
-                        <strong>{{ deck.name }}</strong
-                        ><ManaPips :colors="deck.colors" /><Badge
+                        <strong>{{ deck.name }}</strong><ManaPips :colors="deck.colors" /><Badge
                             v-if="!deck.active"
                             variant="outline"
                             >Archived</Badge
