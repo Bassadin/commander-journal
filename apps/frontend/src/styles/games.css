@@ -1,0 +1,30 @@
+/* Games view: history filters and CSV import/export. */
+
+.history-filters [data-slot='card-header'] {
+    align-items: center;
+}
+.history-filters [data-slot='card-title'] {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+/* Also used on the Decks view. */
+.csv-transfer {
+    justify-content: flex-end;
+}
+
+@media (max-width: 1000px) {
+    .filter-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+@media (max-width: 720px) {
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -10,7 +10,10 @@
         "preview": "vite preview",
         "test": "vitest run",
         "test:coverage": "vitest run --coverage",
-        "test:e2e": "playwright test"
+        "test:e2e": "playwright test",
+        "lint": "pnpm lint:code && pnpm lint:styles",
+        "lint:code": "eslint .",
+        "lint:styles": "stylelint \"src/**/*.{css,vue}\""
     },
     "dependencies": {
         "@commander-journal/shared": "workspace:*",
@@ -26,6 +29,7 @@
         "vue-router": "5.5.1"
     },
     "devDependencies": {
+        "@eslint/js": "10.0.1",
         "@playwright/test": "1.65.1",
         "@tailwindcss/vite": "4.3.5",
         "@types/node": "26.6.6",
@@ -33,9 +37,20 @@
         "@vitest/coverage-v8": "5.1.0",
         "@vue/test-utils": "2.5.1",
         "@vue/tsconfig": "0.9.1",
+        "eslint": "10.15.0",
+        "eslint-config-prettier": "10.1.8",
+        "eslint-plugin-better-tailwindcss": "4.11.0",
+        "eslint-plugin-vue": "10.12.1",
+        "globals": "17.14.0",
         "jsdom": "31.0.1",
+        "postcss-html": "2.0.1",
+        "stylelint": "18.0.0",
+        "stylelint-config-html": "2.0.0",
+        "stylelint-config-recommended-vue": "2.0.0",
+        "stylelint-config-standard": "41.0.0",
         "tailwindcss": "4.3.5",
         "typescript": "6.0.3",
+        "typescript-eslint": "8.72.2",
         "vite": "8.3.8",
         "vitest": "5.1.0",
         "vue-tsc": "3.3.14"

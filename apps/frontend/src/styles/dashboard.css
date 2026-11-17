@@ -1,0 +1,276 @@
+/* Dashboard: metric tiles, analytics cards, activity chart and deck performance. */
+
+#analytics,
+#about {
+    scroll-margin-top: 80px;
+}
+
+/* Metric tiles */
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+}
+.metric-grid [data-slot='card'] {
+    gap: 2px;
+    padding: 18px;
+    box-shadow: var(--shadow-card);
+}
+.metric-grid [data-slot='card-header'] {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0;
+}
+.metric-grid [data-slot='card-title'] {
+    color: var(--muted-foreground);
+    font-size: 11px;
+    font-weight: 550;
+}
+.metric-grid [data-slot='card-content'] {
+    display: grid;
+    padding: 13px 0 0;
+}
+.metric-grid [data-slot='card-content'] > strong {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.025em;
+}
+.metric-grid [data-slot='card-content'] > strong.metric-name {
+    overflow: hidden;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.metric-grid small {
+    margin-top: 7px;
+    color: var(--muted-foreground);
+    font-size: 10px;
+}
+.metric-icon {
+    width: 29px;
+    height: 29px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    color: var(--metric-icon-foreground);
+    background: var(--secondary);
+}
+.metric-icon.win {
+    color: var(--highlight-foreground);
+    background: var(--highlight);
+}
+.metric-icon svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* Section cards. .recent-card is also used by the Games view. */
+.analytics-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(330px, 0.85fr);
+    gap: 14px;
+    margin-bottom: 14px;
+}
+.analytics-grid [data-slot='card'],
+.recent-card {
+    gap: 0;
+    box-shadow: var(--shadow-card);
+}
+.analytics-grid [data-slot='card-header'],
+.recent-card [data-slot='card-header'] {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 19px 20px 14px;
+}
+.analytics-grid [data-slot='card-title'],
+.recent-card [data-slot='card-title'] {
+    margin-top: 3px;
+    font-size: 14px;
+}
+.recent-card {
+    margin-bottom: 26px;
+}
+.recent-card [data-slot='card-content'] {
+    padding: 0 20px 10px;
+}
+.recent-card button svg {
+    width: 14px;
+}
+
+/* Activity chart */
+.chart-card [data-slot='card-content'] {
+    padding: 8px 20px 19px;
+}
+.chart-legend {
+    display: flex;
+    justify-content: flex-end;
+    gap: 13px;
+    margin-bottom: 10px;
+    color: var(--muted-foreground);
+    font-size: 9px;
+}
+.chart-legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.chart-legend i {
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+}
+.games-dot {
+    background: var(--chart-games);
+}
+.wins-dot {
+    background: var(--chart-wins);
+}
+.bar-chart {
+    height: 205px;
+    display: flex;
+    align-items: stretch;
+    gap: clamp(8px, 2vw, 22px);
+    padding-top: 10px;
+    border-bottom: 1px solid var(--border);
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 49px,
+        var(--border) 50px
+    );
+}
+.bar-group {
+    min-width: 30px;
+    flex: 1;
+    display: grid;
+    grid-template-rows: 1fr 16px 20px;
+    justify-items: center;
+    gap: 3px;
+}
+.bar-track {
+    width: min(35px, 70%);
+    height: 100%;
+    position: relative;
+    align-self: end;
+}
+.bar-games,
+.bar-wins {
+    position: absolute;
+    bottom: 0;
+    border-radius: 5px 5px 1px 1px;
+    transition: height 0.3s ease;
+}
+.bar-games {
+    left: 0;
+    width: 65%;
+    background: var(--chart-games);
+}
+.bar-wins {
+    right: 0;
+    width: 34%;
+    background: var(--chart-wins);
+}
+.bar-group strong {
+    font-size: 9px;
+    font-weight: 650;
+}
+.bar-group > span {
+    color: var(--muted-foreground);
+    font-size: 9px;
+}
+
+/* Deck performance */
+.deck-card [data-slot='card-content'] {
+    padding: 0 20px 13px;
+}
+.deck-row {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+}
+.deck-info {
+    min-width: 0;
+}
+.deck-info > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+.deck-info strong {
+    overflow: hidden;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.deck-info > span {
+    display: block;
+    margin: 2px 0 6px;
+    color: var(--muted-foreground);
+    font-size: 9px;
+}
+.deck-info [data-slot='progress'] {
+    height: 3px;
+}
+.deck-rate {
+    font-size: 11px;
+}
+.report-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 16px;
+}
+.full-deck-report [data-slot='card-content'] {
+    display: block !important;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+@media (max-width: 1000px) {
+    .metric-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+    .deck-card [data-slot='card-content'] {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 18px;
+    }
+}
+@media (max-width: 720px) {
+    .metric-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .deck-card [data-slot='card-content'] {
+        display: block;
+    }
+}
+@media (max-width: 470px) {
+    .metric-grid {
+        grid-template-columns: 1fr;
+    }
+    .bar-chart {
+        gap: 4px;
+    }
+    .bar-group {
+        min-width: 22px;
+    }
+    .metric-grid [data-slot='card'] {
+        padding: 15px;
+    }
+}

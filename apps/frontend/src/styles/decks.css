@@ -1,0 +1,148 @@
+/* Decks view: deck library list and deck editor form. */
+
+.deck-manager {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.72fr) minmax(480px, 1.28fr);
+    gap: 14px;
+    align-items: start;
+}
+.deck-library,
+.deck-editor {
+    gap: 0;
+}
+.deck-library [data-slot='card-header'],
+.deck-editor [data-slot='card-header'] {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 19px 20px 14px;
+    border-bottom: 1px solid var(--border);
+}
+.deck-library [data-slot='card-title'],
+.deck-editor [data-slot='card-title'] {
+    margin-top: 3px;
+    font-size: 15px;
+}
+
+/* Deck library */
+.library-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 12px;
+}
+.deck-library [data-slot='card-content'] {
+    max-height: calc(100vh - 245px);
+    overflow-y: auto;
+    padding: 8px;
+}
+.library-deck {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 10px;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    border-radius: 10px;
+    text-align: left;
+}
+.library-deck:hover {
+    background: var(--muted);
+}
+.library-deck.selected {
+    background: var(--secondary);
+    box-shadow: var(--shadow-indicator);
+}
+.library-deck > span:nth-child(2) {
+    min-width: 0;
+    display: grid;
+}
+.library-deck strong {
+    overflow: hidden;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.library-deck small {
+    overflow: hidden;
+    color: var(--muted-foreground);
+    font-size: 9px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.library-deck [data-slot='badge'] {
+    grid-column: 2 / 4;
+    justify-self: start;
+    font-size: 8px;
+}
+
+/* Deck editor */
+.deck-form {
+    display: grid;
+    gap: 18px;
+    padding: 20px !important;
+}
+.form-grid {
+    display: grid;
+    align-items: start;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+.partner-toggle input {
+    accent-color: var(--primary);
+}
+.color-picker {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+}
+.color-choice {
+    display: grid;
+    justify-items: center;
+    gap: 2px;
+    padding: 8px 4px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    opacity: 0.52;
+    transition: 0.15s ease;
+}
+.color-choice strong {
+    font-size: 12px;
+}
+.color-choice span {
+    font-size: 8px;
+}
+.color-choice.selected {
+    opacity: 1;
+    border-color: var(--ring);
+    box-shadow: var(--shadow-selected);
+    transform: translateY(-1px);
+}
+.editor-actions {
+    min-height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+@media (max-width: 1000px) {
+    .deck-manager {
+        grid-template-columns: 1fr;
+    }
+    .deck-library [data-slot='card-content'] {
+        max-height: 340px;
+    }
+}
+@media (max-width: 720px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .color-picker {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

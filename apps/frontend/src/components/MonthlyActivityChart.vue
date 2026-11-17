@@ -146,7 +146,7 @@ function summary(month: MonthlyPerformance) {
     top: 8px;
     left: 50%;
     transform: translateX(-50%);
-    z-index: 25;
+    z-index: var(--z-tooltip);
     display: grid;
     gap: 4px;
     width: max-content;
@@ -156,7 +156,7 @@ function summary(month: MonthlyPerformance) {
     border-radius: 8px;
     background: var(--popover);
     color: var(--popover-foreground);
-    box-shadow: 0 4px 16px #0002;
+    box-shadow: var(--shadow-tooltip);
     font-size: 11px;
     pointer-events: none;
 }
