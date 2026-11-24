@@ -1,5 +1,13 @@
 import { sql } from 'drizzle-orm'
-import { check, index, integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core'
+import {
+    check,
+    foreignKey,
+    index,
+    integer,
+    sqliteTable,
+    text,
+    uniqueIndex,
+} from 'drizzle-orm/sqlite-core'
 
 export const decks = sqliteTable(
     'decks',
@@ -19,6 +27,9 @@ export const decks = sqliteTable(
     (table) => [
         index('decks_active_idx').on(table.ownerId, table.active),
         uniqueIndex('decks_owner_name_unique').on(table.ownerId, table.name),
+        // Target of the composite games -> decks foreign key below; SQLite requires a
+        // unique index on exactly the referenced columns.
+        uniqueIndex('decks_owner_id_unique').on(table.ownerId, table.id),
         check(
             'decks_commander_bracket_check',
             sql`${table.commanderBracket} IS NULL OR ${table.commanderBracket} BETWEEN 1 AND 5`,
@@ -33,7 +44,7 @@ export const games = sqliteTable(
         ownerId: text('owner_id').notNull().default('local-user'),
         playedAt: text('played_at').notNull(),
         playerCount: integer('player_count').notNull(),
-        deckId: text('deck_id').notNull().references(() => decks.id, { onDelete: 'restrict' }),
+        deckId: text('deck_id').notNull(),
         result: text('result', { enum: ['win', 'loss'] }).notNull(),
         wentFirst: integer('went_first', { mode: 'boolean' }).notNull().default(false),
         commanderCasts: integer('commander_casts'),
@@ -43,6 +54,12 @@ export const games = sqliteTable(
     (table) => [
         index('games_owner_played_at_idx').on(table.ownerId, table.playedAt),
         index('games_deck_id_idx').on(table.deckId),
+        // A game may only reference a deck that belongs to the same owner.
+        foreignKey({
+            name: 'games_owner_deck_fk',
+            columns: [table.ownerId, table.deckId],
+            foreignColumns: [decks.ownerId, decks.id],
+        }).onDelete('restrict'),
         check('games_player_count_check', sql`${table.playerCount} BETWEEN 2 AND 8`),
         check(
             'games_commander_casts_check',
