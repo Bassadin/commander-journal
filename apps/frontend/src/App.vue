@@ -64,7 +64,7 @@ watch(() => route.path, loadSeason)
 <template>
     <div class="app-shell">
         <PageMetadata />
-        <aside class="sidebar" :class="{ open: mobileNavOpen }">
+        <aside id="app-sidebar" class="sidebar" :class="{ open: mobileNavOpen }">
             <RouterLink
                 to="/"
                 class="brand"
@@ -135,6 +135,9 @@ watch(() => route.path, loadSeason)
                     class="mobile-menu"
                     variant="ghost"
                     size="icon"
+                    aria-label="Toggle navigation"
+                    :aria-expanded="mobileNavOpen"
+                    aria-controls="app-sidebar"
                     @click="mobileNavOpen = !mobileNavOpen"
                 >
                     <MenuIcon />
