@@ -22,7 +22,7 @@ async function expectWithinPhoneWidth(locator: Locator) {
     expect(box!.x + box!.width).toBeLessThanOrEqual(phone.width)
 }
 
-const menuButton = (page: Page) => page.getByRole('button', { name: 'Navigation menu' })
+const menuButton = (page: Page) => page.getByRole('button', { name: 'Toggle navigation' })
 
 const pages = [
     { path: '/', heading: 'Your game overview' },
@@ -116,7 +116,7 @@ test('creates a deck and opens the CSV import at phone width', async ({ page }) 
 test('names the phone menu button and reports whether the menu is open', async ({ page }) => {
     await page.goto('/')
     const button = menuButton(page)
-    await expect(button).toHaveAccessibleName('Navigation menu')
+    await expect(button).toHaveAccessibleName('Toggle navigation')
     await expect(button).toHaveAttribute('aria-controls', 'app-sidebar')
     await expect(button).toHaveAttribute('aria-expanded', 'false')
     await button.click()

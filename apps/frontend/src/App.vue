@@ -135,9 +135,9 @@ watch(() => route.path, loadSeason)
                     class="mobile-menu"
                     variant="ghost"
                     size="icon"
-                    aria-label="Navigation menu"
-                    aria-controls="app-sidebar"
+                    aria-label="Toggle navigation"
                     :aria-expanded="mobileNavOpen"
+                    aria-controls="app-sidebar"
                     @click="mobileNavOpen = !mobileNavOpen"
                 >
                     <MenuIcon />

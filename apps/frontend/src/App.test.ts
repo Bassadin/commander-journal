@@ -74,7 +74,7 @@ it('navigates between views and closes the mobile menu', async () => {
     const { wrapper, router } = await render()
     expect(wrapper.get('.topbar').text()).toContain('Overview')
     const menuButton = wrapper.get('.mobile-menu')
-    expect(menuButton.attributes('aria-label')).toBe('Navigation menu')
+    expect(menuButton.attributes('aria-label')).toBe('Toggle navigation')
     expect(menuButton.attributes('aria-controls')).toBe(wrapper.get('.sidebar').attributes('id'))
     expect(menuButton.attributes('aria-expanded')).toBe('false')
     await menuButton.trigger('click')
