@@ -25,6 +25,10 @@ The commander field offers card-name suggestions. **Partner commanders** opens a
 - Overall win rate against an equal-chance baseline calculated from each game's player count. The ratio is actual wins divided by expected wins; 1.00× matches the baseline. Expand the table to see each pod size.
 - Lifetime deck performance, including archived decks, with search and status/color filters and sorting by games, raw win rate, or color identity. Deck win rates here are not normalized by pod size.
 
+## Install the app
+
+When the journal is served over HTTPS, you can install it from the browser: **Install** in Chrome's or Edge's address bar, or **Add to Home Screen** on a phone. The installed app opens in its own window. Its icon's shortcut menu (long press or right-click) jumps straight to logging a game, the game history, or decks. It opens without a connection, but it shows data only while it can reach the server. When a new version is available, a notice at the bottom offers **Reload**.
+
 ## Move data and use the API
 
 Game history and Decks each have **Export** and **Import CSV** controls. Export downloads all records of that type. For a restore, import decks before games because game rows refer to decks by name. Keep exported IDs to update existing records; blank IDs create new ones. An import validates every row and saves the whole file in one transaction, so an invalid row saves nothing. Files may contain up to 10 MiB and 10,000 data rows. The [README lists the exact columns and matching rules](../README.md#api-documentation-and-csv-transfer).

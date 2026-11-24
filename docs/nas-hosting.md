@@ -12,7 +12,7 @@ From the repository root:
 docker compose -f compose.production.yml -p commander-journal-smoke up --build --wait --wait-timeout 180 -d
 ```
 
-Open <http://localhost:18080>. Check <http://localhost:18080/api/health> and refresh `/games` directly to verify both the API proxy and SPA routing. Stop the test with `docker compose -f compose.production.yml -p commander-journal-smoke down`. The named volume persists until deliberately removed.
+Open <http://localhost:18080>. Because `localhost` counts as a secure origin, the smoke test can also be installed from Chrome to check the [app install](#install-it-as-an-app). Check <http://localhost:18080/api/health> and refresh `/games` directly to verify both the API proxy and SPA routing. Stop the test with `docker compose -f compose.production.yml -p commander-journal-smoke down`. The named volume persists until deliberately removed.
 
 ## Create staging and production
 
@@ -28,6 +28,14 @@ In Container Manager, create two **Projects** from separate copies of the reposi
 The project name keeps the SQLite volumes and networks separate. `JOURNAL_ORIGIN` is embedded in the frontend build for canonical URLs and Open Graph metadata; rebuild the frontend after changing it. Without a public origin, leave it unset. The production Compose file disables sample import by default, even if the development `.env` sets `SEED_SAMPLE_DATA=true`.
 
 Point DSM reverse-proxy rules for each HTTPS hostname to its respective `127.0.0.1` frontend port, and assign a valid certificate. Keep port 8000 and the backend container off the public network. If you only need LAN access without a DSM proxy, set `JOURNAL_BIND_ADDRESS` to the NAS's LAN address and open the chosen port from the LAN; leave public router forwarding disabled.
+
+## Install it as an app
+
+Commander Journal is a Progressive Web App. On a production build, Chrome and Edge offer **Install** in the address bar, Android offers **Add to Home screen** or **Install app**, and Safari on iOS offers **Add to Home Screen** in the share menu. The installed app opens in its own window with shortcuts to log a game, the game history, and decks. Its service worker caches the app shell (HTML, JavaScript, CSS, icons), so the app opens without a connection, but statistics and the game list always come from the API: offline, pages show their error state instead of stale data, and you can't log games. When a new version is deployed, the open app shows **New version available** with a **Reload** button.
+
+Browsers only allow installing and only run service workers on HTTPS origins (and `localhost`). The DSM reverse proxy with a valid certificate described above provides this. The plain-HTTP LAN option (`JOURNAL_BIND_ADDRESS` set to the NAS's LAN address) still works as a website, but it isn't installable and has no service worker or offline shell.
+
+The frontend container serves `index.html`, `sw.js`, `manifest.webmanifest` and the icons with `Cache-Control: no-cache`, so the next visit after a deploy finds the new version. Hashed files under `/assets/` are cached for a year. If the DSM reverse proxy is configured to add its own caching headers, keep these.
 
 Synology's **Stop** and **Start** actions keep project data. Treat **Clean** and **Delete** as destructive: Container Manager documents that these can remove project volumes and data. Keep each project's database volume when updating images.
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { Deck, Season } from '@commander-journal/shared'
-import { computed, onMounted, ref, watch } from 'vue'
-import { RouterLink, RouterView, useRoute } from 'vue-router'
+import { computed, onMounted, ref, useTemplateRef, watch } from 'vue'
+import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import {
     BookOpenIcon,
     ChartNoAxesCombinedIcon,
@@ -15,11 +15,14 @@ import {
 } from '@lucide/vue'
 import LogGameDialog from '@/components/LogGameDialog.vue'
 import PageMetadata from '@/components/PageMetadata.vue'
+import UpdateNotice from '@/components/UpdateNotice.vue'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { api } from '@/lib/api'
 
 const route = useRoute()
+const router = useRouter()
+const logGameDialog = useTemplateRef('logGameDialog')
 const decks = ref<Deck[]>([])
 const refreshKey = ref(0)
 const season = ref<Season | null>(null)
@@ -59,6 +62,19 @@ onMounted(() => {
     void loadSeason()
 })
 watch(() => route.path, loadSeason)
+
+// The installed app's "Log game" shortcut opens /?action=log-game.
+watch(
+    () => route.query.action,
+    (action) => {
+        if (action !== 'log-game') return
+        logGameDialog.value?.show()
+        const query = { ...route.query }
+        delete query.action
+        void router.replace({ query, hash: route.hash })
+    },
+    { immediate: true, flush: 'post' },
+)
 </script>
 
 <template>
@@ -147,7 +163,7 @@ watch(() => route.path, loadSeason)
                         pageTitle
                     }}</strong>
                 </div>
-                <LogGameDialog :decks="decks" @created="onGameCreated" />
+                <LogGameDialog ref="logGameDialog" :decks="decks" @created="onGameCreated" />
             </header>
 
             <RouterView v-slot="{ Component }">
@@ -159,6 +175,7 @@ watch(() => route.path, loadSeason)
                 />
             </RouterView>
             <LogGameDialog floating :decks="decks" @created="onGameCreated" />
+            <UpdateNotice />
         </div>
     </div>
 </template>
