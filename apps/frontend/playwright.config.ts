@@ -24,7 +24,17 @@ export default defineConfig({
     },
     projects: [
         { name: 'app', testIgnore: 'pwa.spec.ts', use: { baseURL: webUrl } },
-        { name: 'pwa', testMatch: 'pwa.spec.ts', use: { baseURL: previewUrl } },
+        {
+            name: 'pwa',
+            testMatch: 'pwa.spec.ts',
+            use: {
+                baseURL: previewUrl,
+                // In CI, use the full Chromium build ("new headless") instead of the default
+                // chromium-headless-shell, which has no installability checks: it reports no
+                // errors even for a page without a manifest.
+                channel: process.env.CI ? 'chromium' : 'chrome',
+            },
+        },
     ],
     webServer: [
         {

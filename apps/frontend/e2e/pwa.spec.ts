@@ -64,15 +64,27 @@ test('links a valid web app manifest with installable icons', async ({ page, req
 
 test('meets Chrome installability criteria', async ({ page, browserName }) => {
     test.skip(browserName !== 'chromium', 'Uses the Chrome DevTools Protocol')
-    await page.goto('/')
-    await waitForServiceWorker(page)
     const cdp = await page.context().newCDPSession(page)
     // The same check that decides whether Chrome offers "Install"; Lighthouse dropped its
     // PWA category, so this replaces its installability audit.
-    const { installabilityErrors } = await cdp.send('Page.getInstallabilityErrors')
-    // Playwright's browser contexts are incognito-like, where Chrome never offers to install.
-    // Every other criterion (manifest, icons, service worker, secure origin) has to pass.
-    expect(installabilityErrors.map(({ errorId }) => errorId)).toEqual(['in-incognito'])
+    async function installabilityErrors() {
+        const { installabilityErrors } = await cdp.send('Page.getInstallabilityErrors')
+        // Branded Chrome (local runs) reports "in-incognito" for Playwright's incognito-like
+        // contexts; Playwright's Chromium (CI) does not. It is about the browser profile, not
+        // the app, so ignore it. Every other criterion (manifest, icons, service worker,
+        // secure origin) has to pass.
+        return installabilityErrors
+            .map(({ errorId }) => errorId)
+            .filter((errorId) => errorId !== 'in-incognito')
+    }
+
+    // Control: the check must report failures in this browser, or an empty list proves nothing.
+    await page.goto('/api/health')
+    expect(await installabilityErrors()).toContain('no-manifest')
+
+    await page.goto('/')
+    await waitForServiceWorker(page)
+    expect(await installabilityErrors()).toEqual([])
     const { errors } = await cdp.send('Page.getAppManifest')
     expect(errors).toEqual([])
 })
