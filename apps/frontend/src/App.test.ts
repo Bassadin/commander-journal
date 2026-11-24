@@ -120,3 +120,14 @@ it('links Analytics to its section and the crown logo back to Overview', async (
     expect(wrapper.get('.sidebar').classes()).not.toContain('open')
     expect(wrapper.get('.brand svg').classes().join(' ')).toContain('crown')
 })
+
+it('opens the log game dialog from the installed app shortcut', async () => {
+    const { wrapper, router } = await render()
+    expect(document.body.textContent).not.toContain('Log a Commander game')
+    await router.push('/games?action=log-game&page=2')
+    await flushPromises()
+    expect(document.body.textContent).toContain('Log a Commander game')
+    expect(router.currentRoute.value.fullPath).toBe('/games?page=2')
+    wrapper.unmount()
+    document.body.replaceChildren()
+})

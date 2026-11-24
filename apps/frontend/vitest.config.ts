@@ -1,9 +1,11 @@
 import path from 'node:path'
 import vue from '@vitejs/plugin-vue'
+import { VitePWA } from 'vite-plugin-pwa'
 import { configDefaults, defineConfig } from 'vitest/config'
 
 export default defineConfig({
-    plugins: [vue()],
+    // VitePWA only provides virtual:pwa-register/vue here, which is a no-op outside builds.
+    plugins: [vue(), VitePWA({ injectRegister: false })],
     resolve: { alias: { '@': path.resolve(import.meta.dirname, './src') } },
     test: {
         environment: 'jsdom',

@@ -132,6 +132,7 @@ Tailwind's `shadow-sm` and `shadow-lg` are also used on the two CTA buttons.
 | `--z-topbar`  | 20    | Sticky top bar.                                               |
 | `--z-tooltip` | 25    | Chart tooltip.                                                |
 | `--z-sidebar` | 30    | Sidebar and mobile drawer. The floating + button uses `z-30`. |
+| `--z-notice`  | 35    | The "New version available" notice (`UpdateNotice.vue`).      |
 | `--z-popover` | 40    | Card-name suggestions.                                        |
 | `--z-menu`    | 60    | Deck combobox menu, which must sit above the dialog (`z-50`). |
 
@@ -171,6 +172,10 @@ Reuse these before adding a new pattern.
 **Forms.** Lay out fields with Tailwind grids (`grid gap-5`, `sm:grid-cols-2`) or `.form-grid`. Every field has a visible label. Errors appear under the field in `.form-error` and mark the control with `aria-invalid`. Field hints use `.field-hint`. Put the submit button last, aligned right (`DialogFooter`, `.editor-actions`).
 
 **Lists with selection.** Rows are full-width buttons (`.library-deck`, `.deck-combobox-option`) with `--muted` on hover, `--secondary` or `--accent` when selected, and `--shadow-indicator` for the current item.
+
+**Floating controls and safe areas.** `index.html` sets `viewport-fit=cover`, so the page reaches under notches, rounded corners and system bars, which matters most in the installed app. The app shell in `layout.css` pads the sidebar, top bar and main column with `env(safe-area-inset-*)`, and anything `position: fixed` must add the matching inset to its offset, as `.floating-log-game` (the + button) and `.update-notice` do. The insets are 0 in a normal browser tab.
+
+**Update notice.** `UpdateNotice.vue` appears at the bottom left when a new service worker is waiting: a popover-colored panel with `--shadow-menu`, a default `Button` labeled **Reload** and a ghost icon button to dismiss it. It has `role="status"`, so screen readers announce it without moving focus.
 
 **Color identity.** Always show deck colors with `ManaPips` and name them with the helpers in `lib/colors.ts`. Never use mana colors for anything else.
 

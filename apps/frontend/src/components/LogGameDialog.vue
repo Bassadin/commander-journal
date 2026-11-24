@@ -24,6 +24,12 @@ const props = defineProps<{ decks: Deck[]; game?: Game; floating?: boolean }>()
 const emit = defineEmits<{ created: [] }>()
 
 const open = ref(false)
+/** Opens the dialog, e.g. from the "Log game" app shortcut. */
+defineExpose({
+    show() {
+        open.value = true
+    },
+})
 const saving = ref(false)
 const error = ref<string | null>(null)
 const issues = ref<Record<string, string>>({})
@@ -176,7 +182,7 @@ async function submit() {
                 size="icon"
                 aria-label="New game"
                 title="New game"
-                class="fixed right-6 bottom-6 z-30 size-14 rounded-full bg-cta text-cta-foreground shadow-lg hover:bg-cta-hover"
+                class="floating-log-game fixed z-30 size-14 rounded-full bg-cta text-cta-foreground shadow-lg hover:bg-cta-hover"
             >
                 <PlusIcon class="size-6" />
             </Button>
