@@ -1,48 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
-import { expect, type APIRequestContext, type Page, test } from '@playwright/test'
-
-async function createDeck(request: APIRequestContext, prefix: string, colors = ['W']) {
-    const name = `${prefix} ${randomUUID().slice(0, 8)}`
-    const response = await request.post('/api/decks', {
-        data: {
-            name,
-            commander: `${prefix} commander`,
-            colors,
-            theme: null,
-            commanderBracket: null,
-            active: true,
-            decklistUrl: null,
-            notes: null,
-        },
-    })
-    expect(response.ok()).toBe(true)
-    return (await response.json()) as { id: string; name: string }
-}
-
-async function createGame(request: APIRequestContext, deckId: string, result: 'win' | 'loss') {
-    const response = await request.post('/api/games', {
-        data: {
-            playedAt: '2026-01-15',
-            playerCount: 4,
-            deckId,
-            result,
-            wentFirst: false,
-            commanderCasts: 1,
-            notes: null,
-        },
-    })
-    expect(response.ok()).toBe(true)
-}
-
-function stubCardNames(page: Page, names: string[]) {
-    return page.route('**/api/cards/names*', (route) => {
-        const query = new URL(route.request().url()).searchParams.get('q')!.toLowerCase()
-        return route.fulfill({
-            json: names.filter((name) => name.toLowerCase().includes(query)),
-        })
-    })
-}
+import { expect, test } from '@playwright/test'
+import { createDeck, createGame, stubCardNames } from './support.ts'
 
 test('logs a game with the deck picker, then edits and deletes it', async ({ page, request }) => {
     const first = await createDeck(request, 'Alpha')
@@ -126,7 +85,8 @@ test('creates a partner deck with EDHREC links and archives it', async ({ page }
     await page.getByLabel('Partner commanders').check()
     await page.locator('#partner-commander').fill('thrasios')
     await page.getByRole('option', { name: 'Thrasios, Triton Hero' }).click()
-    await page.getByRole('button', { name: /Black/ }).click()
+    // Scoped to the picker: library entries also mention colors, e.g. Black in their mana pips.
+    await page.locator('.color-picker').getByRole('button', { name: /Black/ }).click()
     await page.getByRole('button', { name: 'Save deck' }).click()
 
     await expect(page.getByText('Saved.')).toBeVisible()
