@@ -22,8 +22,7 @@ async function expectWithinPhoneWidth(locator: Locator) {
     expect(box!.x + box!.width).toBeLessThanOrEqual(phone.width)
 }
 
-// The menu toggle has no accessible name (see the fixme below), so it is found by class.
-const menuButton = (page: Page) => page.locator('.mobile-menu')
+const menuButton = (page: Page) => page.getByRole('button', { name: 'Navigation menu' })
 
 const pages = [
     { path: '/', heading: 'Your game overview' },
@@ -114,8 +113,17 @@ test('creates a deck and opens the CSV import at phone width', async ({ page }) 
     await expect(dialog.getByRole('button', { name: 'Import CSV' })).toBeDisabled()
 })
 
-test.fixme('names the phone menu button for assistive technology', async ({ page }) => {
-    // Bug: the icon-only menu toggle in App.vue has no aria-label, so screen readers announce an unnamed button.
+test('names the phone menu button and reports whether the menu is open', async ({ page }) => {
     await page.goto('/')
-    await expect(menuButton(page)).toHaveAccessibleName(/\S/)
+    const button = menuButton(page)
+    await expect(button).toHaveAccessibleName('Navigation menu')
+    await expect(button).toHaveAttribute('aria-controls', 'app-sidebar')
+    await expect(button).toHaveAttribute('aria-expanded', 'false')
+    await button.click()
+    await expect(button).toHaveAttribute('aria-expanded', 'true')
+    await page
+        .getByRole('navigation', { name: 'Main navigation' })
+        .getByRole('link', { name: 'Game history' })
+        .click()
+    await expect(button).toHaveAttribute('aria-expanded', 'false')
 })
