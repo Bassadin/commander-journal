@@ -78,6 +78,28 @@ Deno.test('games require an existing deck owned by the caller', () => {
     equal(listGames('bob').length, 0)
 })
 
+Deno.test("the database rejects games that reference another owner's deck", () => {
+    resetDatabase()
+    const deck = createDeck('alice', deckInput)
+    const insertGame = sqlite.prepare(
+        'INSERT INTO games (id, owner_id, played_at, player_count, deck_id, result) VALUES (?, ?, ?, ?, ?, ?)',
+    )
+    throws(
+        () => insertGame.run('cross-owner', 'bob', '2026-08-05', 4, deck.id, 'win'),
+        /FOREIGN KEY constraint failed/,
+    )
+    insertGame.run('same-owner', 'alice', '2026-08-05', 4, deck.id, 'win')
+    throws(
+        () => sqlite.prepare("UPDATE games SET owner_id = 'bob' WHERE id = 'same-owner'").run(),
+        /FOREIGN KEY constraint failed/,
+    )
+    throws(
+        () => sqlite.prepare('DELETE FROM decks WHERE id = ?').run(deck.id),
+        /FOREIGN KEY constraint failed/,
+    )
+    deepStrictEqual(sqlite.prepare('PRAGMA foreign_key_check').all(), [])
+})
+
 Deno.test('dashboard computes empty totals and includes unplayed active decks', () => {
     resetDatabase()
     const empty = getDashboard('alice', now)
@@ -144,11 +166,16 @@ Deno.test('dashboard rounds statistics, keeps archived history and isolates owne
     )
     equal(dashboard.recentGames[0].deck.id, archived.id)
     equal(getDashboard('bob').totals.games, 1)
-    // Defend analytics against legacy or externally imported inconsistent owner IDs.
-    sqlite.prepare(
-        'INSERT INTO games (id, owner_id, played_at, player_count, deck_id, result) VALUES (?, ?, ?, ?, ?, ?)',
+    // Inconsistent owner IDs from legacy or external writes can no longer reach the
+    // analytics: the composite games -> decks foreign key rejects them.
+    throws(
+        () =>
+            sqlite.prepare(
+                'INSERT INTO games (id, owner_id, played_at, player_count, deck_id, result) VALUES (?, ?, ?, ?, ?, ?)',
+            )
+                .run('legacy-mismatch', 'bob', '2026-08-03', 4, active.id, 'win'),
+        /FOREIGN KEY constraint failed/,
     )
-        .run('legacy-mismatch', 'bob', '2026-08-03', 4, active.id, 'win')
     equal(getDashboard('alice').byDeck[0].games, 2)
     equal(listGames('bob').length, 1)
 })
