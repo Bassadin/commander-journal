@@ -176,19 +176,19 @@ async function submit() {
                 size="icon"
                 aria-label="New game"
                 title="New game"
-                class="fixed right-6 bottom-6 z-30 size-14 rounded-full bg-emerald-300 text-emerald-950 shadow-lg hover:bg-emerald-200"
+                class="fixed right-6 bottom-6 z-30 size-14 rounded-full bg-cta text-cta-foreground shadow-lg hover:bg-cta-hover"
             >
                 <PlusIcon class="size-6" />
             </Button>
             <Button
                 v-else
-                class="gap-2 rounded-xl bg-emerald-300 text-emerald-950 shadow-sm hover:bg-emerald-200"
+                class="gap-2 rounded-xl bg-cta text-cta-foreground shadow-sm hover:bg-cta-hover"
             >
                 <PlusIcon :size="16" />
                 {{ game ? 'Edit' : 'Log game' }}
             </Button>
         </DialogTrigger>
-        <DialogContent class="game-dialog bg-white sm:max-w-xl">
+        <DialogContent class="game-dialog sm:max-w-xl">
             <form class="grid gap-5" @submit.prevent="submit">
                 <DialogHeader>
                     <DialogTitle>{{
@@ -202,17 +202,17 @@ async function submit() {
                 <div class="grid gap-4 sm:grid-cols-2">
                     <FormInput
                         id="played-at"
+                        v-model="form.playedAt"
                         label="Date"
                         :error="issues.playedAt"
-                        v-model="form.playedAt"
                         type="date"
                         required
                     />
                     <FormInput
                         id="player-count"
+                        v-model="form.playerCount"
                         label="Players"
                         :error="issues.playerCount"
-                        v-model="form.playerCount"
                         type="number"
                         min="2"
                         max="8"
@@ -220,10 +220,10 @@ async function submit() {
                     />
                     <FormField
                         id="deck-search"
+                        v-slot="{ attrs }"
                         label="Deck"
                         class="sm:col-span-2"
                         :error="issues.deckId"
-                        v-slot="{ attrs }"
                     >
                         <div class="deck-combobox" @focusout="blurDeckSearch">
                             <SearchIcon class="deck-combobox-search" :size="15" />
@@ -305,9 +305,9 @@ async function submit() {
                     </fieldset>
                     <FormInput
                         id="casts"
+                        v-model="form.commanderCasts"
                         label="Commander casts"
                         :error="issues.commanderCasts"
-                        v-model="form.commanderCasts"
                         type="number"
                         min="0"
                     />
@@ -320,10 +320,10 @@ async function submit() {
                     </label>
                     <FormField
                         id="notes"
+                        v-slot="{ attrs }"
                         label="Notes"
                         class="sm:col-span-2"
                         :error="issues.notes"
-                        v-slot="{ attrs }"
                     >
                         <Textarea
                             id="notes"

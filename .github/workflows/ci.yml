@@ -22,7 +22,9 @@ jobs:
             - uses: actions/checkout@v7
             - uses: ./.github/actions/setup
             - run: pnpm format:check
-            - run: pnpm lint
+            - run: pnpm lint:deno
+            - run: pnpm lint:frontend
+            - run: pnpm lint:styles
 
     build:
         name: Type checks and production build

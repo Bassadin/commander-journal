@@ -92,7 +92,7 @@ Playwright tests in [`apps/frontend/e2e`](apps/frontend/e2e) drive the real fron
 - Backend: `apps/backend/coverage/html/index.html` and `apps/backend/coverage/lcov.info`
 - Frontend: `apps/frontend/coverage/index.html` and `apps/frontend/coverage/lcov.info`
 
-[GitHub Actions](.github/workflows/ci.yml) runs on pull requests, pushes to `main`, and manual dispatch. Separate jobs check formatting/lint, types/build, backend coverage, frontend coverage, browser end-to-end tests, dependency vulnerabilities, and Docker Compose startup with the frontend API proxy. Coverage reports and the frontend build are retained as artifacts for seven days.
+[GitHub Actions](.github/workflows/ci.yml) runs on pull requests, pushes to `main`, and manual dispatch. Separate jobs check formatting/lint (including the design system rules), types/build, backend coverage, frontend coverage, browser end-to-end tests, dependency vulnerabilities, and Docker Compose startup with the frontend API proxy. Coverage reports and the frontend build are retained as artifacts for seven days.
 
 ## Database maintenance
 
@@ -173,6 +173,10 @@ The deck editor includes card-name autocomplete and a Partner commanders toggle.
 Suggestions use [Scryfall's card-name catalog](https://scryfall.com/docs/api/catalogs/card-names), with double-faced cards represented by their front face. They cover card names, not a curated list of legal commanders, and do not enforce commander/pairing legality. Manual names remain possible when the catalog is unavailable. EDHREC links use resolved full card names; unambiguous imported abbreviations resolve automatically, while names such as “Chainer” need a specific card selection.
 
 `GET /api/cards/names?q=...` returns up to 20 case-insensitive matches, with prefix matches first. Queries must have 2–100 characters. The backend downloads the catalog once, shares concurrent initial requests, and searches it locally. It caches `scryfall-card-names.json` beside the configured SQLite database, including in the persistent Docker data volume. Refresh happens on the first search after 24 hours. If refresh fails, an existing snapshot still serves suggestions; without one, the endpoint returns 503. Retry cooldowns honor `Retry-After` and wait at least 30 seconds. Tests use mocked fetches and temporary cache files, never the user's journal or live Scryfall requests.
+
+## Frontend design system
+
+The frontend's colors, fonts, shadows and layering are design tokens in [`apps/frontend/src/styles/tokens.css`](apps/frontend/src/styles/tokens.css). The [design system guide](docs/design-system.md) explains the tokens, when to use each shadcn-vue primitive, the page and form patterns, and do's and don'ts. Stylelint and ESLint enforce it in `pnpm lint`: raw colors, Tailwind palette colors, arbitrary Tailwind values and hand-written shadows or z-indexes fail outside the token file.
 
 ## Frontend branding and metadata
 

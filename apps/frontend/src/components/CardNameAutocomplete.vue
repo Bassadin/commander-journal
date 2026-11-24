@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input'
 import { api } from '@/lib/api'
 import { resolveCardName } from '@/lib/commanders'
 
-const props = defineProps<{ id: string; label: string; error?: string }>()
+defineProps<{ id: string; label: string; error?: string }>()
 const model = defineModel<string>({ required: true })
 const emit = defineEmits<{ resolved: [name: string | null] }>()
 const open = ref(false),
@@ -164,13 +164,13 @@ onBeforeUnmount(() => {
     top: calc(100% + 4px);
     left: 0;
     right: 0;
-    z-index: 40;
+    z-index: var(--z-popover);
     max-height: 240px;
     overflow-y: auto;
     border: 1px solid var(--border);
     border-radius: 8px;
     background: var(--popover);
-    box-shadow: 0 8px 24px #0002;
+    box-shadow: var(--shadow-popover);
     padding: 4px;
 }
 .card-options button {

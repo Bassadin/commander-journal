@@ -1,0 +1,168 @@
+/*
+ * Design tokens: the single source of truth for color, typography, elevation,
+ * layering and layout sizes. Every other stylesheet and every <style> block
+ * references these through var(--token) or the Tailwind utilities mapped in
+ * @theme below. Stylelint only allows raw color values in this file.
+ *
+ * See docs/design-system.md for when to use which token.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+/* Exposes color tokens as Tailwind utilities, e.g. bg-primary, text-win-foreground. */
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-link: var(--link);
+    --color-success: var(--success);
+    --color-highlight: var(--highlight);
+    --color-highlight-foreground: var(--highlight-foreground);
+    --color-cta: var(--cta);
+    --color-cta-foreground: var(--cta-foreground);
+    --color-cta-hover: var(--cta-hover);
+    --color-win-foreground: var(--win-foreground);
+    --color-win-surface: var(--win-surface);
+    --color-loss-foreground: var(--loss-foreground);
+    --color-loss-surface: var(--loss-surface);
+    --color-chart-games: var(--chart-games);
+    --color-chart-wins: var(--chart-wins);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+}
+
+:root {
+    /* Surfaces and text (shadcn-vue semantic palette, green-tinted neutral) */
+    --background: oklch(0.975 0.008 145);
+    --foreground: oklch(0.19 0.025 151);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.19 0.025 151);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.19 0.025 151);
+    --primary: oklch(0.31 0.065 155);
+    --primary-foreground: oklch(0.98 0.01 145);
+    --secondary: oklch(0.94 0.018 148);
+    --secondary-foreground: oklch(0.27 0.045 153);
+    --muted: oklch(0.95 0.012 145);
+    --muted-foreground: oklch(0.52 0.025 150);
+    --accent: oklch(0.91 0.045 151);
+    --accent-foreground: oklch(0.26 0.06 153);
+    --destructive: oklch(0.59 0.2 25);
+    --border: oklch(0.89 0.018 148);
+    --input: oklch(0.87 0.02 148);
+    --ring: oklch(0.59 0.13 154);
+
+    /* Brand accents */
+    --link: oklch(0.42 0.1 153);
+    --eyebrow-foreground: oklch(0.48 0.11 151);
+    --metric-icon-foreground: oklch(0.41 0.085 153);
+    --highlight: oklch(0.94 0.07 103);
+    --highlight-foreground: oklch(0.48 0.115 100);
+
+    /* Call to action: the "Log game" and floating "New game" buttons */
+    --cta: oklch(0.845 0.143 164.978);
+    --cta-foreground: oklch(0.262 0.051 172.552);
+    --cta-hover: oklch(0.905 0.093 164.15);
+
+    /* Status and game results */
+    --success: oklch(0.43 0.11 151);
+    --win-foreground: oklch(0.39 0.11 151);
+    --win-surface: oklch(0.92 0.07 149);
+    --win-selected: oklch(0.88 0.1 149);
+    --win-selected-foreground: oklch(0.27 0.09 151);
+    --loss-foreground: oklch(0.46 0.07 30);
+    --loss-surface: oklch(0.95 0.035 35);
+    --loss-emphasis: oklch(0.48 0.16 26);
+    --loss-selected: oklch(0.9 0.08 28);
+    --loss-selected-foreground: oklch(0.37 0.15 26);
+
+    /* Charts */
+    --chart-games: var(--primary);
+    --chart-wins: oklch(0.79 0.15 112);
+
+    /* Sidebar (always dark, independent of the page theme) */
+    --sidebar: oklch(0.215 0.038 153);
+    --sidebar-foreground: oklch(0.92 0.018 150);
+    --sidebar-muted-foreground: oklch(0.77 0.025 151);
+    --sidebar-heading: white;
+    --sidebar-accent: oklch(0.29 0.05 153);
+    --sidebar-accent-foreground: var(--sidebar-heading);
+    --sidebar-border: oklch(0.34 0.045 153);
+    --sidebar-card: oklch(0.25 0.045 153);
+    --sidebar-card-foreground: oklch(0.72 0.025 150);
+    --sidebar-track: oklch(0.32 0.04 153);
+    --sidebar-highlight: oklch(0.78 0.16 140);
+    --brand-mark: oklch(0.9 0.16 136);
+    --brand-mark-surface: oklch(0.28 0.064 153);
+    --brand-mark-border: oklch(0.43 0.08 153);
+
+    /* Deck avatars (monogram tiles) */
+    --deck-avatar-foreground: white;
+    --deck-avatar-surface: linear-gradient(145deg, oklch(0.38 0.08 157), oklch(0.23 0.04 151));
+
+    /* Mana symbols, matching the printed Magic: The Gathering colors */
+    --mana-pip-border: oklch(0.25 0.02 150 / 0.2);
+    --mana-w: #f5ebc9;
+    --mana-w-foreground: #4c4528;
+    --mana-u: #9bd3ee;
+    --mana-u-foreground: #143952;
+    --mana-b: #343238;
+    --mana-b-foreground: #eee;
+    --mana-r: #e99875;
+    --mana-r-foreground: #5a231b;
+    --mana-g: #8bc5a0;
+    --mana-g-foreground: #163f2d;
+    --mana-c: #d6d3cf;
+
+    /* Typography */
+    --font-body: Inter, ui-sans-serif, system-ui, sans-serif;
+    --font-display: Georgia, serif;
+
+    /* Elevation. Use these instead of writing box-shadow values by hand. */
+    --shadow-card: 0 1px 1px oklch(0.28 0.02 150 / 0.03);
+    --shadow-segment: 0 1px 3px oklch(0.2 0.02 150 / 0.1);
+    --shadow-tooltip: 0 4px 16px #0002;
+    --shadow-popover: 0 8px 24px #0002;
+    --shadow-menu: 0 14px 32px oklch(0.16 0.03 151 / 0.18);
+    --shadow-dialog: 0 24px 64px oklch(0.16 0.03 151 / 0.24), 0 4px 14px oklch(0.16 0.03 151 / 0.1);
+    --shadow-drawer: 20px 0 50px oklch(0.1 0.02 150 / 0.2);
+    --shadow-win-selected: 0 1px 4px oklch(0.35 0.08 151 / 0.18);
+    --shadow-loss-selected: 0 1px 4px oklch(0.42 0.12 26 / 0.18);
+    --shadow-brand-mark: inset 0 0 0 1px var(--brand-mark-border);
+    --shadow-focus: 0 0 0 3px color-mix(in oklab, var(--ring), transparent 80%);
+    --shadow-selected: 0 0 0 2px color-mix(in oklab, var(--ring), transparent 80%);
+    /* Left-edge marker for the selected item in a list or navigation */
+    --shadow-indicator: inset 3px 0 var(--ring);
+    --shadow-indicator-sidebar: inset 3px 0 var(--sidebar-highlight);
+
+    /* Stacking order */
+    --z-raised: 1;
+    --z-topbar: 20;
+    --z-tooltip: 25;
+    --z-sidebar: 30;
+    --z-popover: 40;
+    --z-menu: 60;
+
+    /* Layout */
+    --sidebar-width: 236px;
+    --topbar-height: 66px;
+    --content-width: 1220px;
+}

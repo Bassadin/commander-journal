@@ -232,32 +232,32 @@ async function imported() {
                         <div class="form-grid">
                             <FormInput
                                 id="deck-name"
+                                v-model="form.name"
                                 label="Deck name"
                                 :error="issues.name"
-                                v-model="form.name"
                                 placeholder="e.g. Windgrace"
                                 required
                             />
                             <CommanderSelection
                                 :key="selectedId ?? 'new-deck'"
-                                :error="issues.commander"
                                 v-model="form.commander"
+                                :error="issues.commander"
                             />
                         </div>
 
                         <FormInput
                             id="deck-theme"
+                            v-model="form.theme"
                             label="Theme / archetype"
                             :error="issues.theme"
-                            v-model="form.theme"
                             placeholder="e.g. Lands matter"
                         />
 
                         <FormField
                             id="commander-bracket"
+                            v-slot="{ attrs }"
                             label="Commander bracket"
                             :error="issues.commanderBracket"
-                            v-slot="{ attrs }"
                         >
                             <select
                                 v-bind="attrs"
@@ -301,9 +301,9 @@ async function imported() {
 
                         <FormInput
                             id="decklist-url"
+                            v-model="form.decklistUrl"
                             label="Decklist URL"
                             :error="issues.decklistUrl"
-                            v-model="form.decklistUrl"
                             type="url"
                             placeholder="https://moxfield.com/decks/…"
                         >
@@ -313,9 +313,9 @@ async function imported() {
                         </FormInput>
                         <FormField
                             id="deck-notes"
+                            v-slot="{ attrs }"
                             label="Notes"
                             :error="issues.notes"
-                            v-slot="{ attrs }"
                         >
                             <Textarea
                                 v-bind="attrs"
