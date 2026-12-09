@@ -14,6 +14,17 @@ docker compose -f compose.production.yml -p commander-journal-smoke up --build -
 
 Open <http://localhost:18080>. Because `localhost` counts as a secure origin, the smoke test can also be installed from Chrome to check the [app install](#install-it-as-an-app). Check <http://localhost:18080/api/health> and refresh `/games` directly to verify both the API proxy and SPA routing. Stop the test with `docker compose -f compose.production.yml -p commander-journal-smoke down`. The named volume persists until deliberately removed.
 
+## Prebuilt images
+
+Small NAS models are slow at the Vite and `vue-tsc` build, so CI builds the production images instead. Pushing a version tag runs the [Images workflow](../.github/workflows/images.yml):
+
+```fish
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+It publishes `ghcr.io/bassadin/commander-journal-frontend:0.1.0` and `ghcr.io/bassadin/commander-journal-backend:0.1.0` for `linux/amd64`. Both packages are public, so the NAS can pull them without logging in. To use them, replace each service's `build:` section in a copy of `compose.production.yml` with the matching `image:` and pin the version; never use `latest`. Running the workflow by hand from the Actions tab publishes images tagged with the short commit SHA instead, for testing a branch.
+
 ## Create staging and production
 
 In Container Manager, create two **Projects** from separate copies of the repository and `compose.production.yml`, with distinct project names such as `commander-journal-staging` and `commander-journal-production`. Give each project its own `.env` file. For example:
