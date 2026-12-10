@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from 'vitest'
-import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
+import { enableAutoUnmount, flushPromises, config, mount, RouterLinkStub } from '@vue/test-utils'
 import type { DeckPerformance } from '@commander-journal/shared'
 import CsvTransfer from './CsvTransfer.vue'
 import DeleteGameDialog from './DeleteGameDialog.vue'
@@ -17,6 +17,7 @@ vi.mock('@/lib/api', async (importOriginal) => {
     }
 })
 afterEach(() => document.body.replaceChildren())
+config.global.stubs = { ...config.global.stubs, RouterLink: RouterLinkStub }
 enableAutoUnmount(afterEach)
 
 it('paginates and disables navigation at both ends or while loading', async () => {

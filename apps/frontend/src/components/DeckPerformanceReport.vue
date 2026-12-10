@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { DeckPerformance } from '@commander-journal/shared'
 import { computed, ref } from 'vue'
+import { RouterLink } from 'vue-router'
 import ManaPips from '@/components/ManaPips.vue'
 import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -62,15 +63,31 @@ const visible = computed(() =>
                 <div class="deck-avatar">{{ deck.name.slice(0, 1) }}</div>
                 <div class="deck-info">
                     <div>
-                        <strong>{{ deck.name }}</strong><ManaPips :colors="deck.colors" /><Badge
+                        <strong
+                            ><RouterLink
+                                :to="{ path: '/decks', query: { deck: deck.id } }"
+                                class="entity-link"
+                                >{{ deck.name }}</RouterLink
+                            ></strong
+                        ><ManaPips :colors="deck.colors" /><Badge
                             v-if="!deck.active"
                             variant="outline"
                             >Archived</Badge
                         >
                     </div>
                     <span
-                        >{{ colorName(deck.colors) }} · {{ deck.wins }} wins ·
-                        {{ deck.games }} games</span
+                        >{{ colorName(deck.colors) }} ·
+                        <RouterLink
+                            :to="{ path: '/games', query: { deck: deck.id, result: 'win' } }"
+                            class="entity-link"
+                            >{{ deck.wins }} wins</RouterLink
+                        >
+                        ·
+                        <RouterLink
+                            :to="{ path: '/games', query: { deck: deck.id } }"
+                            class="entity-link"
+                            >{{ deck.games }} games</RouterLink
+                        ></span
                     ><Progress :model-value="deck.winRate" />
                 </div>
                 <strong class="deck-rate">{{ deck.winRate }}%</strong>

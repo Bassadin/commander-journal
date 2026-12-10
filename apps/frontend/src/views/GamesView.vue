@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Deck, Game, GameResult } from '@commander-journal/shared'
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, inject, onMounted, ref, watch } from 'vue'
+import { routerKey } from 'vue-router'
 import { RefreshCwIcon, SlidersHorizontalIcon, UsersIcon } from '@lucide/vue'
 import GameDeckCell from '@/components/GameDeckCell.vue'
 import GameResultBadge from '@/components/GameResultBadge.vue'
@@ -14,7 +15,13 @@ import PaginationControls from '@/components/PaginationControls.vue'
 import DateRangePresets from '@/components/DateRangePresets.vue'
 import CsvTransfer from '@/components/CsvTransfer.vue'
 
-const props = defineProps<{ refreshKey?: number }>()
+const props = defineProps<{
+    refreshKey?: number
+    deckId?: string
+    result?: string
+    from?: string
+    to?: string
+}>()
 const emit = defineEmits<{ gamesChanged: [] }>()
 const total = ref(0),
     offset = ref(0)
@@ -23,12 +30,18 @@ const games = ref<Game[]>([])
 const decks = ref<Deck[]>([])
 const loading = ref(true)
 const error = ref<string | null>(null)
-const filters = ref<{ deckId: string; result: '' | GameResult; from: string; to: string }>({
-    deckId: '',
-    result: '',
-    from: '',
-    to: '',
-})
+type HistoryFilters = { deckId: string; result: '' | GameResult; from: string; to: string }
+// Filters live in the URL (?deck=&result=&from=&to=) so other pages can link to a filtered history.
+function filtersFromProps(): HistoryFilters {
+    return {
+        deckId: props.deckId ?? '',
+        result: props.result === 'win' || props.result === 'loss' ? props.result : '',
+        from: props.from ?? '',
+        to: props.to ?? '',
+    }
+}
+const filters = ref<HistoryFilters>(filtersFromProps())
+const router = inject(routerKey, null)
 const activeFilters = computed(() => Object.values(filters.value).filter(Boolean).length)
 let latestRequest = 0
 
@@ -75,11 +88,24 @@ onMounted(async () => {
 })
 watch(
     filters,
-    () => {
+    ({ deckId, result, from, to }) => {
         offset.value = 0
         void load()
+        if (!router) return
+        const current = router.currentRoute.value
+        const query = { ...current.query, deck: deckId, result, from, to }
+        for (const key of ['deck', 'result', 'from', 'to'] as const)
+            if (!query[key]) delete query[key]
+        void router.replace({ query, hash: current.hash })
     },
     { deep: true },
+)
+watch(
+    () => [props.deckId, props.result, props.from, props.to],
+    () => {
+        const next = filtersFromProps()
+        if (JSON.stringify(next) !== JSON.stringify(filters.value)) filters.value = next
+    },
 )
 watch(() => props.refreshKey, load)
 async function changed() {

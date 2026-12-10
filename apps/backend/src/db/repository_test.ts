@@ -109,6 +109,7 @@ Deno.test('dashboard computes empty totals and includes unplayed active decks', 
         winRate: 0,
         averagePlayerCount: 0,
         favoriteDeck: null,
+        favoriteDeckId: null,
         favoriteDeckGames: 0,
     })
     equal(empty.byMonth.length, 7)
@@ -145,6 +146,7 @@ Deno.test('dashboard rounds statistics, keeps archived history and isolates owne
         winRate: 33.3,
         averagePlayerCount: 4,
         favoriteDeck: 'Windgrace',
+        favoriteDeckId: active.id,
         favoriteDeckGames: 2,
     })
     equal(dashboard.byDeck.length, 2)
@@ -207,6 +209,7 @@ Deno.test('favorite deck name and count stay aligned for ties, archived decks an
     createGame('bob', gameInput(otherOwner.id))
     const tied = getDashboard('alice', now).totals
     equal(tied.favoriteDeck, 'Archived')
+    equal(tied.favoriteDeckId, archived.id)
     equal(tied.favoriteDeckGames, 1)
     createGame('alice', gameInput(archived.id, { playedAt: '2020-01-01' }))
     const lifetime = getDashboard('alice', now).totals

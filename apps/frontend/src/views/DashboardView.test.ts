@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
+import { enableAutoUnmount, flushPromises, mount, RouterLinkStub } from '@vue/test-utils'
 import DashboardView from './DashboardView.vue'
 import { api } from '@/lib/api'
 import { dashboard, game } from '../test-fixtures'
@@ -13,7 +13,7 @@ vi.mock('@/lib/api', async (importOriginal) => {
 })
 enableAutoUnmount(afterEach)
 beforeEach(() => vi.mocked(api.dashboard).mockResolvedValue(dashboard))
-const options = { global: { stubs: { RouterLink: { template: '<a><slot /></a>' } } } }
+const options = { global: { stubs: { RouterLink: RouterLinkStub } } }
 
 it('renders totals, deck performance, monthly activity and recent games', async () => {
     const wrapper = mount(DashboardView, options)
@@ -50,6 +50,7 @@ it('handles an empty journal and fallback errors', async () => {
             winRate: 0,
             averagePlayerCount: 0,
             favoriteDeck: null,
+            favoriteDeckId: null,
             favoriteDeckGames: 0,
         },
         byDeck: [],
@@ -98,4 +99,19 @@ it('renders losing games and unknown commander casts', async () => {
     const wrapper = mount(DashboardView, options)
     await flushPromises()
     expect(wrapper.find('#recent tbody').text()).toContain('loss')
+})
+
+it('links summary tiles to filtered history and the most played deck', async () => {
+    const wrapper = mount(DashboardView, options)
+    await flushPromises()
+    const targets = wrapper
+        .findAllComponents(RouterLinkStub)
+        .filter((link) => link.classes('metric-link'))
+        .map((link) => link.props('to'))
+    expect(targets).toEqual([
+        '/games',
+        { path: '/games', query: { result: 'win' } },
+        { path: '/decks', query: { deck: dashboard.totals.favoriteDeckId } },
+        { path: '/', hash: '#analytics' },
+    ])
 })

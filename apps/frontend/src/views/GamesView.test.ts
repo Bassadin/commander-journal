@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
+import { enableAutoUnmount, flushPromises, config, mount, RouterLinkStub } from '@vue/test-utils'
 import GamesView from './GamesView.vue'
 import { api } from '@/lib/api'
 import { deck, game } from '../test-fixtures'
@@ -48,6 +48,7 @@ it('navigates pages, resets the offset on filtering and recovers after deleting 
         expect.objectContaining({ offset: 0, result: 'win' }),
     )
 })
+config.global.stubs = { ...config.global.stubs, RouterLink: RouterLinkStub }
 enableAutoUnmount(afterEach)
 beforeEach(() => {
     vi.mocked(api.decks).mockResolvedValue([deck])
@@ -201,4 +202,19 @@ it('renders losses, unknown casts, blank notes and multiple games', async () => 
     expect(wrapper.text()).toContain('2 games')
     expect(wrapper.findAll('tbody tr')[1]?.text()).toContain('No')
     expect(wrapper.findAll('tbody tr')[1]?.text()).toContain('—')
+})
+
+it('starts from filters given in the link and follows link changes', async () => {
+    const wrapper = mount(GamesView, { props: { deckId: deck.id, result: 'win' } })
+    await flushPromises()
+    expect(api.gamePage).toHaveBeenCalledTimes(1)
+    expect(api.gamePage).toHaveBeenLastCalledWith(
+        expect.objectContaining({ deckId: deck.id, result: 'win', offset: 0 }),
+    )
+    expect((wrapper.get('#history-deck').element as HTMLSelectElement).value).toBe(deck.id)
+    await wrapper.setProps({ deckId: undefined, result: 'nonsense' })
+    await flushPromises()
+    expect(api.gamePage).toHaveBeenLastCalledWith(
+        expect.objectContaining({ deckId: '', result: undefined }),
+    )
 })

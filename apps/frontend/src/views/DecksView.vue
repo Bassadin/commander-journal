@@ -1,7 +1,15 @@
 <script setup lang="ts">
 import type { CommanderBracket, Deck, SaveDeckInput } from '@commander-journal/shared'
-import { computed, onMounted, ref } from 'vue'
-import { ArchiveIcon, ExternalLinkIcon, PlusIcon, RefreshCwIcon, SaveIcon } from '@lucide/vue'
+import { computed, inject, onMounted, ref, watch } from 'vue'
+import { RouterLink, routerKey } from 'vue-router'
+import {
+    ArchiveIcon,
+    ExternalLinkIcon,
+    HistoryIcon,
+    PlusIcon,
+    RefreshCwIcon,
+    SaveIcon,
+} from '@lucide/vue'
 import ManaPips from '@/components/ManaPips.vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -16,7 +24,9 @@ import CommanderSelection from '@/components/CommanderSelection.vue'
 import ColorIdentityFilter from '@/components/ColorIdentityFilter.vue'
 import { colorOptions, colorName, compareColors, matchesColor } from '@/lib/colors'
 
-defineProps<{ refreshKey?: number }>()
+// deckId comes from ?deck= so other pages can link straight to a deck.
+const props = defineProps<{ refreshKey?: number; deckId?: string }>()
+const router = inject(routerKey, null)
 const emit = defineEmits<{ decksChanged: [] }>()
 
 const bracketOptions: { value: CommanderBracket; label: string }[] = [
@@ -71,7 +81,9 @@ async function load() {
     error.value = null
     try {
         decks.value = await api.decks(true)
-        if (!selectedId.value && decks.value[0]) selectDeck(decks.value[0])
+        const linked = decks.value.find((deck) => deck.id === props.deckId)
+        if (linked && !selectedId.value) selectDeck(linked)
+        else if (!selectedId.value && decks.value[0]) selectDeck(decks.value[0])
     } catch (caught) {
         error.value = errorMessage(caught, 'Could not load decks.')
     } finally {
@@ -131,6 +143,21 @@ async function save() {
 }
 
 onMounted(load)
+watch(
+    () => props.deckId,
+    (id) => {
+        const linked = decks.value.find((deck) => deck.id === id)
+        if (linked && linked.id !== selectedId.value) selectDeck(linked)
+    },
+)
+// Keep the URL on the open deck, so it can be bookmarked and the back button returns to it.
+watch(selectedId, (id) => {
+    if (!router || (id ?? undefined) === props.deckId) return
+    const current = router.currentRoute.value
+    const query = { ...current.query, deck: id ?? undefined }
+    if (!id) delete query.deck
+    void router.replace({ query })
+})
 async function imported() {
     await load()
     emit('decksChanged')
@@ -218,15 +245,23 @@ async function imported() {
                             <p class="eyebrow">{{ selectedDeck ? 'Edit deck' : 'New deck' }}</p>
                             <CardTitle>{{ selectedDeck?.name ?? 'Untitled deck' }}</CardTitle>
                         </div>
-                        <a
-                            v-if="selectedDeck?.decklistUrl"
-                            :href="selectedDeck.decklistUrl"
-                            target="_blank"
-                            rel="noreferrer"
-                            class="decklist-link"
-                        >
-                            Open decklist <ExternalLinkIcon :size="13" />
-                        </a>
+                        <div v-if="selectedDeck" class="deck-links">
+                            <RouterLink
+                                :to="{ path: '/games', query: { deck: selectedDeck.id } }"
+                                class="decklist-link deck-games-link"
+                            >
+                                View games <HistoryIcon :size="13" />
+                            </RouterLink>
+                            <a
+                                v-if="selectedDeck.decklistUrl"
+                                :href="selectedDeck.decklistUrl"
+                                target="_blank"
+                                rel="noreferrer"
+                                class="decklist-link decklist-url"
+                            >
+                                Open decklist <ExternalLinkIcon :size="13" />
+                            </a>
+                        </div>
                     </CardHeader>
                     <CardContent class="deck-form">
                         <div class="form-grid">

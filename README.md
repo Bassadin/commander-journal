@@ -209,6 +209,7 @@ The application tracks games and the deck metadata needed to understand those ga
 - fast game entry using the seven fields from the existing game sheet
 - totals, win rate, monthly activity, deck performance, and recent matches
 - a deck roster with commander, color identity, theme, optional decklist URL, notes, and active/archive state
+- linkable views: `/decks?deck=<id>` opens a deck, and `/games?deck=<id>&result=win&from=…&to=…` opens a filtered history; dashboard tiles, deck performance rows, and deck names in game tables link there
 - no card inventory, card search, mana curve, or deck construction features
 
 ## Imported sample data

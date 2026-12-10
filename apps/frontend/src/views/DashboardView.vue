@@ -70,7 +70,10 @@ onMounted(load)
             <section class="metric-grid" aria-label="Summary statistics">
                 <Card>
                     <CardHeader
-                        ><CardTitle>Total games</CardTitle
+                        ><CardTitle
+                            ><RouterLink to="/games" class="metric-link"
+                                >Total games</RouterLink
+                            ></CardTitle
                         ><span class="metric-icon"><BookOpenIcon /></span
                     ></CardHeader>
                     <CardContent
@@ -80,7 +83,12 @@ onMounted(load)
                 </Card>
                 <Card>
                     <CardHeader
-                        ><CardTitle>Win rate</CardTitle
+                        ><CardTitle
+                            ><RouterLink
+                                :to="{ path: '/games', query: { result: 'win' } }"
+                                class="metric-link"
+                                >Win rate</RouterLink
+                            ></CardTitle
                         ><span class="metric-icon win"><TrophyIcon /></span
                     ></CardHeader>
                     <CardContent
@@ -90,7 +98,16 @@ onMounted(load)
                 </Card>
                 <Card>
                     <CardHeader
-                        ><CardTitle>Most played</CardTitle
+                        ><CardTitle
+                            ><RouterLink
+                                v-if="dashboard.totals.favoriteDeckId"
+                                :to="{
+                                    path: '/decks',
+                                    query: { deck: dashboard.totals.favoriteDeckId },
+                                }"
+                                class="metric-link"
+                                >Most played</RouterLink
+                            ><template v-else>Most played</template></CardTitle
                         ><span class="metric-icon"><SwordsIcon /></span
                     ></CardHeader>
                     <CardContent
@@ -106,7 +123,10 @@ onMounted(load)
                 </Card>
                 <Card>
                     <CardHeader
-                        ><CardTitle>Average pod</CardTitle
+                        ><CardTitle
+                            ><RouterLink :to="{ path: '/', hash: '#analytics' }" class="metric-link"
+                                >Average pod</RouterLink
+                            ></CardTitle
                         ><span class="metric-icon"><UsersIcon /></span
                     ></CardHeader>
                     <CardContent

@@ -58,6 +58,7 @@ export const dashboard: Dashboard = {
         winRate: 33.3,
         averagePlayerCount: 4,
         favoriteDeck: deck.name,
+        favoriteDeckId: deck.id,
         favoriteDeckGames: 3,
     },
     byDeck: [

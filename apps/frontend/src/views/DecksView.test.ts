@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
+import { enableAutoUnmount, flushPromises, config, mount, RouterLinkStub } from '@vue/test-utils'
 import DecksView from './DecksView.vue'
 import { api } from '@/lib/api'
 import { deck } from '../test-fixtures'
@@ -11,6 +11,7 @@ vi.mock('@/lib/api', async (importOriginal) => {
         api: Object.fromEntries(Object.keys(actual.api).map((key) => [key, vi.fn()])),
     }
 })
+config.global.stubs = { ...config.global.stubs, RouterLink: RouterLinkStub }
 enableAutoUnmount(afterEach)
 beforeEach(() => {
     vi.mocked(api.decks).mockResolvedValue([deck])
@@ -61,9 +62,9 @@ it('loads deck metadata and displays active and archived decks', async () => {
     expect(api.decks).toHaveBeenCalledWith(true)
     expect(wrapper.text()).toContain('1 active · 1 archived')
     expect((wrapper.get('#deck-name').element as HTMLInputElement).value).toBe(deck.name)
-    expect(wrapper.get('.decklist-link').attributes('href')).toBe(deck.decklistUrl)
+    expect(wrapper.get('.decklist-url').attributes('href')).toBe(deck.decklistUrl)
     await wrapper.findAll('.library-deck')[1]?.trigger('click')
-    expect(wrapper.find('.decklist-link').exists()).toBe(false)
+    expect(wrapper.find('.decklist-url').exists()).toBe(false)
     expect((wrapper.get('#commander').element as HTMLInputElement).value).toBe('')
 })
 
@@ -158,4 +159,18 @@ it('handles an empty library and non-Error load failures', async () => {
     const failed = mount(DecksView)
     await flushPromises()
     expect(failed.text()).toContain('Could not load decks')
+})
+
+it('opens the deck named in the link and links to its games', async () => {
+    const other = { ...deck, id: 'other', name: 'Other deck' }
+    vi.mocked(api.decks).mockResolvedValue([deck, other])
+    const wrapper = mount(DecksView, { props: { deckId: 'other' } })
+    await flushPromises()
+    expect((wrapper.get('#deck-name').element as HTMLInputElement).value).toBe('Other deck')
+    expect(wrapper.getComponent(RouterLinkStub).props('to')).toEqual({
+        path: '/games',
+        query: { deck: 'other' },
+    })
+    await wrapper.setProps({ deckId: deck.id })
+    expect((wrapper.get('#deck-name').element as HTMLInputElement).value).toBe(deck.name)
 })

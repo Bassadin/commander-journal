@@ -209,6 +209,7 @@ interface TotalsRow {
     winRate: number
     averagePlayerCount: number
     favoriteDeck: string | null
+    favoriteDeckId: string | null
     favoriteDeckGames: number
 }
 
@@ -262,11 +263,14 @@ export function getDashboard(ownerId: string, now = new Date()): Dashboard {
       (SELECT d.name FROM games g JOIN decks d ON d.id = g.deck_id
        WHERE g.owner_id = ? AND d.owner_id = g.owner_id
        GROUP BY g.deck_id ORDER BY COUNT(*) DESC, d.name LIMIT 1) AS favoriteDeck,
+      (SELECT d.id FROM games g JOIN decks d ON d.id = g.deck_id
+       WHERE g.owner_id = ? AND d.owner_id = g.owner_id
+       GROUP BY g.deck_id ORDER BY COUNT(*) DESC, d.name LIMIT 1) AS favoriteDeckId,
       COALESCE((SELECT COUNT(*) FROM games g JOIN decks d ON d.id = g.deck_id
        WHERE g.owner_id = ? AND d.owner_id = g.owner_id
        GROUP BY g.deck_id ORDER BY COUNT(*) DESC, d.name LIMIT 1), 0) AS favoriteDeckGames
     FROM games WHERE owner_id = ?
-  `).get(ownerId, ownerId, ownerId) as unknown as TotalsRow
+  `).get(ownerId, ownerId, ownerId, ownerId) as unknown as TotalsRow
 
     const byDeck = deckPerformance(ownerId)
     const year = now.getUTCFullYear()

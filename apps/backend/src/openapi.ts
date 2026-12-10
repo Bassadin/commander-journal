@@ -81,6 +81,7 @@ const dashboard = z.object({
         winRate: z.number(),
         averagePlayerCount: z.number(),
         favoriteDeck: z.string().nullable(),
+        favoriteDeckId: z.string().nullable().describe('ID of the most played deck.'),
         favoriteDeckGames: z.number().int().nonnegative(),
     }),
     season,
