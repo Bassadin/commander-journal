@@ -132,6 +132,7 @@ async function save() {
             : await api.createDeck(input)
         await load()
         selectDeck(deck)
+        linkSelection()
         saved.value = true
         emit('decksChanged')
     } catch (caught) {
@@ -150,14 +151,23 @@ watch(
         if (linked && linked.id !== selectedId.value) selectDeck(linked)
     },
 )
-// Keep the URL on the open deck, so it can be bookmarked and the back button returns to it.
-watch(selectedId, (id) => {
-    if (!router || (id ?? undefined) === props.deckId) return
-    const current = router.currentRoute.value
-    const query = { ...current.query, deck: id ?? undefined }
+// When the user picks a deck, put it in the URL so it can be bookmarked and the back button
+// returns to it. The deck opened by default leaves the URL alone.
+function linkSelection() {
+    const id = selectedId.value ?? undefined
+    if (!router || id === props.deckId) return
+    const query = { ...router.currentRoute.value.query, deck: id }
     if (!id) delete query.deck
     void router.replace({ query })
-})
+}
+function openDeck(deck: Deck) {
+    selectDeck(deck)
+    linkSelection()
+}
+function startNewDeck() {
+    newDeck()
+    linkSelection()
+}
 async function imported() {
     await load()
     emit('decksChanged')
@@ -175,7 +185,7 @@ async function imported() {
             <div class="action-row">
                 <CsvTransfer resource="decks" @imported="imported" /><Button
                     class="gap-2 new-deck-button"
-                    @click="newDeck"
+                    @click="startNewDeck"
                     ><PlusIcon :size="15" /> New deck</Button
                 >
             </div>
@@ -217,7 +227,7 @@ async function imported() {
                         type="button"
                         class="library-deck"
                         :class="{ selected: selectedId === deck.id }"
-                        @click="selectDeck(deck)"
+                        @click="openDeck(deck)"
                     >
                         <span class="deck-avatar">{{ deck.name.slice(0, 1) }}</span>
                         <span

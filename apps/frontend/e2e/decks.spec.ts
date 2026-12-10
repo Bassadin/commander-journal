@@ -1,6 +1,6 @@
 import type { Deck } from '@commander-journal/shared'
 import { expect, test } from '@playwright/test'
-import { createNamedDeck, stubCardNames, textsWith, uniqueTag } from './support.ts'
+import { createDeck, createNamedDeck, stubCardNames, textsWith, uniqueTag } from './support.ts'
 
 test.beforeEach(async ({ page }) => {
     // The deck editor looks up commander names; keep that away from the real card catalog.
@@ -122,4 +122,17 @@ test('filters the deck library by color identity and sorts it', async ({ page, r
     // Filtering and sorting combine.
     await filter.selectOption({ label: 'White' })
     await expect.poll(shown).toEqual([azorius, white])
+})
+
+test('puts the chosen deck in the URL but not the default one', async ({ page, request }) => {
+    const deck = await createDeck(request, 'Url')
+    await page.goto('/decks')
+    await expect(page.getByLabel('Deck name')).not.toHaveValue('')
+    await expect(page).toHaveURL(/\/decks$/)
+    await page.locator('.library-deck').filter({ hasText: deck.name }).click()
+    await expect(page).toHaveURL(`/decks?deck=${deck.id}`)
+    await page.reload()
+    await expect(page.getByLabel('Deck name')).toHaveValue(deck.name)
+    await page.getByRole('button', { name: 'New deck' }).click()
+    await expect(page).toHaveURL(/\/decks$/)
 })
