@@ -262,7 +262,8 @@
 }
 @media (max-width: 470px) {
     .metric-grid {
-        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 10px;
     }
     .bar-chart {
         gap: 4px;
@@ -271,6 +272,27 @@
         min-width: 22px;
     }
     .metric-grid [data-slot='card'] {
-        padding: 15px;
+        padding: 12px;
+    }
+    .metric-grid [data-slot='card-content'] {
+        padding-top: 8px;
+    }
+    .metric-grid [data-slot='card-content'] > strong {
+        font-size: 24px;
+    }
+    .metric-grid [data-slot='card-content'] > strong.metric-name {
+        font-size: 15px;
+    }
+    .metric-grid small {
+        margin-top: 5px;
+    }
+    .metric-icon {
+        width: 24px;
+        height: 24px;
+        border-radius: 7px;
+    }
+    .metric-icon svg {
+        width: 12px;
+        height: 12px;
     }
 }
