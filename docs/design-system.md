@@ -24,7 +24,7 @@ All app stylesheets are unlayered, so they override Tailwind utilities (which li
 
 Tokens are CSS custom properties on `:root` in `tokens.css`. Use them as `var(--token)` in CSS. Color tokens are also mapped to Tailwind in the `@theme inline` block, so `--primary` is available as `bg-primary`, `text-primary`, `border-primary` and so on.
 
-The app has a single light theme. The sidebar is always dark. `@custom-variant dark` is defined because the shadcn-vue primitives contain `dark:` classes, but there are no dark token values yet.
+The app has a light and a dark theme. The light values live on `:root`; the `.dark` block below them overrides colors and shadows. `useTheme()` (`src/lib/theme.ts`) puts the `dark` class on `<html>` when the user picks Dark in the top bar's theme button, or keeps System and the OS is dark; an inline script in `index.html` does the same before the first paint. The sidebar tokens have no dark override because the sidebar is always dark. When you add a color token, give it a dark value too, and check both themes.
 
 ### Color
 
@@ -227,5 +227,4 @@ These are inconsistencies in the current design. They were kept as they are so t
 - **Near-duplicate colors.** Several greens differ only slightly: `--link`, `--success`, `--win-foreground`, `--eyebrow-foreground` and `--metric-icon-foreground`. The Win badge text matches the Win segmented option, but the Loss badge (`--loss-foreground`) and the Loss option (`--loss-emphasis`) differ.
 - **Two dropdown shadows.** `--shadow-popover` and `--shadow-tooltip` are neutral black; `--shadow-menu` and `--shadow-dialog` are green-tinted.
 - **Type, spacing and radius are not tokens.** They use many close values (for example 7, 8, 9 and 10px font sizes, and radii from 7 to 11px). Many texts are below 12px, which is hard to read. Consolidating them into a scale would change the look, so it needs a design decision first.
-- **No dark theme.** The `dark` variant exists but no dark token values are defined.
 - **Two input styles.** The game history date filters use native inputs with `.form-input`, while forms use the `Input` primitive.

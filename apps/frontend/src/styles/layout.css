@@ -148,6 +148,12 @@
 .topbar > div:first-of-type strong {
     color: var(--foreground);
 }
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+}
 .mobile-menu,
 .sidebar-close {
     display: none !important;

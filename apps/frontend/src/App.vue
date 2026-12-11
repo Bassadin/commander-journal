@@ -17,6 +17,7 @@ import {
 import { useEventListener } from '@vueuse/core'
 import LogGameDialog from '@/components/LogGameDialog.vue'
 import PageMetadata from '@/components/PageMetadata.vue'
+import ThemeToggle from '@/components/ThemeToggle.vue'
 import UpdateNotice from '@/components/UpdateNotice.vue'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
@@ -187,7 +188,10 @@ watch(
                         pageTitle
                     }}</strong>
                 </div>
-                <LogGameDialog ref="logGameDialog" :decks="decks" @created="onGameCreated" />
+                <div class="topbar-actions">
+                    <ThemeToggle />
+                    <LogGameDialog ref="logGameDialog" :decks="decks" @created="onGameCreated" />
+                </div>
             </header>
 
             <RouterView v-slot="{ Component }">

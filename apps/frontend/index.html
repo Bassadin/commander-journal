@@ -13,7 +13,7 @@
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-title" content="Journal" />
-        <!-- The top bar is light, so iOS keeps its dark status bar text on a light bar. -->
+        <!-- iOS reads this once at launch; "default" lets the system pick a status bar for light or dark mode. -->
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta property="og:title" content="Commander Journal" />
         <meta
@@ -29,6 +29,22 @@
             content="Track Commander games, compare deck performance, and explore win rates and streaks with Commander Journal."
         />
         <title>Commander Journal</title>
+        <script>
+            // Apply the dark theme before the first paint so the page does not flash light.
+            // Keep the key and values in sync with src/lib/theme.ts.
+            try {
+                const choice = localStorage.getItem('commander-journal-theme')
+                if (
+                    choice === 'dark' ||
+                    ((!choice || choice === 'auto') &&
+                        matchMedia('(prefers-color-scheme: dark)').matches)
+                ) {
+                    document.documentElement.classList.add('dark')
+                }
+            } catch {
+                // Storage can be blocked; the app applies the theme once it starts.
+            }
+        </script>
     </head>
     <body>
         <div id="app"></div>

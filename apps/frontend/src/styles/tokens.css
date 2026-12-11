@@ -50,6 +50,8 @@
 }
 
 :root {
+    color-scheme: light;
+
     /* Surfaces and text (shadcn-vue semantic palette, green-tinted neutral) */
     --background: oklch(0.975 0.008 145);
     --foreground: oklch(0.19 0.025 151);
@@ -172,4 +174,61 @@
     --sidebar-width: 236px;
     --topbar-height: 66px;
     --content-width: 1220px;
+}
+
+/*
+ * Dark theme. useTheme() puts the .dark class on <html> when the user picks dark,
+ * or when they keep "System" and the OS is dark. Only colors and shadows change;
+ * the sidebar tokens stay as they are because the sidebar is always dark.
+ */
+.dark {
+    color-scheme: dark;
+
+    --background: oklch(0.16 0.018 152);
+    --foreground: oklch(0.94 0.012 145);
+    --card: oklch(0.2 0.022 152);
+    --card-foreground: oklch(0.94 0.012 145);
+    --popover: oklch(0.22 0.025 152);
+    --popover-foreground: oklch(0.94 0.012 145);
+    --primary: oklch(0.82 0.11 155);
+    --primary-foreground: oklch(0.2 0.04 155);
+    --secondary: oklch(0.26 0.028 152);
+    --secondary-foreground: oklch(0.9 0.02 148);
+    --muted: oklch(0.24 0.02 152);
+    --muted-foreground: oklch(0.72 0.022 150);
+    --accent: oklch(0.3 0.05 153);
+    --accent-foreground: oklch(0.93 0.04 150);
+    --destructive: oklch(0.7 0.19 25);
+    --border: oklch(0.3 0.022 152);
+    --input: oklch(0.36 0.025 152);
+    --ring: oklch(0.7 0.13 154);
+
+    --link: oklch(0.82 0.12 153);
+    --eyebrow-foreground: oklch(0.78 0.13 151);
+    --metric-icon-foreground: oklch(0.8 0.1 153);
+    --highlight: oklch(0.33 0.07 103);
+    --highlight-foreground: oklch(0.9 0.13 103);
+
+    --success: oklch(0.8 0.14 151);
+    --win-foreground: oklch(0.82 0.14 151);
+    --win-surface: oklch(0.3 0.06 151);
+    --win-selected: oklch(0.38 0.09 151);
+    --win-selected-foreground: oklch(0.95 0.07 151);
+    --loss-foreground: oklch(0.82 0.08 30);
+    --loss-surface: oklch(0.3 0.06 30);
+    --loss-emphasis: oklch(0.74 0.17 26);
+    --loss-selected: oklch(0.4 0.1 28);
+    --loss-selected-foreground: oklch(0.95 0.05 28);
+
+    --overlay: oklch(0.05 0.01 150 / 0.6);
+    --mana-pip-border: oklch(1 0 0 / 0.2);
+
+    --shadow-card: 0 1px 2px oklch(0 0 0 / 0.3);
+    --shadow-segment: 0 1px 3px oklch(0 0 0 / 0.4);
+    --shadow-tooltip: 0 4px 16px oklch(0 0 0 / 0.45);
+    --shadow-popover: 0 8px 24px oklch(0 0 0 / 0.45);
+    --shadow-menu: 0 14px 32px oklch(0 0 0 / 0.5);
+    --shadow-dialog: 0 24px 64px oklch(0 0 0 / 0.55), 0 4px 14px oklch(0 0 0 / 0.3);
+    --shadow-win-selected: 0 1px 4px oklch(0 0 0 / 0.35);
+    --shadow-loss-selected: 0 1px 4px oklch(0 0 0 / 0.35);
 }
