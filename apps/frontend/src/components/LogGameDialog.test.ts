@@ -201,3 +201,11 @@ it('restores the selected label on blur and reopens the list with Enter', async 
     await flushPromises()
     expect(search.value).toBe('')
 })
+
+it('shows a pencil on the edit button and a plus on the log game button', () => {
+    const edit = mount(LogGameDialog, { props: { decks: [deck], game } })
+    expect(edit.get('button').text()).toBe('Edit')
+    expect(edit.get('button svg').classes().join(' ')).toContain('pencil')
+    const log = mount(LogGameDialog, { props: { decks: [deck] } })
+    expect(log.get('button svg').classes().join(' ')).toContain('plus')
+})

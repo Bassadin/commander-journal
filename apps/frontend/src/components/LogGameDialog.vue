@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { CreateGameInput, Deck, Game, GameResult } from '@commander-journal/shared'
 import { computed, ref, watch } from 'vue'
-import { CheckIcon, PlusIcon, SearchIcon } from '@lucide/vue'
+import { CheckIcon, PencilIcon, PlusIcon, SearchIcon } from '@lucide/vue'
 import { api, errorIssues, errorMessage } from '@/lib/api'
 import { localIsoDate } from '@/lib/dates'
 import FormField from '@/components/FormField.vue'
@@ -190,7 +190,8 @@ async function submit() {
                 v-else
                 class="gap-2 rounded-xl bg-cta text-cta-foreground shadow-sm hover:bg-cta-hover"
             >
-                <PlusIcon :size="16" />
+                <PencilIcon v-if="game" :size="16" />
+                <PlusIcon v-else :size="16" />
                 {{ game ? 'Edit' : 'Log game' }}
             </Button>
         </DialogTrigger>
