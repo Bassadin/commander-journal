@@ -1,8 +1,32 @@
+import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import vue from '@vitejs/plugin-vue'
+
+/**
+ * The version shown in the page footer. Release images pass the tag in VITE_APP_VERSION.
+ * Otherwise use the nearest git tag, and where there is no .git (a local Docker build),
+ * the version in the root package.json.
+ */
+function appVersion() {
+    if (process.env.VITE_APP_VERSION) return process.env.VITE_APP_VERSION
+    try {
+        return execFileSync('git', ['describe', '--tags', '--always'], {
+            cwd: import.meta.dirname,
+            stdio: ['ignore', 'pipe', 'ignore'],
+        })
+            .toString()
+            .trim()
+    } catch {
+        const root = path.resolve(import.meta.dirname, '../../package.json')
+        return (JSON.parse(readFileSync(root, 'utf8')) as { version: string }).version
+    }
+}
+// Vite exposes VITE_* variables from process.env as import.meta.env.
+process.env.VITE_APP_VERSION = appVersion()
 
 // https://vite.dev/config/
 export default defineConfig({

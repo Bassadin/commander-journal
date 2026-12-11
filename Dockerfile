@@ -20,6 +20,9 @@ FROM dependencies AS frontend-build
 COPY . .
 ARG VITE_SITE_URL=
 ENV VITE_SITE_URL=$VITE_SITE_URL
+# Shown in the page footer; the image workflow passes the release tag.
+ARG VITE_APP_VERSION=
+ENV VITE_APP_VERSION=$VITE_APP_VERSION
 RUN pnpm --filter @commander-journal/frontend build
 
 FROM caddy:2.11.9-alpine AS frontend-prod

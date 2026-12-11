@@ -1,7 +1,7 @@
 {
     "name": "commander-journal",
     "private": true,
-    "version": "0.1.0",
+    "version": "0.3.0",
     "packageManager": "pnpm@12.27.0",
     "engines": {
         "node": ">=26.1.0 <27",

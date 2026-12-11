@@ -24,6 +24,8 @@ import { api, errorMessage } from '@/lib/api'
 import { formatGameDate } from '@/lib/dates'
 
 const props = defineProps<{ refreshKey?: number }>()
+// Set by vite.config.ts from the release tag, the nearest git tag or package.json.
+const appVersion = String(import.meta.env.VITE_APP_VERSION || 'dev').replace(/^v/, '')
 const dashboard = ref<Dashboard | null>(null)
 const loading = ref(true)
 const error = ref<string | null>(null)
@@ -187,7 +189,9 @@ onMounted(load)
 
         <Separator />
         <footer id="about">
-            <span>Commander Journal · local-first draft</span
+            <span
+                >Commander Journal <span class="app-version">v{{ appVersion }}</span> · local-first
+                draft</span
             ><span>Vue · shadcn-vue · Deno · Drizzle · SQLite</span>
         </footer>
     </main>
