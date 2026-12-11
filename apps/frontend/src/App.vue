@@ -12,7 +12,9 @@ import {
     MenuIcon,
     SwordsIcon,
     TrophyIcon,
+    XIcon,
 } from '@lucide/vue'
+import { useEventListener } from '@vueuse/core'
 import LogGameDialog from '@/components/LogGameDialog.vue'
 import PageMetadata from '@/components/PageMetadata.vue'
 import UpdateNotice from '@/components/UpdateNotice.vue'
@@ -57,6 +59,11 @@ function closeNavigation() {
     mobileNavOpen.value = false
 }
 
+// Escape closes the phone drawer, like the backdrop and the close button do.
+useEventListener(document, 'keydown', (event: KeyboardEvent) => {
+    if (event.key === 'Escape' && mobileNavOpen.value) closeNavigation()
+})
+
 onMounted(() => {
     void loadDecks()
     void loadSeason()
@@ -90,6 +97,15 @@ watch(
                 <span class="brand-mark"><CrownIcon :size="20" /></span>
                 <span>Commander<br /><strong>Journal</strong></span>
             </RouterLink>
+            <Button
+                class="sidebar-close"
+                variant="ghost"
+                size="icon"
+                aria-label="Close navigation"
+                @click="closeNavigation"
+            >
+                <XIcon />
+            </Button>
 
             <nav class="primary-nav" aria-label="Main navigation">
                 <RouterLink
@@ -144,6 +160,14 @@ watch(
                 </RouterLink>
             </nav>
         </aside>
+
+        <div
+            v-if="mobileNavOpen"
+            class="sidebar-backdrop"
+            aria-hidden="true"
+            data-testid="sidebar-backdrop"
+            @click="closeNavigation"
+        />
 
         <div class="main-column">
             <header class="topbar">

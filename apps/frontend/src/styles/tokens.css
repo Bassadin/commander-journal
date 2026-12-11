@@ -114,6 +114,9 @@
     --brand-mark-surface: oklch(0.28 0.064 153);
     --brand-mark-border: oklch(0.43 0.08 153);
 
+    /* Dims the page behind the phone navigation drawer */
+    --overlay: oklch(0.1 0.02 150 / 0.45);
+
     /* Deck avatars (monogram tiles) */
     --deck-avatar-foreground: white;
     --deck-avatar-surface: linear-gradient(145deg, oklch(0.38 0.08 157), oklch(0.23 0.04 151));
@@ -158,6 +161,9 @@
     --z-topbar: 20;
     --z-tooltip: 25;
     --z-sidebar: 30;
+    /* Phone navigation drawer: above the floating new game button (z-30) */
+    --z-drawer-backdrop: 31;
+    --z-drawer: 32;
     --z-notice: 35;
     --z-popover: 40;
     --z-menu: 60;

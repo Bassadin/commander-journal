@@ -92,6 +92,29 @@ it('navigates between views and closes the mobile menu', async () => {
     expect(api.decks).toHaveBeenLastCalledWith()
 })
 
+it('closes the mobile menu with its close button, the backdrop and Escape', async () => {
+    const { wrapper } = await render()
+    const sidebar = () => wrapper.get('.sidebar')
+    const backdrop = () => wrapper.find('[data-testid="sidebar-backdrop"]')
+    expect(backdrop().exists()).toBe(false)
+
+    await wrapper.get('.mobile-menu').trigger('click')
+    expect(backdrop().exists()).toBe(true)
+    await wrapper.get('button[aria-label="Close navigation"]').trigger('click')
+    expect(sidebar().classes()).not.toContain('open')
+    expect(backdrop().exists()).toBe(false)
+
+    await wrapper.get('.mobile-menu').trigger('click')
+    await backdrop().trigger('click')
+    expect(sidebar().classes()).not.toContain('open')
+
+    await wrapper.get('.mobile-menu').trigger('click')
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await flushPromises()
+    expect(sidebar().classes()).not.toContain('open')
+    expect(wrapper.get('.mobile-menu').attributes('aria-expanded')).toBe('false')
+})
+
 it('refreshes the current view and deck choices when a game is created', async () => {
     const { wrapper, router } = await render()
     await router.push('/games')

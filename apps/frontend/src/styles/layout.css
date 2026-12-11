@@ -148,8 +148,12 @@
 .topbar > div:first-of-type strong {
     color: var(--foreground);
 }
-.mobile-menu {
+.mobile-menu,
+.sidebar-close {
     display: none !important;
+}
+.sidebar-backdrop {
+    display: none;
 }
 main {
     width: min(var(--content-width), calc(100% - 68px));
@@ -291,9 +295,31 @@ footer {
         width: calc(var(--sidebar-width) + env(safe-area-inset-left));
         transition: transform 0.2s ease;
         box-shadow: var(--shadow-drawer);
+        /* Above the backdrop, which in turn covers the floating new game button. */
+        z-index: var(--z-drawer);
     }
     .sidebar.open {
         transform: translateX(0);
+    }
+    /* The open drawer covers the menu button, so it brings its own ways to close. */
+    .sidebar-close {
+        display: inline-flex !important;
+        position: absolute;
+        top: calc(14px + env(safe-area-inset-top));
+        right: 10px;
+        color: var(--sidebar-foreground);
+        border-color: transparent;
+    }
+    .sidebar-close:hover {
+        color: var(--sidebar-heading);
+        background: var(--sidebar-accent);
+    }
+    .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: var(--z-drawer-backdrop);
+        background: var(--overlay);
     }
     .mobile-menu {
         display: inline-flex !important;

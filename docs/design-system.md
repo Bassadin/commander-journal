@@ -57,6 +57,7 @@ Colors use `oklch()`. The neutrals are tinted green (hue 145–155), which gives
 | `--win-selected*`, `--loss-emphasis`, `--loss-selected*`                   | The Win/Loss segmented control in the game dialog.                                                 |
 | `--chart-games`, `--chart-wins`                                            | Chart series and their legend swatches. `--chart-games` is `--primary`.                            |
 | `--sidebar*`, `--brand-mark*`                                              | The dark sidebar: text levels, hover/active item, borders, the season card and its progress bar.   |
+| `--overlay`                                                                | The dimmed backdrop behind the phone navigation drawer.                                            |
 | `--deck-avatar-surface`, `--deck-avatar-foreground`                        | The green gradient monogram tiles for decks.                                                       |
 | `--mana-{w,u,b,r,g,c}`, `--mana-*-foreground`, `--mana-pip-border`         | Mana pips, matching the printed Magic colors. Only for color identity, never as general UI colors. |
 
@@ -126,15 +127,17 @@ Tailwind's `shadow-sm` and `shadow-lg` are also used on the two CTA buttons.
 
 ### Stacking order
 
-| Token         | Value | Use                                                           |
-| ------------- | ----- | ------------------------------------------------------------- |
-| `--z-raised`  | 1     | An icon positioned over its input.                            |
-| `--z-topbar`  | 20    | Sticky top bar.                                               |
-| `--z-tooltip` | 25    | Chart tooltip.                                                |
-| `--z-sidebar` | 30    | Sidebar and mobile drawer. The floating + button uses `z-30`. |
-| `--z-notice`  | 35    | The "New version available" notice (`UpdateNotice.vue`).      |
-| `--z-popover` | 40    | Card-name suggestions.                                        |
-| `--z-menu`    | 60    | Deck combobox menu, which must sit above the dialog (`z-50`). |
+| Token                 | Value | Use                                                                            |
+| --------------------- | ----- | ------------------------------------------------------------------------------ |
+| `--z-raised`          | 1     | An icon positioned over its input.                                             |
+| `--z-topbar`          | 20    | Sticky top bar.                                                                |
+| `--z-tooltip`         | 25    | Chart tooltip.                                                                 |
+| `--z-sidebar`         | 30    | Sidebar. The floating + button uses `z-30`.                                    |
+| `--z-drawer-backdrop` | 31    | The dimmed page behind the open phone drawer; it covers the floating + button. |
+| `--z-drawer`          | 32    | The sidebar when it opens as the phone drawer.                                 |
+| `--z-notice`          | 35    | The "New version available" notice (`UpdateNotice.vue`).                       |
+| `--z-popover`         | 40    | Card-name suggestions.                                                         |
+| `--z-menu`            | 60    | Deck combobox menu, which must sit above the dialog (`z-50`).                  |
 
 ## Primitives
 

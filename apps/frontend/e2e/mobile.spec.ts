@@ -73,6 +73,28 @@ test('navigates the main pages with the phone menu', async ({ page }) => {
     }
 })
 
+test('closes the phone menu without choosing a page', async ({ page }) => {
+    await page.goto('/')
+    const nav = page.getByRole('navigation', { name: 'Main navigation' })
+
+    await menuButton(page).click()
+    await expect(nav).toBeInViewport()
+    await page.getByRole('button', { name: 'Close navigation' }).click()
+    await expect(nav).not.toBeInViewport()
+
+    await menuButton(page).click()
+    await expect(nav).toBeInViewport()
+    // Tap the dimmed page to the right of the drawer.
+    await page.mouse.click(phone.width - 20, phone.height / 2)
+    await expect(nav).not.toBeInViewport()
+
+    await menuButton(page).click()
+    await expect(nav).toBeInViewport()
+    await page.keyboard.press('Escape')
+    await expect(nav).not.toBeInViewport()
+    await expect(menuButton(page)).toHaveAttribute('aria-expanded', 'false')
+})
+
 test('logs a game and filters the history at phone width', async ({ page, request }) => {
     const deck = await createDeck(request, 'Handheld')
     await page.goto('/games')
