@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Game } from '@commander-journal/shared'
 import { ref } from 'vue'
+import { Trash2Icon } from '@lucide/vue'
 import { api, errorMessage } from '@/lib/api'
 import { Button } from '@/components/ui/button'
 import {
@@ -32,7 +33,15 @@ async function remove() {
 </script>
 <template>
     <Dialog v-model:open="open">
-        <DialogTrigger as-child><Button variant="outline">Delete</Button></DialogTrigger>
+        <DialogTrigger as-child
+            ><Button
+                variant="ghost"
+                size="icon"
+                class="text-destructive hover:text-destructive"
+                aria-label="Delete game"
+                title="Delete game"
+                ><Trash2Icon :size="16" /></Button
+        ></DialogTrigger>
         <DialogContent>
             <DialogHeader
                 ><DialogTitle>Delete this game?</DialogTitle

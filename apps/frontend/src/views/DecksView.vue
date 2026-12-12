@@ -325,7 +325,7 @@ async function imported() {
                         </FormField>
 
                         <fieldset class="grid gap-2">
-                            <Label as="legend">Color identity</Label>
+                            <Label as="legend" class="mb-2">Color identity</Label>
                             <div class="color-picker">
                                 <button
                                     v-for="color in colorOptions"

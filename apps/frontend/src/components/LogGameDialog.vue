@@ -187,12 +187,20 @@ async function submit() {
                 <PlusIcon class="size-6" />
             </Button>
             <Button
+                v-else-if="game"
+                variant="ghost"
+                size="icon"
+                aria-label="Edit game"
+                title="Edit game"
+            >
+                <PencilIcon :size="16" />
+            </Button>
+            <Button
                 v-else
                 class="gap-2 rounded-xl bg-cta text-cta-foreground shadow-sm hover:bg-cta-hover"
             >
-                <PencilIcon v-if="game" :size="16" />
-                <PlusIcon v-else :size="16" />
-                {{ game ? 'Edit' : 'Log game' }}
+                <PlusIcon :size="16" />
+                Log game
             </Button>
         </DialogTrigger>
         <DialogContent class="game-dialog sm:max-w-xl">
