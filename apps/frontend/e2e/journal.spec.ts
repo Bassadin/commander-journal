@@ -144,7 +144,7 @@ test('opens analytics from a direct link', async ({ page }) => {
     await page.goto('/analytics')
     await expect(page).toHaveTitle('Analytics | Commander Journal')
     await expect(page.getByRole('heading', { name: 'Analytics', level: 1 })).toBeVisible()
-    await expect(page.getByText('Going first')).toBeVisible()
+    await expect(page.getByText('Going first', { exact: true })).toBeVisible()
 })
 
 test('shows monthly chart details on focus', async ({ page }) => {
