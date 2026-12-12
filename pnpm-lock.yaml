@@ -183,7 +183,7 @@ settings:
 
 overrides:
   glob@<14.0.2: 14.0.9
-  minimatch@<11.0.1: 11.0.10
+  minimatch@<11.0.1: 11.0.12
   cross-spawn@<7.1.0: 7.1.2
 
 importers:
@@ -2926,6 +2926,10 @@ packages:
 
   minimatch@11.0.10:
     resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
+    engines: {node: 20 || >=22}
+
+  minimatch@11.0.12:
+    resolution: {integrity: sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==}
     engines: {node: 20 || >=22}
 
   minimatch@11.0.9:
@@ -5718,7 +5722,7 @@ snapshots:
     dependencies:
       '@one-ini/wasm': 0.2.1
       commander: 14.0.3
-      minimatch: 11.0.10
+      minimatch: 11.0.12
       semver: 7.8.5
 
   ejs@3.1.10:
@@ -5964,7 +5968,7 @@ snapshots:
 
   filelist@1.0.6:
     dependencies:
-      minimatch: 11.0.10
+      minimatch: 11.0.12
 
   find-up@5.0.0:
     dependencies:
@@ -6442,6 +6446,11 @@ snapshots:
   mdn-data@2.37.2: {}
 
   minimatch@11.0.10:
+    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.0
+      brace-expansion: 5.0.12
+
+  minimatch@11.0.12:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.0.12
