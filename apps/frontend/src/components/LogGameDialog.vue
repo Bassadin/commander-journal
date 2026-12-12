@@ -288,7 +288,12 @@ async function submit() {
                                         @mousedown.prevent="selectDeck(deck)"
                                         @click="selectDeck(deck)"
                                     >
-                                        <span>
+                                        <span
+                                            class="deck-avatar deck-avatar-sm"
+                                            aria-hidden="true"
+                                            >{{ deck.name.slice(0, 1) }}</span
+                                        >
+                                        <span class="deck-option-text">
                                             <strong>{{ deck.name }}</strong>
                                             <small>{{
                                                 deck.commander || 'Commander not set'

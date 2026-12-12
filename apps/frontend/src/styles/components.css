@@ -59,6 +59,11 @@
     height: 34px;
     font-size: 15px;
 }
+.deck-avatar.deck-avatar-sm {
+    width: 27px;
+    height: 27px;
+    font-size: 13px;
+}
 
 /* Data tables */
 .table-scroll {
@@ -316,8 +321,8 @@ td:nth-child(3) svg {
 }
 .deck-combobox-option {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    gap: 8px;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    gap: 10px;
     align-items: center;
     width: 100%;
     padding: 7px 9px;
@@ -330,7 +335,7 @@ td:nth-child(3) svg {
 .deck-combobox-option.highlighted {
     background: var(--accent);
 }
-.deck-combobox-option > span:first-child {
+.deck-combobox-option .deck-option-text {
     display: grid;
     min-width: 0;
 }
