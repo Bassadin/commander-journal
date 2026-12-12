@@ -1,15 +1,15 @@
 import { expect, it } from 'vitest'
 import { pageMetadata } from './page-metadata'
 
-it('provides unique page metadata and canonical URLs without query or hash state', () => {
-    expect(pageMetadata('/games', '', 'https://journal.example').canonical).toBe(
+it('provides unique page metadata and canonical URLs', () => {
+    expect(pageMetadata('/games', 'https://journal.example').canonical).toBe(
         'https://journal.example/games',
     )
-    expect(pageMetadata('/', '#analytics', 'https://journal.example').title).toBe(
+    expect(pageMetadata('/analytics', 'https://journal.example').title).toBe(
         'Analytics | Commander Journal',
     )
-    expect(pageMetadata('/', '#analytics', 'https://journal.example').canonical).toBe(
-        'https://journal.example/',
+    expect(pageMetadata('/analytics', 'https://journal.example').canonical).toBe(
+        'https://journal.example/analytics',
     )
     expect(pageMetadata('/decks').title).toBe('Decks | Commander Journal')
     expect(pageMetadata('/unknown').title).toBe('Overview | Commander Journal')
@@ -19,5 +19,5 @@ it('provides unique page metadata and canonical URLs without query or hash state
         'javascript:alert(1)',
         'https://user:password@journal.example',
     ])
-        expect(pageMetadata('/', '', origin).canonical).toBeUndefined()
+        expect(pageMetadata('/', origin).canonical).toBeUndefined()
 })

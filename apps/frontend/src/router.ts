@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory, type LocationQuery } from 'vue-router'
 import { createScrollBehavior } from '@/lib/navigation'
+import AnalyticsView from '@/views/AnalyticsView.vue'
 import DashboardView from '@/views/DashboardView.vue'
 import DecksView from '@/views/DecksView.vue'
 import GamesView from '@/views/GamesView.vue'
@@ -32,6 +33,12 @@ export const router = createRouter({
                 from: queryText(route.query, 'from'),
                 to: queryText(route.query, 'to'),
             }),
+        },
+        {
+            path: '/analytics',
+            name: 'analytics',
+            component: AnalyticsView,
+            meta: { title: 'Analytics' },
         },
     ],
 })

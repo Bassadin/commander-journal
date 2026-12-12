@@ -1,6 +1,5 @@
 /* Dashboard: metric tiles, analytics cards, activity chart and deck performance. */
 
-#analytics,
 #about {
     scroll-margin-top: 80px;
 }
@@ -99,6 +98,9 @@
     grid-template-columns: minmax(0, 1.35fr) minmax(330px, 0.85fr);
     gap: 14px;
     margin-bottom: 14px;
+}
+.analytics-grid.single-column {
+    grid-template-columns: minmax(0, 1fr);
 }
 .analytics-grid [data-slot='card'],
 .recent-card {

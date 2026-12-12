@@ -12,7 +12,7 @@ test('searches, filters and sorts the deck performance report', async ({ page, r
     await createGame(request, bravo.id, 'win')
     await createGame(request, charlie.id, 'loss')
     await createGame(request, charlie.id, 'loss')
-    await page.goto('/')
+    await page.goto('/analytics')
 
     const report = page.locator('.full-deck-report')
     const shown = () => textsWith(report.locator('.deck-info strong'), tag)
@@ -67,13 +67,13 @@ test('searches, filters and sorts the deck performance report', async ({ page, r
     await expect.poll(shown).toEqual([bravo.name])
 })
 
-test('expands the pod-size table on the overview', async ({ page, request }) => {
+test('expands the pod-size table on the analytics page', async ({ page, request }) => {
     const deck = await createDeck(request, 'Octet')
     // No other test records three- or eight-player pods, so these rows only hold these games.
     await createGame(request, deck.id, 'loss', 3)
     await createGame(request, deck.id, 'win', 8)
     await createGame(request, deck.id, 'loss', 8)
-    await page.goto('/')
+    await page.goto('/analytics')
 
     const card = page.locator('.pod-size-card')
     await expect(card.getByText('Pod-adjusted performance')).toBeVisible()

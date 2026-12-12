@@ -5,7 +5,7 @@ import { useHead, useSeoMeta } from '@unhead/vue'
 import { pageMetadata } from '@/lib/page-metadata'
 
 const route = useRoute()
-const metadata = computed(() => pageMetadata(route.path, route.hash))
+const metadata = computed(() => pageMetadata(route.path))
 useSeoMeta({
     title: () => metadata.value.title,
     description: () => metadata.value.description,

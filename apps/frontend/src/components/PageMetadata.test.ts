@@ -5,13 +5,14 @@ import { createHead, renderDOMHead } from '@unhead/vue/client'
 import PageMetadata from './PageMetadata.vue'
 
 afterEach(() => vi.unstubAllEnvs())
-it('renders canonical URLs from the public origin and strips Analytics hash state', async () => {
+it('renders canonical URLs from the public origin', async () => {
     vi.stubEnv('VITE_SITE_URL', 'https://journal.example')
     const router = createRouter({
         history: createMemoryHistory(),
         routes: [
             { path: '/', component: {} },
             { path: '/games', component: {} },
+            { path: '/analytics', component: {} },
         ],
     })
     await router.push('/games')
@@ -25,11 +26,11 @@ it('renders canonical URLs from the public origin and strips Analytics hash stat
     expect(document.querySelector('meta[property="og:url"]')?.getAttribute('content')).toBe(
         'https://journal.example/games',
     )
-    await router.push('/#analytics')
+    await router.push('/analytics')
     await flushPromises()
     await renderDOMHead(head)
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
-        'https://journal.example/',
+        'https://journal.example/analytics',
     )
     wrapper.unmount()
     await renderDOMHead(head)

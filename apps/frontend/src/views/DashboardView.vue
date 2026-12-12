@@ -16,9 +16,6 @@ import GameResultBadge from '@/components/GameResultBadge.vue'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import MonthlyActivityChart from '@/components/MonthlyActivityChart.vue'
-import GameInsights from '@/components/GameInsights.vue'
-import PodSizeReport from '@/components/PodSizeReport.vue'
-import DeckPerformanceReport from '@/components/DeckPerformanceReport.vue'
 import { Separator } from '@/components/ui/separator'
 import { api, errorMessage } from '@/lib/api'
 import { formatGameDate } from '@/lib/dates'
@@ -126,7 +123,7 @@ onMounted(load)
                 <Card>
                     <CardHeader
                         ><CardTitle
-                            ><RouterLink :to="{ path: '/', hash: '#analytics' }" class="metric-link"
+                            ><RouterLink to="/analytics" class="metric-link"
                                 >Average pod</RouterLink
                             ></CardTitle
                         ><span class="metric-icon"><UsersIcon /></span
@@ -138,12 +135,8 @@ onMounted(load)
                 </Card>
             </section>
 
-            <section id="analytics" class="analytics-grid">
-                <GameInsights :turn-order="dashboard.turnOrder" :streaks="dashboard.winStreaks" />
-                <PodSizeReport :performance="dashboard.podSize" />
+            <section class="analytics-grid single-column">
                 <MonthlyActivityChart :months="dashboard.byMonth" />
-
-                <DeckPerformanceReport :decks="dashboard.byDeck" />
             </section>
 
             <Card id="recent" class="recent-card">

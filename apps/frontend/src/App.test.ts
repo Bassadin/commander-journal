@@ -3,6 +3,7 @@ import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { createHead, renderDOMHead } from '@unhead/vue/client'
 import App from './App.vue'
+import AnalyticsView from './views/AnalyticsView.vue'
 import DashboardView from './views/DashboardView.vue'
 import GamesView from './views/GamesView.vue'
 import DecksView from './views/DecksView.vue'
@@ -22,7 +23,6 @@ beforeEach(() => {
     vi.mocked(api.decks).mockResolvedValue([deck])
     vi.mocked(api.gamePage).mockResolvedValue({ items: [game], total: 1, limit: 25, offset: 0 })
     vi.mocked(api.dashboard).mockResolvedValue(dashboard)
-    vi.mocked(api.season).mockResolvedValue(dashboard.season)
 })
 
 async function render() {
@@ -37,6 +37,12 @@ async function render() {
                 meta: { title: 'Game history' },
             },
             { path: '/decks', name: 'decks', component: DecksView },
+            {
+                path: '/analytics',
+                name: 'analytics',
+                component: AnalyticsView,
+                meta: { title: 'Analytics' },
+            },
         ],
     })
     await router.push('/')
@@ -54,7 +60,7 @@ it('updates page titles and SEO metadata without duplicating tags during navigat
     for (const [path, title] of [
         ['/games', 'Game history'],
         ['/decks', 'Decks'],
-        ['/#analytics', 'Analytics'],
+        ['/analytics', 'Analytics'],
     ]) {
         await router.push(path!)
         await flushPromises()
@@ -126,14 +132,14 @@ it('refreshes the current view and deck choices when a game is created', async (
     expect(api.decks).toHaveBeenLastCalledWith()
 })
 
-it('links Analytics to its section and the crown logo back to Overview', async () => {
+it('links Analytics to its page and the crown logo back to Overview', async () => {
     const { wrapper, router } = await render()
     await router.push('/games')
     await flushPromises()
-    await wrapper.get('a[href="/#analytics"]').trigger('click')
+    await wrapper.get('a[href="/analytics"]').trigger('click')
     await flushPromises()
-    expect(router.currentRoute.value.fullPath).toBe('/#analytics')
-    expect(wrapper.get('a[href="/#analytics"]').classes()).toContain('active')
+    expect(router.currentRoute.value.fullPath).toBe('/analytics')
+    expect(wrapper.get('a[href="/analytics"]').classes()).toContain('active')
     expect(wrapper.get('.primary-nav a[href="/"]').classes()).not.toContain('active')
     expect(wrapper.find('#analytics').exists()).toBe(true)
     await wrapper.get('.mobile-menu').trigger('click')

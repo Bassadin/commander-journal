@@ -1,17 +1,15 @@
 <script setup lang="ts">
-import type { Deck, Season } from '@commander-journal/shared'
+import type { Deck } from '@commander-journal/shared'
 import { computed, onMounted, ref, useTemplateRef, watch } from 'vue'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import {
     BookOpenIcon,
     ChartNoAxesCombinedIcon,
     ChevronRightIcon,
-    CircleHelpIcon,
     CrownIcon,
     LayoutDashboardIcon,
     MenuIcon,
     SwordsIcon,
-    TrophyIcon,
     XIcon,
 } from '@lucide/vue'
 import { useEventListener } from '@vueuse/core'
@@ -20,7 +18,6 @@ import PageMetadata from '@/components/PageMetadata.vue'
 import ThemeToggle from '@/components/ThemeToggle.vue'
 import UpdateNotice from '@/components/UpdateNotice.vue'
 import { Button } from '@/components/ui/button'
-import { Progress } from '@/components/ui/progress'
 import { api } from '@/lib/api'
 
 const route = useRoute()
@@ -28,7 +25,6 @@ const router = useRouter()
 const logGameDialog = useTemplateRef('logGameDialog')
 const decks = ref<Deck[]>([])
 const refreshKey = ref(0)
-const season = ref<Season | null>(null)
 const mobileNavOpen = ref(false)
 const pageTitle = computed(() => String(route.meta.title ?? 'Overview'))
 
@@ -39,21 +35,10 @@ async function loadDecks() {
         decks.value = []
     }
 }
-async function loadSeason() {
-    try {
-        season.value = await api.season()
-    } catch {
-        season.value = null
-    }
-}
-async function gamesChanged() {
-    await loadSeason()
-}
 
 async function onGameCreated() {
     refreshKey.value += 1
     await loadDecks()
-    await loadSeason()
 }
 
 function closeNavigation() {
@@ -67,9 +52,7 @@ useEventListener(document, 'keydown', (event: KeyboardEvent) => {
 
 onMounted(() => {
     void loadDecks()
-    void loadSeason()
 })
-watch(() => route.path, loadSeason)
 
 // The installed app's "Log game" shortcut opens /?action=log-game.
 watch(
@@ -131,33 +114,11 @@ watch(
                     <SwordsIcon /> Decks
                 </RouterLink>
                 <RouterLink
-                    :to="{ path: '/', hash: '#analytics' }"
-                    :class="{ active: route.name === 'overview' && route.hash === '#analytics' }"
+                    to="/analytics"
+                    :class="{ active: route.name === 'analytics' }"
                     @click="closeNavigation"
                 >
                     <ChartNoAxesCombinedIcon /> Analytics
-                </RouterLink>
-            </nav>
-
-            <div class="sidebar-spacer" />
-            <div class="season-card">
-                <div>
-                    <TrophyIcon :size="18" /><strong
-                        >Season {{ season?.year ?? new Date().getFullYear() }}</strong
-                    >
-                </div>
-                <template v-if="season"
-                    ><p>
-                        {{ season.games }} games · {{ season.wins }} wins · {{ season.winRate }}%
-                        win rate
-                    </p>
-                    <Progress :model-value="season.winRate" aria-label="Season win rate"
-                /></template>
-                <p v-else>Season statistics are unavailable.</p>
-            </div>
-            <nav class="secondary-nav">
-                <RouterLink :to="{ path: '/', hash: '#about' }" @click="closeNavigation">
-                    <CircleHelpIcon /> About this draft
                 </RouterLink>
             </nav>
         </aside>
@@ -195,12 +156,7 @@ watch(
             </header>
 
             <RouterView v-slot="{ Component }">
-                <component
-                    :is="Component"
-                    :refresh-key="refreshKey"
-                    @decks-changed="loadDecks"
-                    @games-changed="gamesChanged"
-                />
+                <component :is="Component" :refresh-key="refreshKey" @decks-changed="loadDecks" />
             </RouterView>
             <LogGameDialog floating :decks="decks" @created="onGameCreated" />
             <UpdateNotice />

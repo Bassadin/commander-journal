@@ -15,7 +15,7 @@ enableAutoUnmount(afterEach)
 beforeEach(() => vi.mocked(api.dashboard).mockResolvedValue(dashboard))
 const options = { global: { stubs: { RouterLink: RouterLinkStub } } }
 
-it('renders totals, deck performance, monthly activity and recent games', async () => {
+it('renders totals, monthly activity and recent games', async () => {
     const wrapper = mount(DashboardView, options)
     expect(wrapper.text()).toContain('Loading your games')
     await flushPromises()
@@ -23,8 +23,8 @@ it('renders totals, deck performance, monthly activity and recent games', async 
     expect(wrapper.text()).toContain('Windgrace')
     expect(wrapper.text()).toContain('3 games with this deck')
     expect(wrapper.text()).toContain('Aug')
-    expect(wrapper.text()).toContain('Going first')
-    expect(wrapper.text()).toContain('Win streaks')
+    expect(wrapper.text()).not.toContain('Going first')
+    expect(wrapper.text()).not.toContain('Deck performance')
     expect(wrapper.find('#recent tbody').text()).toContain('win')
 })
 
@@ -112,7 +112,7 @@ it('links summary tiles to filtered history and the most played deck', async () 
         '/games',
         { path: '/games', query: { result: 'win' } },
         { path: '/decks', query: { deck: dashboard.totals.favoriteDeckId } },
-        { path: '/', hash: '#analytics' },
+        '/analytics',
     ])
 })
 

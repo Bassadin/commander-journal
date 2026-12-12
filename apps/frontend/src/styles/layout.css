@@ -51,13 +51,11 @@
     background: var(--brand-mark-surface);
     box-shadow: var(--shadow-brand-mark);
 }
-.primary-nav,
-.secondary-nav {
+.primary-nav {
     display: grid;
     gap: 4px;
 }
-.primary-nav a,
-.secondary-nav a {
+.primary-nav a {
     display: flex;
     align-items: center;
     gap: 11px;
@@ -71,7 +69,6 @@
     transition: 0.16s ease;
 }
 .primary-nav a:hover,
-.secondary-nav a:hover,
 .primary-nav a.active {
     color: var(--sidebar-accent-foreground);
     background: var(--sidebar-accent);
@@ -79,45 +76,10 @@
 .primary-nav a.active {
     box-shadow: var(--shadow-indicator-sidebar);
 }
-.primary-nav svg,
-.secondary-nav svg {
+.primary-nav svg {
     width: 17px;
     height: 17px;
 }
-.sidebar-spacer {
-    flex: 1;
-}
-.season-card {
-    padding: 14px;
-    margin: 12px 4px;
-    border: 1px solid var(--sidebar-border);
-    border-radius: 14px;
-    background: var(--sidebar-card);
-}
-.season-card > div {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--sidebar-heading);
-    font-size: 12px;
-}
-.season-card p {
-    margin: 8px 0 12px;
-    color: var(--sidebar-card-foreground);
-    font-size: 11px;
-    line-height: 1.45;
-}
-.season-card [data-slot='progress'] {
-    background: var(--sidebar-track);
-}
-.season-card [data-slot='progress-indicator'] {
-    background: var(--sidebar-highlight);
-}
-.secondary-nav {
-    border-top: 1px solid var(--sidebar-border);
-    padding-top: 10px;
-}
-
 /* Main column and top bar */
 .main-column {
     min-width: 0;

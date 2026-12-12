@@ -9,6 +9,11 @@ const pages: Record<string, { title: string; description: string }> = {
         description:
             'Browse and filter your Commander game history, record results, and import or export your journal as CSV.',
     },
+    '/analytics': {
+        title: 'Analytics',
+        description:
+            'Explore Commander deck performance, win rates adjusted for pod size, going-first comparisons and win streaks.',
+    },
     '/decks': {
         title: 'Decks',
         description:
@@ -16,15 +21,8 @@ const pages: Record<string, { title: string; description: string }> = {
     },
 }
 
-export function pageMetadata(path: string, hash = '', siteUrl = import.meta.env.VITE_SITE_URL) {
-    const page =
-        path === '/' && hash === '#analytics'
-            ? {
-                  title: 'Analytics',
-                  description:
-                      'Explore Commander win rates adjusted for pod size, going-first comparisons, win streaks, and deck performance.',
-              }
-            : (pages[path] ?? pages['/']!)
+export function pageMetadata(path: string, siteUrl = import.meta.env.VITE_SITE_URL) {
+    const page = pages[path] ?? pages['/']!
     let canonical: string | undefined
     if (siteUrl) {
         try {
