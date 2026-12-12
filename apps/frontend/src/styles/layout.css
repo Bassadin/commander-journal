@@ -191,14 +191,6 @@ main {
     letter-spacing: 0.13em;
     text-transform: uppercase;
 }
-.heading-date {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    color: var(--muted-foreground);
-    font-size: 11px;
-    white-space: nowrap;
-}
 
 /* Loading, empty and error states */
 .state-panel {
@@ -247,11 +239,6 @@ footer {
     font-size: 9px;
 }
 
-@media (max-width: 1000px) {
-    .heading-date {
-        display: none;
-    }
-}
 @media (max-width: 720px) {
     .app-shell {
         display: block;

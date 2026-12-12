@@ -4,7 +4,6 @@ import { onMounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
     BookOpenIcon,
-    CalendarDaysIcon,
     ChevronRightIcon,
     RefreshCwIcon,
     SwordsIcon,
@@ -44,16 +43,7 @@ onMounted(load)
 
 <template>
     <main id="dashboard">
-        <section class="page-heading">
-            <div>
-                <p class="eyebrow">Your command zone</p>
-                <h1>Your game overview</h1>
-                <p>Here’s how your decks have been performing at the table.</p>
-            </div>
-            <div class="heading-date">
-                <CalendarDaysIcon :size="16" /> Updated from your local journal
-            </div>
-        </section>
+        <h1 class="sr-only">Overview</h1>
 
         <div v-if="loading" class="state-panel">
             <RefreshCwIcon class="spin" /> Loading your games…

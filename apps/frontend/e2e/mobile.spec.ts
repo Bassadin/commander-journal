@@ -25,7 +25,7 @@ async function expectWithinPhoneWidth(locator: Locator) {
 const menuButton = (page: Page) => page.getByRole('button', { name: 'Toggle navigation' })
 
 const pages = [
-    { path: '/', heading: 'Your game overview' },
+    { path: '/', heading: 'Overview' },
     { path: '/games', heading: 'Game history' },
     { path: '/decks', heading: 'Deck configuration' },
 ]
@@ -59,7 +59,7 @@ test('navigates the main pages with the phone menu', async ({ page }) => {
     const destinations = [
         { link: 'Game history', url: /\/games$/, heading: 'Game history' },
         { link: 'Decks', url: /\/decks$/, heading: 'Deck configuration' },
-        { link: 'Overview', url: /\/$/, heading: 'Your game overview' },
+        { link: 'Overview', url: /\/$/, heading: 'Overview' },
     ]
     for (const { link, url, heading } of destinations) {
         await menuButton(page).click()

@@ -94,7 +94,7 @@ test('registers a service worker that serves the app shell offline', async ({ pa
     expect(await waitForServiceWorker(page)).toMatch(/\/sw\.js$/)
     // The first load is not controlled by the new worker; a reload is.
     await page.reload()
-    await expect(page.getByRole('heading', { name: 'Your game overview' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Overview' })).toBeVisible()
     expect(await page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true)
 
     await context.setOffline(true)
