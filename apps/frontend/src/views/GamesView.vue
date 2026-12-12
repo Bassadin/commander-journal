@@ -5,6 +5,7 @@ import { routerKey } from 'vue-router'
 import { RefreshCwIcon, SlidersHorizontalIcon, UsersIcon } from '@lucide/vue'
 import GameDeckCell from '@/components/GameDeckCell.vue'
 import GameResultBadge from '@/components/GameResultBadge.vue'
+import { Badge } from '@/components/ui/badge'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
 import { api, errorMessage } from '@/lib/api'
@@ -22,7 +23,6 @@ const props = defineProps<{
     from?: string
     to?: string
 }>()
-const emit = defineEmits<{ gamesChanged: [] }>()
 const total = ref(0),
     offset = ref(0)
 const limit = 25
@@ -110,7 +110,6 @@ watch(
 watch(() => props.refreshKey, load)
 async function changed() {
     await load()
-    emit('gamesChanged')
 }
 function changePage(next: number) {
     offset.value = next
@@ -219,7 +218,11 @@ function changePage(next: number) {
                                     <GameDeckCell :deck="game.deck" />
                                 </td>
                                 <td><UsersIcon :size="15" /> {{ game.playerCount }}</td>
-                                <td>{{ game.wentFirst ? 'Yes' : 'No' }}</td>
+                                <td>
+                                    <Badge :class="game.wentFirst ? 'result-win' : 'result-loss'">{{
+                                        game.wentFirst ? 'Yes' : 'No'
+                                    }}</Badge>
+                                </td>
                                 <td>{{ game.commanderCasts ?? '—' }}</td>
                                 <td>
                                     <GameResultBadge :result="game.result" />

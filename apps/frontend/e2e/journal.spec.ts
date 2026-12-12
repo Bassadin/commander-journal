@@ -30,7 +30,7 @@ test('logs a game with the deck picker, then edits and deletes it', async ({ pag
     await expect(edited).toBeVisible()
 
     await edited.getByRole('button', { name: 'Delete' }).click()
-    await page.getByRole('button', { name: 'Delete game' }).click()
+    await page.getByRole('dialog').getByRole('button', { name: 'Delete game' }).click()
     await expect(edited).toHaveCount(0)
 })
 
@@ -140,10 +140,15 @@ test('exports decks and imports games through the CSV dialog', async ({ page, re
     expect(await readFile(await download.path(), 'utf8')).toContain(deck.name)
 })
 
-test('opens analytics from a deep link and shows chart details on focus', async ({ page }) => {
-    await page.goto('/#analytics')
+test('opens analytics from a direct link', async ({ page }) => {
+    await page.goto('/analytics')
     await expect(page).toHaveTitle('Analytics | Commander Journal')
-    await expect(page.locator('#analytics')).toBeInViewport()
+    await expect(page.getByRole('heading', { name: 'Analytics', level: 1 })).toBeVisible()
+    await expect(page.getByText('Going first')).toBeVisible()
+})
+
+test('shows monthly chart details on focus', async ({ page }) => {
+    await page.goto('/')
     await page.locator('.bar-group').first().focus()
     await expect(page.getByRole('tooltip')).toContainText('win rate')
 })
@@ -154,12 +159,12 @@ test('serves client routes on a direct load', async ({ page }) => {
     await expect(page.getByRole('heading', { name: 'Deck configuration' })).toBeVisible()
 })
 
-test('links from the dashboard to decks and their filtered history', async ({ page, request }) => {
+test('links from analytics to decks and their filtered history', async ({ page, request }) => {
     const deck = await createDeck(request, 'Linked')
     await createGame(request, deck.id, 'win')
     await createGame(request, deck.id, 'loss')
 
-    await page.goto('/')
+    await page.goto('/analytics')
     const row = page.locator('.deck-row').filter({ hasText: deck.name })
     await row.getByRole('link', { name: deck.name }).click()
     await expect(page).toHaveURL(`/decks?deck=${deck.id}`)
@@ -170,7 +175,7 @@ test('links from the dashboard to decks and their filtered history', async ({ pa
     await expect(page.locator('#history-deck')).toHaveValue(deck.id)
     await expect(page.getByText('2 games')).toBeVisible()
 
-    await page.goto('/')
+    await page.goto('/analytics')
     await row.getByRole('link', { name: '1 wins' }).click()
     await expect(page).toHaveURL(`/games?deck=${deck.id}&result=win`)
     await expect(page.getByText('1 game', { exact: true })).toBeVisible()
@@ -178,8 +183,9 @@ test('links from the dashboard to decks and their filtered history', async ({ pa
     await page.locator('#history-result').selectOption('')
     await expect(page).toHaveURL(`/games?deck=${deck.id}`)
     await page.goBack()
-    await expect(page).toHaveURL('/')
+    await expect(page).toHaveURL('/analytics')
 
+    await page.goto('/')
     await page.getByRole('link', { name: 'Win rate' }).click()
     await expect(page).toHaveURL('/games?result=win')
     await expect(page.locator('#history-result')).toHaveValue('win')
