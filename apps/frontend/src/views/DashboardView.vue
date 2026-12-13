@@ -173,8 +173,7 @@ onMounted(load)
         <Separator />
         <footer id="about">
             <span
-                >Commander Journal <span class="app-version">v{{ appVersion }}</span> · local-first
-                draft</span
+                >Commander Journal <span class="app-version">v{{ appVersion }}</span></span
             ><span>Vue · shadcn-vue · Deno · Drizzle · SQLite</span>
         </footer>
     </main>

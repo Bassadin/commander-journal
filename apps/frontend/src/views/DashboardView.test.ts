@@ -120,6 +120,6 @@ it('shows the app version in the footer', async () => {
     vi.stubEnv('VITE_APP_VERSION', 'v1.2.3')
     const wrapper = mount(DashboardView, options)
     await flushPromises()
-    expect(wrapper.get('footer').text()).toContain('Commander Journal v1.2.3 · local-first draft')
+    expect(wrapper.get('footer').text()).toContain('Commander Journal v1.2.3')
     vi.unstubAllEnvs()
 })
