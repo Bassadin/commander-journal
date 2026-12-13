@@ -24,7 +24,130 @@
     }
 }
 @media (max-width: 720px) {
+    /* Two filters per row keep the filter card short; the date presets get their own row. */
     .filter-grid {
-        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+    .filter-grid > :first-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Game history on phones: each table row becomes a card. The markup stays a table, so
+   desktop, tests and screen readers keep one source; only the layout changes. */
+@media (max-width: 720px) {
+    .history-card [data-slot='card-content'] {
+        padding-inline: 10px;
+    }
+    .history-table,
+    .history-table tbody {
+        display: block;
+    }
+    .history-table thead {
+        display: none;
+    }
+    .history-table tbody {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+    .history-table tr {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 12px;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--card);
+        box-shadow: var(--shadow-card);
+    }
+    .history-table td {
+        display: block;
+        padding: 0;
+        border: 0;
+    }
+    /* Line 1: deck and result. The deck takes the rest of the line so the details wrap below. */
+    .history-table .cell-deck {
+        order: 1;
+        flex: 1 1 calc(100% - 5.5rem);
+        min-width: 0;
+    }
+    .history-table .cell-deck .table-deck > span {
+        width: 32px;
+        height: 32px;
+        flex: none;
+        font-size: 14px;
+    }
+    .history-table .cell-deck .table-deck > div {
+        min-width: 0;
+    }
+    .history-table .cell-deck .entity-link {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .history-table .cell-deck strong {
+        font-size: 13px;
+    }
+    .history-table .cell-deck .mana-pips,
+    .history-table .cell-deck .table-deck > div > :last-child {
+        flex: none;
+    }
+    .history-table .cell-result {
+        order: 2;
+        flex: 0 0 auto;
+        margin-left: auto;
+    }
+    /* Line 2: date and the game details, indented under the deck name. */
+    .history-table .cell-date,
+    .history-table .cell-pod,
+    .history-table .cell-first,
+    .history-table .cell-casts {
+        order: 3;
+        color: var(--muted-foreground);
+        font-size: 11px;
+    }
+    .history-table .cell-date {
+        margin-left: 41px;
+        color: var(--foreground);
+        font-weight: 600;
+    }
+    .history-table .cell-first::before {
+        content: 'First ';
+    }
+    .history-table .cell-casts::before {
+        content: 'Casts ';
+    }
+    /* Line 3: notes with the actions beside them. The notes basis leaves just enough room for
+       the two buttons, so the notes never join the details line. */
+    .history-table .notes-cell {
+        display: -webkit-box;
+        order: 4;
+        flex: 1 1 calc(100% - 120px);
+        min-width: 0;
+        max-width: none;
+        margin-left: 41px;
+        font-size: 11px;
+        white-space: normal;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+    }
+    .history-table .notes-cell.notes-empty {
+        display: none;
+    }
+    .history-table .cell-actions {
+        order: 5;
+        align-self: flex-end;
+        margin-left: auto;
+    }
+    .history-table .cell-actions button {
+        width: 30px;
+        height: 30px;
+    }
+    .history-table .cell-actions .action-row {
+        flex-wrap: nowrap;
+        gap: 6px;
     }
 }

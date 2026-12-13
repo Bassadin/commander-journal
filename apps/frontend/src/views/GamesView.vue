@@ -198,7 +198,7 @@ function changePage(next: number) {
             >
             <CardContent>
                 <div v-if="games.length" class="table-scroll">
-                    <table>
+                    <table class="history-table">
                         <thead>
                             <tr>
                                 <th>Date</th>
@@ -213,22 +213,26 @@ function changePage(next: number) {
                         </thead>
                         <tbody>
                             <tr v-for="game in games" :key="game.id">
-                                <td>{{ formatGameDate(game.playedAt) }}</td>
-                                <td>
+                                <td class="cell-date">{{ formatGameDate(game.playedAt) }}</td>
+                                <td class="cell-deck">
                                     <GameDeckCell :deck="game.deck" />
                                 </td>
-                                <td><UsersIcon :size="15" /> {{ game.playerCount }}</td>
-                                <td>
+                                <td class="cell-pod">
+                                    <UsersIcon :size="15" /> {{ game.playerCount }}
+                                </td>
+                                <td class="cell-first">
                                     <Badge :class="game.wentFirst ? 'result-win' : 'result-loss'">{{
                                         game.wentFirst ? 'Yes' : 'No'
                                     }}</Badge>
                                 </td>
-                                <td>{{ game.commanderCasts ?? '—' }}</td>
-                                <td>
+                                <td class="cell-casts">{{ game.commanderCasts ?? '—' }}</td>
+                                <td class="cell-result">
                                     <GameResultBadge :result="game.result" />
                                 </td>
-                                <td class="notes-cell">{{ game.notes || '—' }}</td>
-                                <td>
+                                <td class="notes-cell" :class="{ 'notes-empty': !game.notes }">
+                                    {{ game.notes || '—' }}
+                                </td>
+                                <td class="cell-actions">
                                     <div class="action-row">
                                         <LogGameDialog
                                             :decks="decks"
