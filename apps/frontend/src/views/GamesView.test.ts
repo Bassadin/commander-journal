@@ -218,3 +218,32 @@ it('starts from filters given in the link and follows link changes', async () =>
         expect.objectContaining({ deckId: '', result: undefined }),
     )
 })
+
+it('renders one card per game on phone-sized screens', async () => {
+    vi.stubGlobal(
+        'matchMedia',
+        vi.fn((query: string) => ({
+            matches: true,
+            media: query,
+            addEventListener: vi.fn(),
+            removeEventListener: vi.fn(),
+            addListener: vi.fn(),
+            removeListener: vi.fn(),
+        })),
+    )
+    vi.mocked(api.gamePage).mockResolvedValue({
+        items: [game, { ...game, id: 'game-2', result: 'loss', commanderCasts: null, notes: null }],
+        total: 2,
+        limit: 25,
+        offset: 0,
+    })
+    const wrapper = mount(GamesView)
+    await flushPromises()
+    expect(wrapper.find('table').exists()).toBe(false)
+    const cards = wrapper.findAll('.game-card')
+    expect(cards).toHaveLength(2)
+    expect(cards[0]?.classes()).toContain('game-card-win')
+    expect(cards[1]?.classes()).toContain('game-card-loss')
+    expect(cards[1]?.find('.game-card-notes').exists()).toBe(false)
+    vi.unstubAllGlobals()
+})

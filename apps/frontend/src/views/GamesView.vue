@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Deck, Game, GameResult } from '@commander-journal/shared'
 import { computed, inject, onMounted, ref, watch } from 'vue'
+import { useMediaQuery } from '@vueuse/core'
 import { routerKey } from 'vue-router'
 import { RefreshCwIcon, SlidersHorizontalIcon, UsersIcon } from '@lucide/vue'
 import GameDeckCell from '@/components/GameDeckCell.vue'
@@ -26,6 +27,8 @@ const props = defineProps<{
 const total = ref(0),
     offset = ref(0)
 const limit = 25
+// Phones get one card per game instead of a horizontally cramped table.
+const isPhone = useMediaQuery('(max-width: 720px)')
 const games = ref<Game[]>([])
 const decks = ref<Deck[]>([])
 const loading = ref(true)
@@ -197,7 +200,46 @@ function changePage(next: number) {
                 </div></CardHeader
             >
             <CardContent>
-                <div v-if="games.length" class="table-scroll">
+                <ul v-if="games.length && isPhone" class="game-cards" aria-label="Games">
+                    <li
+                        v-for="game in games"
+                        :key="game.id"
+                        class="game-card"
+                        :class="game.result === 'win' ? 'game-card-win' : 'game-card-loss'"
+                    >
+                        <div class="game-card-head">
+                            <GameDeckCell :deck="game.deck" />
+                            <GameResultBadge :result="game.result" />
+                        </div>
+                        <dl class="game-card-meta">
+                            <div>
+                                <dt>Date</dt>
+                                <dd>{{ formatGameDate(game.playedAt) }}</dd>
+                            </div>
+                            <div>
+                                <dt>Pod</dt>
+                                <dd><UsersIcon :size="14" /> {{ game.playerCount }}</dd>
+                            </div>
+                            <div>
+                                <dt>Turn order</dt>
+                                <dd>{{ game.wentFirst ? 'Went first' : 'Not first' }}</dd>
+                            </div>
+                            <div>
+                                <dt>Casts</dt>
+                                <dd>{{ game.commanderCasts ?? '—' }}</dd>
+                            </div>
+                        </dl>
+                        <p v-if="game.notes" class="game-card-notes">{{ game.notes }}</p>
+                        <div class="game-card-actions action-row">
+                            <LogGameDialog
+                                :decks="decks"
+                                :game="game"
+                                @created="changed"
+                            /><DeleteGameDialog :game="game" @deleted="changed" />
+                        </div>
+                    </li>
+                </ul>
+                <div v-else-if="games.length" class="table-scroll">
                     <table>
                         <thead>
                             <tr>
