@@ -180,7 +180,6 @@ async function imported() {
             <div>
                 <p class="eyebrow">Your armory</p>
                 <h1>Deck configuration</h1>
-                <p>Keep Commander details and decklist links next to your match history.</p>
             </div>
             <div class="action-row">
                 <CsvTransfer resource="decks" @imported="imported" /><Button
