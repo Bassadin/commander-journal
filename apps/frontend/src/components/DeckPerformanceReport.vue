@@ -11,8 +11,8 @@ import ColorIdentityFilter from '@/components/ColorIdentityFilter.vue'
 import { colorName, compareColors, matchesColor } from '@/lib/colors'
 const props = defineProps<{ decks: DeckPerformance[] }>()
 const search = ref(''),
-    status = ref('all'),
-    sort = ref('games')
+    status = ref('active'),
+    sort = ref('winRate')
 const color = ref('all')
 const visible = computed(() =>
     props.decks

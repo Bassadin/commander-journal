@@ -45,6 +45,10 @@ it('shows every deck, filters archived decks and searches/sorts the full report'
         winRate: index ? 100 / index : 0,
     }))
     const wrapper = mount(DeckPerformanceReport, { props: { decks } })
+    // Defaults to active decks sorted by win rate.
+    expect(wrapper.findAll('.deck-row')).toHaveLength(6)
+    expect(wrapper.findAll('.deck-row')[0]?.text()).toContain('Deck 1')
+    await wrapper.get('select[aria-label="Deck status"]').setValue('all')
     expect(wrapper.findAll('.deck-row')).toHaveLength(7)
     await wrapper.get('select[aria-label="Deck status"]').setValue('archived')
     expect(wrapper.findAll('.deck-row')).toHaveLength(1)

@@ -20,10 +20,12 @@ test('searches, filters and sorts the deck performance report', async ({ page, r
     const color = page.getByLabel('Filter deck performance by color')
     const sort = page.getByLabel('Sort deck performance')
 
+    // The report defaults to active decks, so archived ones need "All decks".
+    await status.selectOption({ label: 'All decks' })
     // The search ignores case.
     await page.getByLabel('Search deck performance').fill(tag.toUpperCase())
     await expect(report.getByText('Lifetime results · 4 decks')).toBeVisible()
-    await expect.poll(shown).toEqual([alpha.name, charlie.name, bravo.name, delta.name])
+    await expect.poll(shown).toEqual([bravo.name, alpha.name, charlie.name, delta.name])
     const bravoRow = report.locator('.deck-row', { hasText: bravo.name })
     await expect(bravoRow).toContainText('Dimir · 1 wins · 1 games')
     await expect(bravoRow.locator('.deck-rate')).toHaveText('100%')
