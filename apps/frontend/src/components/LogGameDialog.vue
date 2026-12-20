@@ -6,6 +6,7 @@ import { api, errorIssues, errorMessage } from '@/lib/api'
 import { localIsoDate } from '@/lib/dates'
 import FormField from '@/components/FormField.vue'
 import FormInput from '@/components/FormInput.vue'
+import FormStepper from '@/components/FormStepper.vue'
 import { Button } from '@/components/ui/button'
 import {
     Dialog,
@@ -223,14 +224,13 @@ async function submit() {
                         type="date"
                         required
                     />
-                    <FormInput
+                    <FormStepper
                         id="player-count"
                         v-model="form.playerCount"
                         label="Players"
                         :error="issues.playerCount"
-                        type="number"
-                        min="2"
-                        max="8"
+                        :min="2"
+                        :max="8"
                         required
                     />
                     <FormField
@@ -323,13 +323,12 @@ async function submit() {
                             </label>
                         </div>
                     </fieldset>
-                    <FormInput
+                    <FormStepper
                         id="casts"
                         v-model="form.commanderCasts"
                         label="Commander casts"
                         :error="issues.commanderCasts"
-                        type="number"
-                        min="0"
+                        :min="0"
                     />
                     <label class="check-row sm:col-span-2">
                         <input v-model="form.wentFirst" type="checkbox" />
